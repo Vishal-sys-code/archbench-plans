@@ -2,13 +2,17 @@
 
 from shapely.geometry import box as shapely_box
 
+MIN_ADJACENCY_LENGTH = 0.8
+
 
 def _room_to_box(room: dict):
     return shapely_box(room["x"], room["y"], room["x"] + room["w"], room["y"] + room["h"])
 
 
-def _are_adjacent(room_a: dict, room_b: dict) -> bool:
-    """Two rooms are adjacent if they share a wall (1D intersection)."""
+def _are_adjacent(
+    room_a: dict, room_b: dict, *, min_length: float = MIN_ADJACENCY_LENGTH
+) -> bool:
+    """Two rooms are adjacent if they share a boundary of meaningful length (>= 0.8 m)."""
     box_a = _room_to_box(room_a)
     box_b = _room_to_box(room_b)
     intersection = box_a.intersection(box_b)
@@ -16,7 +20,7 @@ def _are_adjacent(room_a: dict, room_b: dict) -> bool:
         return False
     return (
         intersection.geom_type in ("LineString", "MultiLineString")
-        and intersection.length > 1e-6
+        and intersection.length >= min_length - 1e-6
     )
 
 
@@ -66,7 +70,10 @@ def check_adjacency(plan: dict) -> list[dict]:
         if not adjacent:
             violations.append({
                 "rule": "A1",
-                "message": f"Kitchen {kitchen['id']} is not adjacent to any living or dining room",
+                "message": (
+                    f"Kitchen {kitchen['id']} is not adjacent "
+                    f"(>= {MIN_ADJACENCY_LENGTH}m shared wall) to any living or dining room"
+                ),
                 "room": kitchen["id"],
             })
 

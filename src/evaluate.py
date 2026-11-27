@@ -24,13 +24,22 @@ import matplotlib.pyplot as plt
 
 # Every rule ID, grouped by category (synchronized with rules.md)
 ALL_RULES = {
-    "geometry":    ["G1", "G2", "G3", "G4", "G5"],
+    "geometry":    ["G1", "G2", "G3", "G4", "G5", "G6"],
     "circulation": ["C1", "C2", "C3", "C4"],
     "adjacency":   ["A1", "A2", "A3", "A4"],
-    "housing":     ["H1", "H2", "H3", "H4", "H5"],
-    "museum":      ["M1", "M2", "M3", "M4"],
-    "mall":        ["ML1", "ML2", "ML3", "ML4", "ML5"],
+    "housing":     ["H1", "H2", "H3", "H4", "H5", "H6", "H7"],
+    "museum":      ["M1", "M2", "M3", "M4", "M5", "M6", "M7"],
+    "mall":        ["ML1", "ML2", "ML3", "ML4", "ML5", "ML6", "ML7", "ML8"],
 }
+
+ALL_RULE_COLUMNS = [
+    "G1", "G2", "G3", "G4", "G5", "G6",
+    "C1", "C2", "C3", "C4",
+    "A1", "A2", "A3", "A4",
+    "H1", "H2", "H3", "H4", "H5", "H6", "H7",
+    "M1", "M2", "M3", "M4", "M5", "M6", "M7",
+    "ML1", "ML2", "ML3", "ML4", "ML5", "ML6", "ML7", "ML8",
+]
 
 
 def _can_run_geometric_checks(plan: object) -> bool:
@@ -75,6 +84,15 @@ def _zero_scores(typology: str) -> dict:
     return scores
 
 
+def _relevant_rule_ids(typology: str) -> list[str]:
+    rules_list: list[str] = []
+    for category, rules in ALL_RULES.items():
+        if category in ("housing", "museum", "mall") and category != typology:
+            continue
+        rules_list.extend(rules)
+    return rules_list
+
+
 def evaluate_plan(
     plan_data: dict | str,
     typology: str,
@@ -89,6 +107,7 @@ def evaluate_plan(
     Returns:
         Result dict with metadata, violations, and scores.
     """
+    relevant_rules = _relevant_rule_ids(typology)
     result = {
         "plan_id": plan_id,
         "model": model,
@@ -98,6 +117,7 @@ def evaluate_plan(
         "valid_schema": False,
         "violations": [],
         "scores": _zero_scores(typology),
+        "rule_pass": {r: False for r in relevant_rules},
     }
 
     # Parse JSON
@@ -163,6 +183,9 @@ def evaluate_plan(
     result["n_rooms"] = len(plan.get("rooms", []))
     result["n_doors"] = len(plan.get("doors", []))
     result["n_windows"] = len(plan.get("windows", []))
+    result["rule_pass"] = {
+        rule: (rule not in violated_rules) for rule in relevant_rules
+    }
 
     # Render
     if render_path:
@@ -216,6 +239,7 @@ def results_to_csv(results: list[dict], output_path: str | Path) -> None:
         "n_rooms", "n_doors", "n_windows",
         "geometry_score", "circulation_score", "adjacency_score",
         "typology_score", "overall_score",
+        *ALL_RULE_COLUMNS,
         "n_violations", "violations",
     ]
 
@@ -226,7 +250,8 @@ def results_to_csv(results: list[dict], output_path: str | Path) -> None:
         for r in results:
             scores = r.get("scores", {})
             typo_key = r.get("typology", "housing")
-            writer.writerow({
+            rule_pass = r.get("rule_pass", {})
+            row = {
                 "plan_id": r["plan_id"],
                 "model": r["model"],
                 "typology": r["typology"],
@@ -245,7 +270,10 @@ def results_to_csv(results: list[dict], output_path: str | Path) -> None:
                 "violations": "; ".join(
                     f"{v['rule']}: {v['message']}" for v in r.get("violations", [])
                 ),
-            })
+            }
+            for col in ALL_RULE_COLUMNS:
+                row[col] = rule_pass.get(col, "")
+            writer.writerow(row)
 
     print(f"[evaluate] Results written to {output_path}")
 
@@ -283,6 +311,7 @@ def evaluate_directory(
     render: bool = False,
     render_ext: str = "png",
     csv_path: Optional[str | Path] = None,
+    quiet: bool = False,
 ) -> list[dict]:
     """Evaluate all JSON plans in a directory (recursively) and write a combined CSV."""
     input_dir = Path(input_dir)
@@ -304,7 +333,8 @@ def evaluate_directory(
             run_id=run_id,
             render_path=render_path,
         )
-        print_report(result)
+        if not quiet:
+            print_report(result)
         results.append(result)
 
     if csv_path and results:
@@ -324,6 +354,7 @@ if __name__ == "__main__":
     parser.add_argument("--render", "-r", action="store_true", help="Render plan(s)")
     parser.add_argument("--format", default="png", choices=["png", "svg"], help="Render format")
     parser.add_argument("--csv", default=None, help="Output CSV path")
+    parser.add_argument("--quiet", "-q", action="store_true", help="Suppress per-plan report output in batch mode")
     parser.add_argument("--sample", action="store_true", help="Run on the built-in sample plan")
     args = parser.parse_args()
 
@@ -336,6 +367,7 @@ if __name__ == "__main__":
             render=args.render,
             render_ext=args.format,
             csv_path=csv_out,
+            quiet=args.quiet,
         )
     elif args.sample or args.plan is None:
         sample_plan = {

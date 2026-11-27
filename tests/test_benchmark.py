@@ -33,7 +33,11 @@ TESTS_DIR = ROOT / "tests"
 
 class TestParsing(unittest.TestCase):
     def test_valid_good_plans(self):
-        for name in ("good_housing.json", "good_museum.json", "good_mall.json"):
+        for name in (
+            "good_housing.json", "good_housing_2.json",
+            "good_museum.json", "good_museum_2.json",
+            "good_mall.json", "good_mall_2.json",
+        ):
             plan = load_plan(TESTS_DIR / name)
             self.assertIn("rooms", plan)
 
@@ -71,19 +75,56 @@ class TestEvaluation(unittest.TestCase):
         return evaluate_plan(plan, typology, plan_id=filename, model="test")
 
     def test_good_housing_passes_all(self):
-        res = self._eval_file("good_housing.json", "housing")
-        self.assertEqual(res["violations"], [])
-        self.assertEqual(res["scores"]["overall"]["score"], 1.0)
+        for fname in ("good_housing.json", "good_housing_2.json"):
+            res = self._eval_file(fname, "housing")
+            self.assertEqual(res["violations"], [], f"{fname}: {res['violations']}")
+            self.assertEqual(res["scores"]["overall"]["score"], 1.0)
 
     def test_good_museum_passes_all(self):
-        res = self._eval_file("good_museum.json", "museum")
-        self.assertEqual(res["violations"], [])
-        self.assertEqual(res["scores"]["overall"]["score"], 1.0)
+        for fname in ("good_museum.json", "good_museum_2.json"):
+            res = self._eval_file(fname, "museum")
+            self.assertEqual(res["violations"], [], f"{fname}: {res['violations']}")
+            self.assertEqual(res["scores"]["overall"]["score"], 1.0)
 
     def test_good_mall_passes_all(self):
-        res = self._eval_file("good_mall.json", "mall")
-        self.assertEqual(res["violations"], [])
-        self.assertEqual(res["scores"]["overall"]["score"], 1.0)
+        for fname in ("good_mall.json", "good_mall_2.json"):
+            res = self._eval_file(fname, "mall")
+            self.assertEqual(res["violations"], [], f"{fname}: {res['violations']}")
+            self.assertEqual(res["scores"]["overall"]["score"], 1.0)
+
+    def test_bad_housing_privacy_and_window_caught(self):
+        res = self._eval_file("bad_housing_privacy_and_window.json", "housing")
+        rules = {v["rule"] for v in res["violations"]}
+        self.assertIn("G6", rules)  # area < 85% of plot
+        self.assertIn("H6", rules)  # bedroom missing declared exterior window
+        self.assertIn("H7", rules)  # bathroom opens directly to living
+
+    def test_bad_museum_order_and_staff_caught(self):
+        res = self._eval_file("bad_museum_order_and_staff.json", "museum")
+        rules = {v["rule"] for v in res["violations"]}
+        self.assertIn("M5", rules)  # g2 visited before g1
+        self.assertIn("M6", rules)  # office opens directly to lobby & g2
+
+    def test_bad_mall_access_and_service_caught(self):
+        res = self._eval_file("bad_mall_access_and_service.json", "mall")
+        rules = {v["rule"] for v in res["violations"]}
+        self.assertIn("ML6", rules)  # retail l6 only connects via l5, not corridor
+        self.assertIn("ML7", rules)  # service l8 opens directly to food_court l4
+        self.assertIn("ML8", rules)  # two exits spaced 4.0m < 5.0m
+
+    def test_short_shared_wall_not_adjacent(self):
+        plan = {
+            "plot": {"width": 10.0, "height": 10.0},
+            "rooms": [
+                {"id": "r1", "type": "living",  "x": 0.0, "y": 0.0, "w": 5.0, "h": 4.0},
+                {"id": "r2", "type": "kitchen", "x": 4.5, "y": 4.0, "w": 5.5, "h": 4.0},
+            ],
+            "doors": [{"a": "outside", "b": "r1", "width": 1.0}, {"a": "r1", "b": "r2", "width": 0.9}],
+        }
+        res = evaluate_plan(plan, "housing")
+        rules = {v["rule"] for v in res["violations"]}
+        self.assertIn("C2", rules)  # shared wall 0.5m < 0.9m door
+        self.assertIn("A1", rules)  # shared wall 0.5m < 0.8m meaningful adjacency
 
     def test_bad_overlap_caught(self):
         res = self._eval_file("bad_overlap.json", "housing")
@@ -165,6 +206,9 @@ class TestRenderAndGenerateHelpers(unittest.TestCase):
                 rows = list(csv.DictReader(f))
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0]["overall_score"], "1.0")
+            self.assertEqual(rows[0]["G1"], "True")
+            self.assertEqual(rows[0]["H6"], "True")
+            self.assertEqual(rows[0]["M5"], "")
 
     def test_prompt_building_and_extract_json(self):
         schema = load_schema()

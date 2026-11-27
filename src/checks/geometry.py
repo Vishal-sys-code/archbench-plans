@@ -9,7 +9,7 @@ def _room_to_box(room: dict) -> Polygon:
     return shapely_box(room["x"], room["y"], room["x"] + room["w"], room["y"] + room["h"])
 
 
-def check_geometry(plan: dict) -> list[dict]:
+def check_geometry(plan: dict, *, area_tolerance: float = 0.15) -> list[dict]:
     """Run all geometry checks on a plan.
 
     Returns a list of violation dicts: {"rule": "G1", "message": "...", "room": "r1"}.
@@ -72,6 +72,18 @@ def check_geometry(plan: dict) -> list[dict]:
             "message": (
                 f"Total room area ({total_room_area:.1f} m²) "
                 f"exceeds plot area ({plot_area:.1f} m²)"
+            ),
+        })
+
+    # G6: total room area within ±15% of target plot area
+    min_target = plot_area * (1.0 - area_tolerance)
+    max_target = plot_area * (1.0 + area_tolerance)
+    if total_room_area < min_target - 1e-6 or total_room_area > max_target + 1e-6:
+        violations.append({
+            "rule": "G6",
+            "message": (
+                f"Total room area ({total_room_area:.1f} m²) outside "
+                f"±{int(area_tolerance * 100)}% of target plot area ({plot_area:.1f} m²)"
             ),
         })
 

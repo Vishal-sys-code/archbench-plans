@@ -116,14 +116,14 @@ Plans are JSON objects with axis-aligned rectangles. Units are **metres**.
 
 ## Evaluation Metrics
 
-Each plan is scored on **17–18 rules** across four categories (18 for housing/mall, 17 for museum):
+Each plan is scored on **21–22 rules** across four categories (21 for housing/museum, 22 for mall):
 
 | Category | Rules | Description |
 |----------|-------|-------------|
-| Geometry | G1–G5 | Positive dims, no overlap, within bounds, area, min size |
-| Circulation | C1–C4 | Reachability, wall sharing, door width, exterior door |
-| Adjacency | A1–A4 | Kitchen–living, bathroom–kitchen, bedroom exterior wall, service–entry separation |
-| Typology | H1–H5 / M1–M4 / ML1–ML5 | Program requirements, sizes, and typology circulation |
+| Geometry | G1–G6 | Positive dims, no overlap, within bounds, area ≤ plot, min size, ±15% target area |
+| Circulation | C1–C4 | Reachability (BFS), wall sharing, door width, exterior door |
+| Adjacency | A1–A4 | Meaningful shared walls (≥ 0.8 m), kitchen–living, bathroom–kitchen, bedroom exterior, service–entry separation |
+| Typology | H1–H7 / M1–M7 / ML1–ML8 | Program sizes, windows/privacy (housing), gallery sequence/staff/exit distance (museum), shop access/service route/exit spacing (mall) |
 
 **Overall score** = fraction of applicable rules passed.
 

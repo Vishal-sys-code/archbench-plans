@@ -1,11 +1,17 @@
-"""Circulation checks: door graph, reachability, door validity."""
+"""Circulation checks: door graph, reachability, door validity, exit distances."""
 
 from collections import deque
+import heapq
+import math
 from shapely.geometry import box as shapely_box
 
 
 def _room_to_box(room: dict):
     return shapely_box(room["x"], room["y"], room["x"] + room["w"], room["y"] + room["h"])
+
+
+def _room_centroid(room: dict) -> tuple[float, float]:
+    return (room["x"] + room["w"] / 2.0, room["y"] + room["h"] / 2.0)
 
 
 def _rooms_share_wall(
@@ -73,6 +79,86 @@ def reachable_from(graph: dict[str, set[str]], start_nodes: list[str]) -> set[st
             if neighbor not in visited:
                 queue.append(neighbor)
     return visited
+
+
+def shortest_hop_distances(graph: dict[str, set[str]], start_nodes: list[str]) -> dict[str, int]:
+    """Return shortest-hop BFS distances from start_nodes to all reachable nodes."""
+    dist: dict[str, int] = {}
+    queue: deque[str] = deque()
+    for s in start_nodes:
+        if s in graph and s not in dist:
+            dist[s] = 0
+            queue.append(s)
+    while queue:
+        node = queue.popleft()
+        for neighbor in graph.get(node, set()):
+            if neighbor not in dist:
+                dist[neighbor] = dist[node] + 1
+                queue.append(neighbor)
+    return dist
+
+
+def exterior_door_rooms(plan: dict) -> list[dict]:
+    """Return list of room dicts that have a direct door to 'outside'."""
+    room_map = {r["id"]: r for r in plan.get("rooms", [])}
+    exit_ids: list[str] = []
+    for door in plan.get("doors", []):
+        a, b = door["a"], door["b"]
+        if a == "outside" and b in room_map and b not in exit_ids:
+            exit_ids.append(b)
+        elif b == "outside" and a in room_map and a not in exit_ids:
+            exit_ids.append(a)
+    return [room_map[rid] for rid in exit_ids]
+
+
+def walking_distances_to_exits(plan: dict) -> dict[str, float]:
+    """Compute shortest walking-path distance on the door graph to nearest exterior exit.
+
+    Uses Euclidean distance between connected room centroids along door edges.
+    """
+    rooms = plan.get("rooms", [])
+    room_map = {r["id"]: r for r in rooms}
+    centroids = {r["id"]: _room_centroid(r) for r in rooms}
+    graph = build_door_graph(plan, include_outside=False)
+    exits = exterior_door_rooms(plan)
+
+    dist: dict[str, float] = {}
+    pq: list[tuple[float, str]] = []
+    for ex in exits:
+        rid = ex["id"]
+        dist[rid] = 0.0
+        heapq.heappush(pq, (0.0, rid))
+
+    while pq:
+        d, node = heapq.heappop(pq)
+        if d > dist.get(node, float("inf")):
+            continue
+        cx1, cy1 = centroids[node]
+        for nb in graph.get(node, set()):
+            if nb not in room_map:
+                continue
+            cx2, cy2 = centroids[nb]
+            step = math.hypot(cx2 - cx1, cy2 - cy1)
+            nd = d + step
+            if nd < dist.get(nb, float("inf")):
+                dist[nb] = nd
+                heapq.heappush(pq, (nd, nb))
+
+    return dist
+
+
+def min_exit_spacing(plan: dict) -> float | None:
+    """Return minimum centroid distance between distinct exterior-door rooms, or None if <2 exits."""
+    exits = exterior_door_rooms(plan)
+    if len(exits) < 2:
+        return None
+    centroids = [_room_centroid(r) for r in exits]
+    best = float("inf")
+    for i in range(len(centroids)):
+        for j in range(i + 1, len(centroids)):
+            d = math.hypot(centroids[i][0] - centroids[j][0], centroids[i][1] - centroids[j][1])
+            best = min(best, d)
+    return best
 
 
 def check_circulation(plan: dict) -> list[dict]:
