@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchBench — Floor Plans as Code | Architectural Spatial Reasoning Benchmark</title>
+  <meta name="description" content="ArchBench evaluates whether language models can synthesize code-compliant 2D floor plans as structured JSON across 30 architectural briefs and 21-22 deterministic rules." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Architectural Prototype Loading Overlay -->
+  <div id="arch-preloader" class="preloader" aria-label="Architectural prototype loading animation">
+    <div class="preloader-grid"></div>
+    <div class="preloader-corner tl">+ DATUM A-00</div>
+    <div class="preloader-corner tr">
+      <span>SCALE 1:100 · METRES</span>
+      <button id="skip-preloader" class="skip-btn" type="button">Skip Prototype →</button>
+    </div>
+    <div class="preloader-corner bl">PROJ // ARCHBENCH-PLANS</div>
+    <div class="preloader-corner br" id="loader-pct">DRAFTING 000%</div>
+
+    <div class="preloader-stage">
+      <svg id="proto-svg" viewBox="0 0 420 330" class="proto-svg" aria-hidden="true">
+        <!-- Fine Drafting Construction Axes -->
+        <g class="proto-axes">
+          <line x1="20" y1="60" x2="400" y2="60" />
+          <line x1="20" y1="260" x2="400" y2="260" />
+          <line x1="60" y1="20" x2="60" y2="305" />
+          <line x1="360" y1="20" x2="360" y2="305" />
+          <!-- Diagonal Golden/Module Guide -->
+          <line x1="60" y1="260" x2="360" y2="60" class="guide-diag" />
+        </g>
+
+        <!-- Hatch Pattern for Core Bay -->
+        <defs>
+          <pattern id="draftHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#244C6D" stroke-width="0.9" stroke-opacity="0.22" />
+          </pattern>
+        </defs>
+
+        <!-- Room Subtle Fills -->
+        <g class="proto-fills">
+          <rect x="60" y="60" width="90" height="80" fill="rgba(36, 76, 109, 0.06)" />
+          <rect x="150" y="60" width="125" height="120" fill="rgba(199, 91, 57, 0.06)" />
+          <rect x="275" y="60" width="85" height="120" fill="rgba(46, 111, 75, 0.05)" />
+          <rect x="60" y="140" width="90" height="40" fill="url(#draftHatch)" />
+          <rect x="60" y="180" width="135" height="80" fill="rgba(36, 76, 109, 0.06)" />
+          <rect x="195" y="180" width="75" height="80" fill="url(#draftHatch)" />
+          <rect x="270" y="180" width="90" height="80" fill="rgba(92, 87, 78, 0.05)" />
+        </g>
+
+        <!-- Perimeter Envelope Walls -->
+        <path class="proto-envelope" d="M 60 60 H 360 V 260 H 60 Z" />
+
+        <!-- Interior Partition Walls -->
+        <g class="proto-partitions">
+          <line x1="60" y1="180" x2="360" y2="180" />
+          <line x1="150" y1="60" x2="150" y2="180" />
+          <line x1="275" y1="60" x2="275" y2="180" />
+          <line x1="60" y1="140" x2="150" y2="140" />
+          <line x1="195" y1="180" x2="195" y2="260" />
+          <line x1="270" y1="180" x2="270" y2="260" />
+        </g>
+
+        <!-- Doors & 90-Degree Swing Arcs -->
+        <g class="proto-doors">
+          <!-- Main Entrance outside -> hallway -->
+          <path d="M 60 150 H 84 A 24 24 0 0 1 60 174" />
+          <!-- Living -> Kitchen -->
+          <path d="M 275 112 H 253 A 22 22 0 0 0 275 134" />
+          <!-- Hallway -> Living -->
+          <path d="M 150 144 H 172 A 22 22 0 0 1 150 166" />
+          <!-- Bed South -->
+          <path d="M 122 180 V 202 A 22 22 0 0 0 144 180" />
+        </g>
+
+        <!-- Window Double Glazing Ticks -->
+        <g class="proto-windows">
+          <line x1="180" y1="57" x2="245" y2="57" />
+          <line x1="180" y1="63" x2="245" y2="63" />
+          <line x1="360" y1="90" x2="360" y2="145" />
+          <line x1="364" y1="90" x2="364" y2="145" />
+          <line x1="88" y1="260" x2="148" y2="260" />
+          <line x1="88" y1="264" x2="148" y2="264" />
+        </g>
+
+        <!-- Dimension Callouts & Room Tags -->
+        <g class="proto-labels">
+          <line x1="60" y1="36" x2="360" y2="36" class="dim-line" />
+          <line x1="60" y1="30" x2="60" y2="42" class="dim-line" />
+          <line x1="360" y1="30" x2="360" y2="42" class="dim-line" />
+          <text x="210" y="30" text-anchor="middle">PLOT WIDTH · 12.00 m</text>
+
+          <line x1="382" y1="60" x2="382" y2="260" class="dim-line" />
+          <line x1="376" y1="60" x2="388" y2="60" class="dim-line" />
+          <line x1="376" y1="260" x2="388" y2="260" class="dim-line" />
+          <text x="394" y="160" transform="rotate(90 394 160)" text-anchor="middle">10.00 m</text>
+
+          <text x="105" y="102" text-anchor="middle" class="rm-tag">BED 01</text>
+          <text x="212" y="122" text-anchor="middle" class="rm-tag">LIVING</text>
+          <text x="317" y="122" text-anchor="middle" class="rm-tag">KITCHEN</text>
+          <text x="105" y="163" text-anchor="middle" class="rm-tag">ENTRY</text>
+          <text x="128" y="224" text-anchor="middle" class="rm-tag">BED 02</text>
+          <text x="232" y="224" text-anchor="middle" class="rm-tag">BATH</text>
+          <text x="315" y="224" text-anchor="middle" class="rm-tag">HALL</text>
+        </g>
+      </svg>
+
+      <div class="preloader-status">
+        <span class="pulse-dot"></span>
+        <span id="loader-step-text">Drafting structural boundary &amp; initializing Shapely checks…</span>
+      </div>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Reading & Sheet Coordinate Ruler -->
+  <div class="scroll-ruler" aria-hidden="true">
+    <div id="scroll-progress" class="scroll-progress"></div>
+  </div>
+
+  <!-- Sticky Architectural Title Block Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="12" y1="2.5" x2="12" y2="21.5" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="2.5" y1="13" x2="12" y2="13" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M 12 8 H 17 A 5 5 0 0 1 12 13" fill="none" stroke="#C85A32" stroke-width="1.4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>ArchBench</strong>
+          <small>SHEET A-00 · V1-FINAL</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#inspector">Plan Inspector</a>
+        <a href="#rules">37-Rule Audit</a>
+        <a href="#results">Empirical Data</a>
+        <a href="#experiments">Museum &amp; Tolerance</a>
+        <a href="#baseline">Image vs. Code</a>
+        <a href="#docs">Docs &amp; Vercel</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-outline" href="./assets/archbench_paper.pdf" target="_blank" rel="noopener">
+          <span>Paper PDF</span>
+          <span class="mono-tag">4pp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 01: HERO -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="sheet-kicker">
+            <span class="sheet-id">DRAWING A-01</span>
+            <span>DETERMINISTIC SPATIAL BENCHMARK · NOV 2026</span>
+          </div>
+          <h1 class="display-title">
+            Floor plans <em>as code</em>, verified beyond visual plausibility.
+          </h1>
+          <p class="lead">
+            ArchBench evaluates whether language models can synthesize architecturally valid 2D floor plans in structured coordinate JSON across <strong>30 design briefs</strong>—housing, museums, and shopping malls—verified deterministically across five layers of geometry, door-graph circulation, adjacency, and building codes.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#inspector" class="btn-primary">Inspect Live Generated Plans ↓</a>
+            <a href="#docs" class="btn-secondary">Run Pipeline &amp; Deploy Guide</a>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <div class="kpi-label">SCHEMA VALIDITY</div>
+              <div class="kpi-val"><span class="count-up" data-target="98.3" data-decimals="1">98.3</span>%</div>
+              <div class="kpi-sub">177 / 180 JSON plans parse cleanly</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">MEAN RULE SCORE</div>
+              <div class="kpi-val"><span class="count-up" data-target="85.9" data-decimals="1">85.9</span>%</div>
+              <div class="kpi-sub">Across 21–22 deterministic rules</div>
+            </div>
+            <div class="kpi-card highlight">
+              <div class="kpi-label">STRICT 100% PASS</div>
+              <div class="kpi-val"><span class="count-up" data-target="3.9" data-decimals="1">3.9</span>%</div>
+              <div class="kpi-sub">Only 7 / 180 pass every rule (CI [1.9, 7.8])</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">MEDIUM &amp; HARD</div>
+              <div class="kpi-val">0.0%</div>
+              <div class="kpi-sub">0 / 120 pass all rules (9–20 rooms)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Mini Architectural Sheet -->
+        <div class="hero-plate reveal">
+          <div class="plate-frame">
+            <div class="plate-header">
+              <span>PROTOTYPE PROOF · <code>housing_02_run1</code></span>
+              <span class="badge badge-pass">100.0% VALID (21/21 RULES)</span>
+            </div>
+            <div id="hero-svg-host" class="hero-svg-host"></div>
+            <div class="plate-footer">
+              <span id="hero-room-readout">Hover any room bay to inspect coordinate bounds &amp; egress</span>
+              <span class="mono">claude-sonnet-4-6 · 12.0 × 10.0 m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE CAD FLOOR PLAN INSPECTOR -->
+    <section id="inspector" class="section section-tinted">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="sheet-id">DRAWING A-02 · INTERACTIVE VERIFICATION PROOF</span>
+            <h2>Inspect actual model outputs in real CAD coordinates</h2>
+          </div>
+          <p class="section-desc">
+            Select any of six real benchmark runs below. Every wall, 90° swing-door arc, exterior glazing bar, Shapely room overlap, out-of-bounds extension, and rule ledger is rendered straight from <code>outputs/</code> and verified by <code>src/checks/</code>.
+          </p>
+        </div>
+
+        <!-- Plan Switcher Pills -->
+        <div id="plan-selector" class="plan-selector reveal" role="tablist" aria-label="Select benchmark run"></div>
+
+        <!-- Split Inspector Workspace -->
+        <div class="inspector-shell reveal">
+          <div class="cad-pane">
+            <div class="cad-toolbar">
+              <div class="cad-title-group">
+                <strong id="insp-title">Loading plan…</strong>
+                <span id="insp-subtitle" class="mono-muted"></span>
+              </div>
+              <div class="cad-controls">
+                <button id="toggle-graph" class="toggle-chip" type="button" aria-pressed="false">
+                  <span class="chip-dot"></span> Door Graph Overlay
+                </button>
+                <button id="toggle-dims" class="toggle-chip active" type="button" aria-pressed="true">
+                  <span class="chip-dot"></span> Dimensions
+                </button>
+              </div>
+            </div>
+
+            <div class="cad-canvas-wrap">
+              <svg id="cad-svg" class="cad-svg" viewBox="0 0 700 520" role="img" aria-label="Interactive CAD floor plan canvas"></svg>
+            </div>
+
+            <div class="cad-legend">
+              <span><i class="swatch wall"></i> Wall / Room Partition</span>
+              <span><i class="swatch door"></i> Valid Shared-Wall Door</span>
+              <span><i class="swatch bad-door"></i> Invalid / Teleport Door (C2)</span>
+              <span><i class="swatch window"></i> Exterior Window</span>
+              <span><i class="swatch fail-zone"></i> Overlap / Out-of-Bounds (G2/G3)</span>
+            </div>
+
+            <div id="room-status-bar" class="room-status-bar">
+              Hover or click any room on the drawing to inspect its bounding box, area, and door edges.
+            </div>
+          </div>
+
+          <div class="ledger-pane">
+            <div class="ledger-tabs">
+              <button class="ledger-tab active" data-tab="ledger" type="button">Rule Ledger</button>
+              <button class="ledger-tab" data-tab="json" type="button">Raw Coordinate JSON</button>
+              <button class="ledger-tab" data-tab="brief" type="button">Input Brief</button>
+            </div>
+
+            <div id="ledger-panel" class="ledger-body active">
+              <div id="layer-score-pills" class="layer-score-pills"></div>
+              <div id="violations-box" class="violations-box"></div>
+              <div id="rule-checklist" class="rule-checklist"></div>
+            </div>
+
+            <div id="json-panel" class="ledger-body">
+              <div class="code-header">
+                <span>Generated Structured Output</span>
+                <button id="copy-json-btn" class="copy-btn" type="button">Copy JSON</button>
+              </div>
+              <pre id="json-code" class="code-pre"></pre>
+            </div>
+
+            <div id="brief-panel" class="ledger-body">
+              <div class="code-header">
+                <span>Prompt Design Brief Specification</span>
+              </div>
+              <pre id="brief-code" class="code-pre"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: 5-LAYER VERIFICATION ARCHITECTURE & 37-RULE AUDIT -->
+    <section id="rules" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="sheet-id">DRAWING A-03 · RULE TAXONOMY &amp; BRIEF AUDIT</span>
+            <h2>37 machine-checked rules audited against the v0 prompts</h2>
+          </div>
+          <p class="section-desc">
+            Every rule traces to physical geometry or building codes (IBC 2021 / ICC A117.1). Auditing v0 briefs revealed <strong>16 Explicit</strong>, <strong>5 Partial</strong>, and <strong>16 Implicit</strong> rules—exposing hidden prompt underspecification before our controlled Phase B study.
+          </p>
+        </div>
+
+        <div class="layer-pipeline reveal">
+          <div class="pipe-node">
+            <span class="pipe-num">L0</span>
+            <strong>Validity (P1)</strong>
+            <small>JSON schema, unique IDs</small>
+            <span class="pipe-fail">1.7% fail</span>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-node">
+            <span class="pipe-num">L1</span>
+            <strong>Geometry (G1–G6)</strong>
+            <small>Shapely overlaps, plot bounds, area</small>
+            <span class="pipe-fail">53.3% fail</span>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-node">
+            <span class="pipe-num">L2</span>
+            <strong>Circulation (C1–C4)</strong>
+            <small>BFS reachability &amp; wall doors</small>
+            <span class="pipe-fail">66.1% fail</span>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-node">
+            <span class="pipe-num">L3</span>
+            <strong>Adjacency (A1–A4)</strong>
+            <small>≥ 0.8 m shared wall logic</small>
+            <span class="pipe-fail">12.2% fail</span>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-node">
+            <span class="pipe-num">L4</span>
+            <strong>Typology (H / M / ML)</strong>
+            <small>Privacy, gallery path, egress</small>
+            <span class="pipe-fail">80.0% fail</span>
+          </div>
+        </div>
+
+        <div class="audit-controls reveal">
+          <div id="rule-filter-tabs" class="filter-pills"></div>
+          <div class="audit-counts">
+            <span class="audit-pill explicit">16 Explicit</span>
+            <span class="audit-pill partial">5 Partial</span>
+            <span class="audit-pill implicit">16 Implicit</span>
+          </div>
+        </div>
+
+        <div class="table-card reveal">
+          <div class="table-scroll">
+            <table class="data-table" id="rule-audit-table">
+              <thead>
+                <tr>
+                  <th>Rule</th>
+                  <th>Layer</th>
+                  <th>Applies To</th>
+                  <th>Rule Specification</th>
+                  <th>v0 Brief Status</th>
+                  <th>Audit Evidence</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: EMPIRICAL DATA & BENCHMARK FIGURES -->
+    <section id="results" class="section section-tinted">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="sheet-id">DRAWING A-04 · FROZEN V1 NUMBERS (N = 180)</span>
+            <h2>High syntactic accuracy hides brittle full-plan execution</h2>
+          </div>
+          <p class="section-desc">
+            Across two completely swept models (<code>claude-sonnet-4-6</code> and <code>gpt-4o</code>, 3 runs × 30 briefs), individual rules pass ~86% of the time—yet compounding spatial errors cause 96.1% of plans to fail at least one requirement. <em>(<code>gemini-3.5-flash</code> was stopped at <code>n=4</code> by Free Tier quotas and excluded from main tables.)</em>
+          </p>
+        </div>
+
+        <div class="table-switcher reveal" id="stats-table-tabs">
+          <button class="stats-tab active" data-table="main_pass_rates" type="button">Table 1 · Main Pass Rates (n=180)</button>
+          <button class="stats-tab" data-table="failure_taxonomy" type="button">Table 3 · Failure Taxonomy</button>
+          <button class="stats-tab" data-table="difficulty_curve" type="button">Table 6 · Difficulty Scaling</button>
+          <button class="stats-tab" data-table="prompt_styles" type="button">Table 5 · Prompt Pilot</button>
+        </div>
+
+        <div class="table-card reveal">
+          <div class="table-scroll">
+            <table class="data-table" id="stats-table"></table>
+          </div>
+        </div>
+
+        <div class="figures-grid reveal">
+          <figure class="fig-card">
+            <img src="./assets/fig1_model_by_typology.png" alt="Figure 1: Model Performance by Building Typology" loading="lazy" data-zoom />
+            <figcaption>
+              <strong>Figure 1.</strong> Mean rule compliance vs. strict 100% valid pass rate (<code>k/n</code> with 95% Wilson CIs) across Housing, Museum, and Mall (<code>n=180</code>).
+            </figcaption>
+          </figure>
+          <figure class="fig-card">
+            <img src="./assets/fig2_layer_and_failure_taxonomy.png" alt="Figure 2: Failure Breakdown by Layer and Category" loading="lazy" data-zoom />
+            <figcaption>
+              <strong>Figure 2.</strong> Layer failure rates &amp; taxonomy. Invalid doors (<code>C2–C4</code>, 62.8%), museum ordering (<code>M5</code>, 91.7%), and overlaps (<code>G2</code>, 35.0%) dominate.
+            </figcaption>
+          </figure>
+          <figure class="fig-card">
+            <img src="./assets/fig3_difficulty_curve.png" alt="Figure 3: Performance Degradation Across Difficulty" loading="lazy" data-zoom />
+            <figcaption>
+              <strong>Figure 3.</strong> Complexity scaling: strict pass rates drop to <code>0.0%</code> across every Medium (<code>9–12</code> rooms) and Hard (<code>13–20</code> rooms) brief.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CONTROLLED EXPERIMENTS (PHASE B & PHASE C) -->
+    <section id="experiments" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="sheet-id">DRAWING A-05 · DIAGNOSTIC EXPERIMENTS</span>
+            <h2>Separating prompt ambiguity from spatial reasoning limits</h2>
+          </div>
+          <p class="section-desc">
+            Two diagnostic checks test whether failures come from underspecified prompts (Phase B) or overly rigid checker tolerances (Phase C).
+          </p>
+        </div>
+
+        <div class="experiments-grid reveal">
+          <!-- Phase B Interactive Proof Card -->
+          <div class="exp-card">
+            <div class="exp-head">
+              <span class="exp-tag">PHASE B · N = 60 EXPLICIT MUSEUM RUNS</span>
+              <h3>Explicit instructions fix order, not geometry</h3>
+              <p>Stating sequential galleries (<code>M5</code>) and staff separation (<code>M6</code>) explicitly eliminates most topological confusion, yet <strong>90% of plans still fail</strong> strict 100% checks due to geometric &amp; door-wall errors.</p>
+            </div>
+
+            <div class="exp-bars">
+              <div class="bar-pair">
+                <div class="bar-label"><code>claude-sonnet-4-6</code> · <code>M5</code> Gallery Order</div>
+                <div class="bar-track"><span class="bar-fill bar-muted" style="width: 6.7%"></span><span class="bar-val">6.7% v0</span></div>
+                <div class="bar-track"><span class="bar-fill bar-clay" style="width: 66.7%"></span><span class="bar-val">66.7% Explicit (+60.0 pts)</span></div>
+              </div>
+              <div class="bar-pair">
+                <div class="bar-label"><code>gpt-4o</code> · <code>M5</code> Gallery Order</div>
+                <div class="bar-track"><span class="bar-fill bar-muted" style="width: 10%"></span><span class="bar-val">10.0% v0</span></div>
+                <div class="bar-track"><span class="bar-fill bar-clay" style="width: 56.7%"></span><span class="bar-val">56.7% Explicit (+46.7 pts)</span></div>
+              </div>
+              <div class="bar-pair">
+                <div class="bar-label"><code>claude-sonnet-4-6</code> · Strict 100% Pass</div>
+                <div class="bar-track"><span class="bar-fill bar-muted" style="width: 2px"></span><span class="bar-val">0.0% v0 (0/30)</span></div>
+                <div class="bar-track"><span class="bar-fill bar-slate" style="width: 10%"></span><span class="bar-val">10.0% Explicit (3/30)</span></div>
+              </div>
+            </div>
+
+            <figure class="exp-fig">
+              <img src="./assets/fig7_implicit_vs_explicit_museum.png" alt="Implicit vs Explicit Museum Briefs" loading="lazy" data-zoom />
+            </figure>
+          </div>
+
+          <!-- Phase C Tolerance Sensitivity Interactive Card -->
+          <div class="exp-card">
+            <div class="exp-head">
+              <span class="exp-tag">PHASE C · TOLERANCE SENSITIVITY (N = 180)</span>
+              <h3>Failures survive even loose thresholds</h3>
+              <p>Toggle geometric tolerances across all 180 plans to test whether tiny rounding inaccuracies explain the 96.1% strict failure rate.</p>
+            </div>
+
+            <div class="sensitivity-switcher" role="group" aria-label="Tolerance profile switcher">
+              <button class="sens-btn active" data-profile="Strict (Default)" type="button">Strict<small>±15% · 0 m²</small></button>
+              <button class="sens-btn" data-profile="Moderate" type="button">Moderate<small>±20% · 0.25 m²</small></button>
+              <button class="sens-btn" data-profile="Loose" type="button">Loose<small>±25% · 1.0 m²</small></button>
+            </div>
+
+            <div id="sensitivity-readout" class="sensitivity-readout"></div>
+
+            <div class="audit-callout">
+              <strong>Human Checker Audit Ready:</strong> 20 representative failed plans exported with rendered PNGs in <code>outputs/audit/checker_audit_20.csv</code> so architectural reviewers can confirm zero false-positive checker bugs before final camera-ready release.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: IMAGE BASELINE VS CODE GENERATION -->
+    <section id="baseline" class="section section-tinted">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="sheet-id">DRAWING A-06 · QUALITATIVE IMAGE COMPARISON</span>
+            <h2>Why generated floor-plan images look right—and fail code checks</h2>
+          </div>
+          <p class="section-desc">
+            On 15 briefs (5 per typology), <code>gpt-image-1.5</code> produces drafting aesthetics that earn high visual scores, yet visual inspection catches arithmetic and void defects that coordinate JSON makes impossible to hide.
+          </p>
+        </div>
+
+        <div class="baseline-grid reveal">
+          <div class="baseline-evidence">
+            <div class="evidence-frame">
+              <img src="./assets/gpt-image-1.5_housing_01.png" alt="gpt-image-1.5 generated housing_01 floor plan showing visual clean lines alongside dimension mismatch" data-zoom />
+              <div class="callout-pins">
+                <div class="pin">
+                  <span class="pin-badge">1</span>
+                  <span><strong>Arithmetic mismatch:</strong> Printed room widths (<code>4.0 m + 2.8 m</code>) fail to sum to the declared <code>10.0 m</code> plot width.</span>
+                </div>
+                <div class="pin">
+                  <span class="pin-badge">2</span>
+                  <span><strong>Unlabeled void room:</strong> Clean wall lines conceal a sealed space without room type or doorway.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="baseline-notes">
+            <figure class="fig-card compact">
+              <img src="./assets/fig5_baseline_comparison.png" alt="Figure 5: Separate-Scale Comparison Between Code Checks and Image Rubric" loading="lazy" data-zoom />
+              <figcaption>
+                <strong>Figure 5.</strong> Separate scale panels preserve methodological honesty: deterministic rule checks (`%`) vs. visual 0–10 rubric.
+              </figcaption>
+            </figure>
+
+            <div class="fairness-box">
+              <h4>Scoring Status &amp; Fairness Transparency</h4>
+              <p><strong>Asymmetry Note:</strong> Structured JSON plans are audited automatically against 21–22 code checks, whereas image plans are rated via a manual 5-criterion rubric (<code>0–2</code> each) + 5 binary objective checks.</p>
+              <p><strong>Pre-score Archive vs. Blind Human Review:</strong> Archival dual-VLM pre-scores averaged <code>9.37/10</code> (<code>82.7%</code> exact agreement, <code>κ = 0.253</code>). Clean blind CSV sheets (<code>baseline/scores_scorer1.csv</code> &amp; <code>scores_scorer2.csv</code>) await final ratings by two human scorers (<code>python src/baseline_agreement.py</code>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: DOCUMENTATION, LIMITATIONS & VERCEL DEPLOYMENT -->
+    <section id="docs" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="sheet-id">DRAWING A-07 · REPRODUCIBILITY, LIMITATIONS &amp; DEPLOY</span>
+            <h2>Open engineering documentation &amp; Vercel deployment</h2>
+          </div>
+          <p class="section-desc">
+            Designed so any reviewer can clone tag <code>v1-final-numbers</code>, run all <code>27</code> pytest checks offline, regenerate all paper tables &amp; figures, and deploy this site directly to Vercel.
+          </p>
+        </div>
+
+        <div class="docs-grid reveal">
+          <div class="doc-card">
+            <h3>1. Reproduce Locally (No API Keys Needed)</h3>
+            <pre class="code-pre small"><code>git clone --branch v1-final-numbers &lt;repo-url&gt;
+cd archbench-plans
+pip install -r requirements.txt
+python -m pytest -v            # 27 passed
+python src/audit_and_sensitivity.py
+jupyter nbconvert --to notebook --execute --inplace analysis/make_tables.ipynb</code></pre>
+            <p class="doc-note">Verified in a clean fresh clone with <code>env_exists=False</code> and zero committed credentials.</p>
+          </div>
+
+          <div class="doc-card">
+            <h3>2. Deploy This Site on Vercel</h3>
+            <pre class="code-pre small"><code># Option A: Vercel CLI from repository root
+npx vercel --prod
+
+# Option B: Connect GitHub repo on vercel.com
+# Root vercel.json configures:
+#   "framework": null, "buildCommand": null,
+#   "outputDirectory": "web", "cleanUrls": true</code></pre>
+            <p class="doc-note">Static Edge CDN deployment with zero npm build dependencies—ready in seconds.</p>
+          </div>
+
+          <div class="doc-card full-span">
+            <h3>3. Explicitly Documented Study Limitations</h3>
+            <ol class="limits-list">
+              <li><strong>Axis-aligned rectangles only:</strong> Rooms use orthogonal bounding boxes (<code>x, y, w, h</code>), excluding L-shaped or diagonal floorplates.</li>
+              <li><strong>2D single-storey footprints only:</strong> Multi-floor vertical circulation (stairs/elevators), structural grids, and MEP systems are omitted.</li>
+              <li><strong>30-brief suite:</strong> Ten briefs per building typology (<code>housing_01..10</code>, <code>museum_01..10</code>, <code>mall_01..10</code>).</li>
+              <li><strong>Two models in the main comparison:</strong> Sweeps cover <code>claude-sonnet-4-6</code> and <code>gpt-4o</code>; <code>gemini-3.5-flash</code> halted at <code>n=4</code> due to Free Tier rate caps.</li>
+              <li><strong>Manual vs. automated fairness asymmetry:</strong> JSON outputs face exact geometric code checks; image outputs rely on visual rubric grading + human inspection.</li>
+              <li><strong>Centroid egress path:</strong> Fire exit travel distances (<code>M7</code>, <code>ML8</code>) trace door-graph centroids rather than continuous corridor centerlines.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ArchBench (`archbench-plans`)</strong> · Apache License 2.0 · Tag <code>v1-final-numbers</code> (`2efffbd`)
+      </div>
+      <div class="footer-links">
+        <a href="./assets/archbench_paper.pdf" target="_blank" rel="noopener">Download Paper PDF</a>
+        <a href="#inspector">CAD Inspector</a>
+        <a href="#top">Back to Title Block ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for High-Res Figure Inspection -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Expanded figure view">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close figure">✕ Close</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-cap"></p>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

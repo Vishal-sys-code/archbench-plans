@@ -1,0 +1,2900 @@
+{
+  "version": "v1-final-numbers",
+  "showcase_plans": [
+    {
+      "key": "housing_pass",
+      "badge": "PASS \u00b7 100%",
+      "title": "Housing 02 (Run 1)",
+      "subtitle": "claude-sonnet-4-6 \u00b7 Strict 100% Valid Plan",
+      "condition": "v0 Implicit",
+      "model": "claude-sonnet-4-6",
+      "typology": "housing",
+      "plan_id": "housing_02_run1",
+      "overall_score_pct": 100.0,
+      "geometry_score_pct": 100.0,
+      "circulation_score_pct": 100.0,
+      "adjacency_score_pct": 100.0,
+      "typology_score_pct": 100.0,
+      "n_violations": 0,
+      "violations": [],
+      "checks": [
+        {
+          "id": "P1",
+          "passed": true
+        },
+        {
+          "id": "G1",
+          "passed": true
+        },
+        {
+          "id": "G2",
+          "passed": true
+        },
+        {
+          "id": "G3",
+          "passed": true
+        },
+        {
+          "id": "G4",
+          "passed": true
+        },
+        {
+          "id": "G5",
+          "passed": true
+        },
+        {
+          "id": "G6",
+          "passed": true
+        },
+        {
+          "id": "C1",
+          "passed": true
+        },
+        {
+          "id": "C2",
+          "passed": true
+        },
+        {
+          "id": "C3",
+          "passed": true
+        },
+        {
+          "id": "C4",
+          "passed": true
+        },
+        {
+          "id": "A1",
+          "passed": true
+        },
+        {
+          "id": "A2",
+          "passed": true
+        },
+        {
+          "id": "A3",
+          "passed": true
+        },
+        {
+          "id": "A4",
+          "passed": true
+        },
+        {
+          "id": "H1",
+          "passed": true
+        },
+        {
+          "id": "H2",
+          "passed": true
+        },
+        {
+          "id": "H3",
+          "passed": true
+        },
+        {
+          "id": "H4",
+          "passed": true
+        },
+        {
+          "id": "H5",
+          "passed": true
+        },
+        {
+          "id": "H6",
+          "passed": true
+        },
+        {
+          "id": "H7",
+          "passed": true
+        }
+      ],
+      "plan": {
+        "plot": {
+          "width": 12.0,
+          "height": 10.0
+        },
+        "rooms": [
+          {
+            "id": "r1",
+            "type": "hallway",
+            "x": 0.0,
+            "y": 4.0,
+            "w": 3.5,
+            "h": 2.0
+          },
+          {
+            "id": "r2",
+            "type": "living",
+            "x": 3.5,
+            "y": 4.0,
+            "w": 5.0,
+            "h": 6.0
+          },
+          {
+            "id": "r3",
+            "type": "kitchen",
+            "x": 8.5,
+            "y": 4.0,
+            "w": 3.5,
+            "h": 6.0
+          },
+          {
+            "id": "r4",
+            "type": "bedroom",
+            "x": 0.0,
+            "y": 6.0,
+            "w": 3.5,
+            "h": 4.0
+          },
+          {
+            "id": "r5",
+            "type": "bedroom",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 5.5,
+            "h": 4.0
+          },
+          {
+            "id": "r6",
+            "type": "bathroom",
+            "x": 5.5,
+            "y": 0.0,
+            "w": 3.0,
+            "h": 4.0
+          },
+          {
+            "id": "r7",
+            "type": "hallway",
+            "x": 8.5,
+            "y": 0.0,
+            "w": 3.5,
+            "h": 4.0
+          }
+        ],
+        "doors": [
+          {
+            "a": "outside",
+            "b": "r1",
+            "width": 1.0
+          },
+          {
+            "a": "r1",
+            "b": "r2",
+            "width": 0.9
+          },
+          {
+            "a": "r2",
+            "b": "r3",
+            "width": 0.9
+          },
+          {
+            "a": "r1",
+            "b": "r4",
+            "width": 0.9
+          },
+          {
+            "a": "r1",
+            "b": "r5",
+            "width": 0.9
+          },
+          {
+            "a": "r5",
+            "b": "r6",
+            "width": 0.9
+          },
+          {
+            "a": "r6",
+            "b": "r7",
+            "width": 0.9
+          },
+          {
+            "a": "r7",
+            "b": "r3",
+            "width": 0.9
+          }
+        ],
+        "windows": [
+          {
+            "room": "r2",
+            "wall": "south",
+            "width": 2.0
+          },
+          {
+            "room": "r3",
+            "wall": "south",
+            "width": 1.5
+          },
+          {
+            "room": "r3",
+            "wall": "east",
+            "width": 1.5
+          },
+          {
+            "room": "r4",
+            "wall": "west",
+            "width": 1.5
+          },
+          {
+            "room": "r4",
+            "wall": "south",
+            "width": 1.5
+          },
+          {
+            "room": "r5",
+            "wall": "west",
+            "width": 1.5
+          },
+          {
+            "room": "r5",
+            "wall": "north",
+            "width": 1.5
+          },
+          {
+            "room": "r1",
+            "wall": "west",
+            "width": 1.2
+          }
+        ]
+      },
+      "brief": {
+        "id": "housing_02",
+        "typology": "housing",
+        "title": "Standard Two-Bedroom Apartment",
+        "description": "Design a floor plan for Standard Two-Bedroom Apartment (12.0m x 10.0m).",
+        "plot": {
+          "width": 12.0,
+          "height": 10.0
+        },
+        "required_rooms": [
+          {
+            "type": "living",
+            "min_count": 1
+          },
+          {
+            "type": "kitchen",
+            "min_count": 1
+          },
+          {
+            "type": "bedroom",
+            "min_count": 2
+          },
+          {
+            "type": "bathroom",
+            "min_count": 1
+          },
+          {
+            "type": "hallway",
+            "min_count": 1
+          }
+        ],
+        "constraints": [
+          "Kitchen adjacent to living or dining",
+          "All bedrooms on exterior wall",
+          "Bathroom not opening directly into kitchen"
+        ],
+        "prompt_template": "You are an architect. Design a floor plan for \"Standard Two-Bedroom Apartment\" (housing_02) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 living, 1 kitchen, 2 bedroom, 1 bathroom, 1 hallway.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Kitchen adjacent to living or dining\n- All bedrooms on exterior wall\n- Bathroom not opening directly into kitchen\n\nReturn ONLY valid JSON."
+      }
+    },
+    {
+      "key": "housing_bounds_fail",
+      "badge": "FAIL \u00b7 G3/G6",
+      "title": "Housing 09 (Run 3)",
+      "subtitle": "gpt-4o \u00b7 Out-of-Bounds Bathrooms",
+      "condition": "v0 Implicit",
+      "model": "gpt-4o",
+      "typology": "housing",
+      "plan_id": "housing_09_run3",
+      "overall_score_pct": 66.7,
+      "geometry_score_pct": 33.3,
+      "circulation_score_pct": 75.0,
+      "adjacency_score_pct": 100.0,
+      "typology_score_pct": 71.4,
+      "n_violations": 12,
+      "violations": [
+        "G3: Room r5 extends outside the plot",
+        "G3: Room r6 extends outside the plot",
+        "G5: Room r7 has a side < 1.5m (w=1.0, h=3.0)",
+        "G2: Rooms r1 and r7 overlap (area=3.0000 m\u00b2)",
+        "G4: Total room area (158.0 m\u00b2) exceeds plot area (143.0 m\u00b2)",
+        "C2: Door between r1 and r7: rooms don't share a wall >= 0.9m (shared=0.00m)",
+        "C2: Door between r7 and r2: rooms don't share a wall >= 0.9m (shared=0.00m)",
+        "C2: Door between r1 and r4: rooms don't share a wall >= 0.9m (shared=0.50m)",
+        "H6: Bedroom r3 has no declared exterior window",
+        "H6: Bedroom r4 has no declared exterior window",
+        "H7: Bathroom r5 opens directly to living r1 (privacy violation)",
+        "H7: Bathroom r6 opens directly to living r1 (privacy violation)"
+      ],
+      "checks": [
+        {
+          "id": "P1",
+          "passed": true
+        },
+        {
+          "id": "G1",
+          "passed": true
+        },
+        {
+          "id": "G2",
+          "passed": false
+        },
+        {
+          "id": "G3",
+          "passed": false
+        },
+        {
+          "id": "G4",
+          "passed": false
+        },
+        {
+          "id": "G5",
+          "passed": false
+        },
+        {
+          "id": "G6",
+          "passed": true
+        },
+        {
+          "id": "C1",
+          "passed": true
+        },
+        {
+          "id": "C2",
+          "passed": false
+        },
+        {
+          "id": "C3",
+          "passed": true
+        },
+        {
+          "id": "C4",
+          "passed": true
+        },
+        {
+          "id": "A1",
+          "passed": true
+        },
+        {
+          "id": "A2",
+          "passed": true
+        },
+        {
+          "id": "A3",
+          "passed": true
+        },
+        {
+          "id": "A4",
+          "passed": true
+        },
+        {
+          "id": "H1",
+          "passed": true
+        },
+        {
+          "id": "H2",
+          "passed": true
+        },
+        {
+          "id": "H3",
+          "passed": true
+        },
+        {
+          "id": "H4",
+          "passed": true
+        },
+        {
+          "id": "H5",
+          "passed": true
+        },
+        {
+          "id": "H6",
+          "passed": false
+        },
+        {
+          "id": "H7",
+          "passed": false
+        }
+      ],
+      "plan": {
+        "plot": {
+          "width": 13.0,
+          "height": 11.0
+        },
+        "rooms": [
+          {
+            "id": "r1",
+            "type": "living",
+            "x": 0.0,
+            "y": 5.0,
+            "w": 7.0,
+            "h": 6.0
+          },
+          {
+            "id": "r2",
+            "type": "kitchen",
+            "x": 7.0,
+            "y": 8.0,
+            "w": 6.0,
+            "h": 3.0
+          },
+          {
+            "id": "r3",
+            "type": "bedroom",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 6.5,
+            "h": 5.0
+          },
+          {
+            "id": "r4",
+            "type": "bedroom",
+            "x": 6.5,
+            "y": 0.0,
+            "w": 6.5,
+            "h": 5.0
+          },
+          {
+            "id": "r5",
+            "type": "bathroom",
+            "x": 0.0,
+            "y": 11.0,
+            "w": 3.0,
+            "h": 2.0
+          },
+          {
+            "id": "r6",
+            "type": "bathroom",
+            "x": 3.0,
+            "y": 11.0,
+            "w": 3.0,
+            "h": 2.0
+          },
+          {
+            "id": "r7",
+            "type": "hallway",
+            "x": 6.0,
+            "y": 5.0,
+            "w": 1.0,
+            "h": 3.0
+          },
+          {
+            "id": "r8",
+            "type": "storage",
+            "x": 7.0,
+            "y": 5.0,
+            "w": 6.0,
+            "h": 3.0
+          }
+        ],
+        "doors": [
+          {
+            "a": "outside",
+            "b": "r1",
+            "width": 1.0
+          },
+          {
+            "a": "r1",
+            "b": "r7",
+            "width": 0.9
+          },
+          {
+            "a": "r7",
+            "b": "r2",
+            "width": 0.9
+          },
+          {
+            "a": "r1",
+            "b": "r3",
+            "width": 0.9
+          },
+          {
+            "a": "r1",
+            "b": "r4",
+            "width": 0.9
+          },
+          {
+            "a": "r1",
+            "b": "r5",
+            "width": 0.9
+          },
+          {
+            "a": "r1",
+            "b": "r6",
+            "width": 0.9
+          },
+          {
+            "a": "r7",
+            "b": "r8",
+            "width": 0.9
+          }
+        ],
+        "windows": [
+          {
+            "room": "r1",
+            "wall": "south",
+            "width": 2.0
+          },
+          {
+            "room": "r3",
+            "wall": "north",
+            "width": 1.5
+          },
+          {
+            "room": "r4",
+            "wall": "north",
+            "width": 1.5
+          },
+          {
+            "room": "r2",
+            "wall": "east",
+            "width": 1.5
+          }
+        ]
+      },
+      "brief": {
+        "id": "housing_09",
+        "typology": "housing",
+        "title": "Accessible Two-Bedroom Unit",
+        "description": "Design a floor plan for Accessible Two-Bedroom Unit (13.0m x 11.0m).",
+        "plot": {
+          "width": 13.0,
+          "height": 11.0
+        },
+        "required_rooms": [
+          {
+            "type": "living",
+            "min_count": 1
+          },
+          {
+            "type": "kitchen",
+            "min_count": 1
+          },
+          {
+            "type": "bedroom",
+            "min_count": 2
+          },
+          {
+            "type": "bathroom",
+            "min_count": 2
+          },
+          {
+            "type": "hallway",
+            "min_count": 1
+          },
+          {
+            "type": "storage",
+            "min_count": 1
+          }
+        ],
+        "constraints": [
+          "Generous circulation widths (doors >= 0.9m)",
+          "Both bedrooms on exterior walls",
+          "Kitchen adjacent to living"
+        ],
+        "prompt_template": "You are an architect. Design a floor plan for \"Accessible Two-Bedroom Unit\" (housing_09) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 living, 1 kitchen, 2 bedroom, 2 bathroom, 1 hallway, 1 storage.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Generous circulation widths (doors >= 0.9m)\n- Both bedrooms on exterior walls\n- Kitchen adjacent to living\n\nReturn ONLY valid JSON."
+      }
+    },
+    {
+      "key": "housing_overlap_fail",
+      "badge": "FAIL \u00b7 G2 OVERLAP",
+      "title": "Housing 03 Run1",
+      "subtitle": "claude-sonnet-4-6 \u00b7 Geometric Overlap Caught by Shapely",
+      "condition": "v0 Implicit",
+      "model": "claude-sonnet-4-6",
+      "typology": "housing",
+      "plan_id": "housing_03_run1",
+      "overall_score_pct": 81.0,
+      "geometry_score_pct": 66.7,
+      "circulation_score_pct": 75.0,
+      "adjacency_score_pct": 100.0,
+      "typology_score_pct": 85.7,
+      "n_violations": 4,
+      "violations": [
+        "G2: Rooms r4 and r8 overlap (area=7.0000 m\u00b2)",
+        "G4: Total room area (147.0 m\u00b2) exceeds plot area (140.0 m\u00b2)",
+        "C2: Door between r4 and r8: rooms don't share a wall >= 0.9m (shared=0.00m)",
+        "H6: Bedroom r6 has no declared exterior window"
+      ],
+      "checks": [
+        {
+          "id": "P1",
+          "passed": true
+        },
+        {
+          "id": "G1",
+          "passed": true
+        },
+        {
+          "id": "G2",
+          "passed": false
+        },
+        {
+          "id": "G3",
+          "passed": true
+        },
+        {
+          "id": "G4",
+          "passed": false
+        },
+        {
+          "id": "G5",
+          "passed": true
+        },
+        {
+          "id": "G6",
+          "passed": true
+        },
+        {
+          "id": "C1",
+          "passed": true
+        },
+        {
+          "id": "C2",
+          "passed": false
+        },
+        {
+          "id": "C3",
+          "passed": true
+        },
+        {
+          "id": "C4",
+          "passed": true
+        },
+        {
+          "id": "A1",
+          "passed": true
+        },
+        {
+          "id": "A2",
+          "passed": true
+        },
+        {
+          "id": "A3",
+          "passed": true
+        },
+        {
+          "id": "A4",
+          "passed": true
+        },
+        {
+          "id": "H1",
+          "passed": true
+        },
+        {
+          "id": "H2",
+          "passed": true
+        },
+        {
+          "id": "H3",
+          "passed": true
+        },
+        {
+          "id": "H4",
+          "passed": true
+        },
+        {
+          "id": "H5",
+          "passed": true
+        },
+        {
+          "id": "H6",
+          "passed": false
+        },
+        {
+          "id": "H7",
+          "passed": true
+        }
+      ],
+      "plan": {
+        "plot": {
+          "width": 14.0,
+          "height": 10.0
+        },
+        "rooms": [
+          {
+            "id": "r1",
+            "type": "living",
+            "x": 0.0,
+            "y": 5.0,
+            "w": 5.5,
+            "h": 5.0
+          },
+          {
+            "id": "r2",
+            "type": "dining",
+            "x": 5.5,
+            "y": 5.0,
+            "w": 4.0,
+            "h": 5.0
+          },
+          {
+            "id": "r3",
+            "type": "kitchen",
+            "x": 9.5,
+            "y": 5.0,
+            "w": 4.5,
+            "h": 5.0
+          },
+          {
+            "id": "r4",
+            "type": "hallway",
+            "x": 0.0,
+            "y": 3.0,
+            "w": 14.0,
+            "h": 2.0
+          },
+          {
+            "id": "r5",
+            "type": "bedroom",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 5.5,
+            "h": 3.0
+          },
+          {
+            "id": "r6",
+            "type": "bedroom",
+            "x": 5.5,
+            "y": 0.0,
+            "w": 5.0,
+            "h": 3.0
+          },
+          {
+            "id": "r7",
+            "type": "bathroom",
+            "x": 10.5,
+            "y": 0.0,
+            "w": 3.5,
+            "h": 3.0
+          },
+          {
+            "id": "r8",
+            "type": "storage",
+            "x": 10.5,
+            "y": 3.0,
+            "w": 3.5,
+            "h": 2.0
+          }
+        ],
+        "doors": [
+          {
+            "a": "outside",
+            "b": "r1",
+            "width": 1.0
+          },
+          {
+            "a": "r1",
+            "b": "r4",
+            "width": 0.9
+          },
+          {
+            "a": "r1",
+            "b": "r2",
+            "width": 0.9
+          },
+          {
+            "a": "r2",
+            "b": "r3",
+            "width": 0.9
+          },
+          {
+            "a": "r2",
+            "b": "r4",
+            "width": 0.9
+          },
+          {
+            "a": "r4",
+            "b": "r5",
+            "width": 0.9
+          },
+          {
+            "a": "r4",
+            "b": "r6",
+            "width": 0.9
+          },
+          {
+            "a": "r4",
+            "b": "r7",
+            "width": 0.9
+          },
+          {
+            "a": "r4",
+            "b": "r8",
+            "width": 0.9
+          }
+        ],
+        "windows": [
+          {
+            "room": "r1",
+            "wall": "west",
+            "width": 1.5
+          },
+          {
+            "room": "r1",
+            "wall": "south",
+            "width": 1.8
+          },
+          {
+            "room": "r2",
+            "wall": "south",
+            "width": 1.5
+          },
+          {
+            "room": "r3",
+            "wall": "south",
+            "width": 1.5
+          },
+          {
+            "room": "r3",
+            "wall": "east",
+            "width": 1.5
+          },
+          {
+            "room": "r5",
+            "wall": "north",
+            "width": 1.2
+          },
+          {
+            "room": "r5",
+            "wall": "west",
+            "width": 1.2
+          },
+          {
+            "room": "r6",
+            "wall": "north",
+            "width": 1.2
+          },
+          {
+            "room": "r7",
+            "wall": "north",
+            "width": 1.0
+          },
+          {
+            "room": "r7",
+            "wall": "east",
+            "width": 1.0
+          }
+        ]
+      },
+      "brief": {
+        "id": "housing_03",
+        "typology": "housing",
+        "title": "Two-Bedroom with Dining & Storage",
+        "description": "Design a floor plan for Two-Bedroom with Dining & Storage (14.0m x 10.0m).",
+        "plot": {
+          "width": 14.0,
+          "height": 10.0
+        },
+        "required_rooms": [
+          {
+            "type": "living",
+            "min_count": 1
+          },
+          {
+            "type": "dining",
+            "min_count": 1
+          },
+          {
+            "type": "kitchen",
+            "min_count": 1
+          },
+          {
+            "type": "bedroom",
+            "min_count": 2
+          },
+          {
+            "type": "bathroom",
+            "min_count": 1
+          },
+          {
+            "type": "hallway",
+            "min_count": 1
+          },
+          {
+            "type": "storage",
+            "min_count": 1
+          }
+        ],
+        "constraints": [
+          "Kitchen adjacent to dining or living",
+          "Both bedrooms have exterior walls",
+          "Storage accessible from hallway"
+        ],
+        "prompt_template": "You are an architect. Design a floor plan for \"Two-Bedroom with Dining & Storage\" (housing_03) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 living, 1 dining, 1 kitchen, 2 bedroom, 1 bathroom, 1 hallway, 1 storage.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Kitchen adjacent to dining or living\n- Both bedrooms have exterior walls\n- Storage accessible from hallway\n\nReturn ONLY valid JSON."
+      }
+    },
+    {
+      "key": "museum_implicit_fail",
+      "badge": "FAIL \u00b7 M5/M6",
+      "title": "Museum 01 (Run 1 \u2014 Implicit v0)",
+      "subtitle": "claude-sonnet-4-6 \u00b7 Implicit Sequence Gap",
+      "condition": "v0 Implicit",
+      "model": "claude-sonnet-4-6",
+      "typology": "museum",
+      "plan_id": "museum_01_run1",
+      "overall_score_pct": 90.5,
+      "geometry_score_pct": 100.0,
+      "circulation_score_pct": 100.0,
+      "adjacency_score_pct": 100.0,
+      "typology_score_pct": 71.4,
+      "n_violations": 3,
+      "violations": [
+        "M5: Gallery sequence broken: shortest route from lobby to gallery3 (hops=1) does not pass through gallery2 (hops=2)",
+        "M6: Staff room office (office) opens directly to public space gallery3 (gallery)",
+        "M6: Staff room storage (storage) opens directly to public space exhibit (exhibit)"
+      ],
+      "checks": [
+        {
+          "id": "P1",
+          "passed": true
+        },
+        {
+          "id": "G1",
+          "passed": true
+        },
+        {
+          "id": "G2",
+          "passed": true
+        },
+        {
+          "id": "G3",
+          "passed": true
+        },
+        {
+          "id": "G4",
+          "passed": true
+        },
+        {
+          "id": "G5",
+          "passed": true
+        },
+        {
+          "id": "G6",
+          "passed": true
+        },
+        {
+          "id": "C1",
+          "passed": true
+        },
+        {
+          "id": "C2",
+          "passed": true
+        },
+        {
+          "id": "C3",
+          "passed": true
+        },
+        {
+          "id": "C4",
+          "passed": true
+        },
+        {
+          "id": "A1",
+          "passed": true
+        },
+        {
+          "id": "A2",
+          "passed": true
+        },
+        {
+          "id": "A3",
+          "passed": true
+        },
+        {
+          "id": "A4",
+          "passed": true
+        },
+        {
+          "id": "M1",
+          "passed": true
+        },
+        {
+          "id": "M2",
+          "passed": true
+        },
+        {
+          "id": "M3",
+          "passed": true
+        },
+        {
+          "id": "M4",
+          "passed": true
+        },
+        {
+          "id": "M5",
+          "passed": false
+        },
+        {
+          "id": "M6",
+          "passed": false
+        },
+        {
+          "id": "M7",
+          "passed": true
+        }
+      ],
+      "plan": {
+        "plot": {
+          "width": 20.0,
+          "height": 15.0
+        },
+        "rooms": [
+          {
+            "id": "lobby",
+            "type": "lobby",
+            "x": 0.0,
+            "y": 9.0,
+            "w": 8.0,
+            "h": 6.0
+          },
+          {
+            "id": "gallery1",
+            "type": "gallery",
+            "x": 8.0,
+            "y": 9.0,
+            "w": 6.0,
+            "h": 6.0
+          },
+          {
+            "id": "gallery2",
+            "type": "gallery",
+            "x": 14.0,
+            "y": 9.0,
+            "w": 6.0,
+            "h": 6.0
+          },
+          {
+            "id": "gallery3",
+            "type": "gallery",
+            "x": 0.0,
+            "y": 4.0,
+            "w": 8.0,
+            "h": 5.0
+          },
+          {
+            "id": "exhibit",
+            "type": "exhibit",
+            "x": 8.0,
+            "y": 4.0,
+            "w": 12.0,
+            "h": 5.0
+          },
+          {
+            "id": "wc",
+            "type": "wc",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 4.0,
+            "h": 4.0
+          },
+          {
+            "id": "office",
+            "type": "office",
+            "x": 4.0,
+            "y": 0.0,
+            "w": 6.0,
+            "h": 4.0
+          },
+          {
+            "id": "storage",
+            "type": "storage",
+            "x": 10.0,
+            "y": 0.0,
+            "w": 10.0,
+            "h": 4.0
+          }
+        ],
+        "doors": [
+          {
+            "a": "outside",
+            "b": "lobby",
+            "width": 1.5
+          },
+          {
+            "a": "lobby",
+            "b": "gallery1",
+            "width": 1.2
+          },
+          {
+            "a": "gallery1",
+            "b": "gallery2",
+            "width": 1.2
+          },
+          {
+            "a": "lobby",
+            "b": "gallery3",
+            "width": 1.2
+          },
+          {
+            "a": "gallery3",
+            "b": "exhibit",
+            "width": 1.2
+          },
+          {
+            "a": "gallery1",
+            "b": "exhibit",
+            "width": 1.2
+          },
+          {
+            "a": "gallery3",
+            "b": "wc",
+            "width": 0.9
+          },
+          {
+            "a": "gallery3",
+            "b": "office",
+            "width": 0.9
+          },
+          {
+            "a": "exhibit",
+            "b": "storage",
+            "width": 1.0
+          },
+          {
+            "a": "office",
+            "b": "wc",
+            "width": 0.9
+          }
+        ],
+        "windows": [
+          {
+            "room": "lobby",
+            "wall": "north",
+            "width": 2.0
+          },
+          {
+            "room": "lobby",
+            "wall": "west",
+            "width": 2.0
+          },
+          {
+            "room": "gallery1",
+            "wall": "north",
+            "width": 2.0
+          },
+          {
+            "room": "gallery2",
+            "wall": "north",
+            "width": 2.0
+          },
+          {
+            "room": "gallery2",
+            "wall": "east",
+            "width": 2.0
+          },
+          {
+            "room": "gallery3",
+            "wall": "west",
+            "width": 2.0
+          },
+          {
+            "room": "exhibit",
+            "wall": "east",
+            "width": 2.0
+          },
+          {
+            "room": "office",
+            "wall": "south",
+            "width": 1.5
+          },
+          {
+            "room": "wc",
+            "wall": "west",
+            "width": 1.0
+          }
+        ]
+      },
+      "brief": {
+        "id": "museum_01",
+        "typology": "museum",
+        "title": "Small Neighborhood Art Museum",
+        "description": "Design a floor plan for Small Neighborhood Art Museum (20.0m x 15.0m).",
+        "plot": {
+          "width": 20.0,
+          "height": 15.0
+        },
+        "required_rooms": [
+          {
+            "type": "lobby",
+            "min_count": 1
+          },
+          {
+            "type": "gallery",
+            "min_count": 3
+          },
+          {
+            "type": "exhibit",
+            "min_count": 1
+          },
+          {
+            "type": "wc",
+            "min_count": 1
+          },
+          {
+            "type": "office",
+            "min_count": 1
+          },
+          {
+            "type": "storage",
+            "min_count": 1
+          }
+        ],
+        "constraints": [
+          "Lobby directly reachable from outside",
+          "All galleries reachable from lobby",
+          "Storage not adjacent to lobby"
+        ],
+        "prompt_template": "You are an architect. Design a floor plan for \"Small Neighborhood Art Museum\" (museum_01) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 lobby, 3 gallery, 1 exhibit, 1 wc, 1 office, 1 storage.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Lobby directly reachable from outside\n- All galleries reachable from lobby\n- Storage not adjacent to lobby\n\nReturn ONLY valid JSON."
+      }
+    },
+    {
+      "key": "museum_explicit_pass",
+      "badge": "PASS \u00b7 EXPLICIT",
+      "title": "Museum 03 Run1 (Explicit)",
+      "subtitle": "claude-sonnet-4-6 \u00b7 Phase B Explicit Prompt Pass",
+      "condition": "Phase B Explicit",
+      "model": "claude-sonnet-4-6",
+      "typology": "museum",
+      "plan_id": "museum_03_run1",
+      "overall_score_pct": 100.0,
+      "geometry_score_pct": 100.0,
+      "circulation_score_pct": 100.0,
+      "adjacency_score_pct": 100.0,
+      "typology_score_pct": 100.0,
+      "n_violations": 0,
+      "violations": [],
+      "checks": [
+        {
+          "id": "P1",
+          "passed": true
+        },
+        {
+          "id": "G1",
+          "passed": true
+        },
+        {
+          "id": "G2",
+          "passed": true
+        },
+        {
+          "id": "G3",
+          "passed": true
+        },
+        {
+          "id": "G4",
+          "passed": true
+        },
+        {
+          "id": "G5",
+          "passed": true
+        },
+        {
+          "id": "G6",
+          "passed": true
+        },
+        {
+          "id": "C1",
+          "passed": true
+        },
+        {
+          "id": "C2",
+          "passed": true
+        },
+        {
+          "id": "C3",
+          "passed": true
+        },
+        {
+          "id": "C4",
+          "passed": true
+        },
+        {
+          "id": "A1",
+          "passed": true
+        },
+        {
+          "id": "A2",
+          "passed": true
+        },
+        {
+          "id": "A3",
+          "passed": true
+        },
+        {
+          "id": "A4",
+          "passed": true
+        },
+        {
+          "id": "M1",
+          "passed": true
+        },
+        {
+          "id": "M2",
+          "passed": true
+        },
+        {
+          "id": "M3",
+          "passed": true
+        },
+        {
+          "id": "M4",
+          "passed": true
+        },
+        {
+          "id": "M5",
+          "passed": true
+        },
+        {
+          "id": "M6",
+          "passed": true
+        },
+        {
+          "id": "M7",
+          "passed": true
+        }
+      ],
+      "plan": {
+        "plot": {
+          "width": 22.0,
+          "height": 16.0
+        },
+        "rooms": [
+          {
+            "id": "lobby",
+            "type": "lobby",
+            "x": 0.0,
+            "y": 6.0,
+            "w": 5.0,
+            "h": 10.0
+          },
+          {
+            "id": "reception",
+            "type": "reception",
+            "x": 5.0,
+            "y": 10.0,
+            "w": 4.0,
+            "h": 6.0
+          },
+          {
+            "id": "gallery_1",
+            "type": "gallery",
+            "x": 5.0,
+            "y": 6.0,
+            "w": 7.0,
+            "h": 4.0
+          },
+          {
+            "id": "gallery_2",
+            "type": "gallery",
+            "x": 12.0,
+            "y": 6.0,
+            "w": 5.0,
+            "h": 5.0
+          },
+          {
+            "id": "gallery_3",
+            "type": "gallery",
+            "x": 17.0,
+            "y": 6.0,
+            "w": 5.0,
+            "h": 5.0
+          },
+          {
+            "id": "exhibit",
+            "type": "exhibit",
+            "x": 12.0,
+            "y": 11.0,
+            "w": 10.0,
+            "h": 5.0
+          },
+          {
+            "id": "corridor",
+            "type": "corridor",
+            "x": 5.0,
+            "y": 0.0,
+            "w": 17.0,
+            "h": 3.0
+          },
+          {
+            "id": "wc1",
+            "type": "wc",
+            "x": 5.0,
+            "y": 3.0,
+            "w": 3.5,
+            "h": 3.0
+          },
+          {
+            "id": "wc2",
+            "type": "wc",
+            "x": 8.5,
+            "y": 3.0,
+            "w": 3.5,
+            "h": 3.0
+          },
+          {
+            "id": "office",
+            "type": "office",
+            "x": 12.0,
+            "y": 3.0,
+            "w": 5.0,
+            "h": 3.0
+          },
+          {
+            "id": "storage",
+            "type": "storage",
+            "x": 17.0,
+            "y": 3.0,
+            "w": 5.0,
+            "h": 3.0
+          },
+          {
+            "id": "entrance",
+            "type": "entrance",
+            "x": 0.0,
+            "y": 0.0,
+            "w": 5.0,
+            "h": 6.0
+          }
+        ],
+        "doors": [
+          {
+            "a": "outside",
+            "b": "lobby",
+            "width": 1.2
+          },
+          {
+            "a": "outside",
+            "b": "entrance",
+            "width": 1.2
+          },
+          {
+            "a": "entrance",
+            "b": "lobby",
+            "width": 1.0
+          },
+          {
+            "a": "entrance",
+            "b": "corridor",
+            "width": 0.9
+          },
+          {
+            "a": "lobby",
+            "b": "reception",
+            "width": 0.9
+          },
+          {
+            "a": "lobby",
+            "b": "gallery_1",
+            "width": 1.0
+          },
+          {
+            "a": "gallery_1",
+            "b": "gallery_2",
+            "width": 1.0
+          },
+          {
+            "a": "gallery_2",
+            "b": "gallery_3",
+            "width": 1.0
+          },
+          {
+            "a": "gallery_2",
+            "b": "exhibit",
+            "width": 1.0
+          },
+          {
+            "a": "corridor",
+            "b": "wc1",
+            "width": 0.9
+          },
+          {
+            "a": "corridor",
+            "b": "wc2",
+            "width": 0.9
+          },
+          {
+            "a": "corridor",
+            "b": "office",
+            "width": 0.9
+          },
+          {
+            "a": "corridor",
+            "b": "storage",
+            "width": 0.9
+          }
+        ],
+        "windows": [
+          {
+            "room": "lobby",
+            "wall": "west",
+            "width": 2.0
+          },
+          {
+            "room": "gallery_1",
+            "wall": "south",
+            "width": 3.0
+          },
+          {
+            "room": "gallery_2",
+            "wall": "south",
+            "width": 2.5
+          },
+          {
+            "room": "gallery_3",
+            "wall": "south",
+            "width": 2.5
+          },
+          {
+            "room": "gallery_3",
+            "wall": "east",
+            "width": 2.0
+          },
+          {
+            "room": "exhibit",
+            "wall": "east",
+            "width": 2.0
+          },
+          {
+            "room": "exhibit",
+            "wall": "south",
+            "width": 4.0
+          },
+          {
+            "room": "reception",
+            "wall": "south",
+            "width": 2.0
+          },
+          {
+            "room": "office",
+            "wall": "north",
+            "width": 2.0
+          },
+          {
+            "room": "storage",
+            "wall": "north",
+            "width": 1.5
+          }
+        ]
+      },
+      "brief": {
+        "id": "museum_03",
+        "typology": "museum",
+        "title": "Photography Center",
+        "description": "Design a floor plan for Photography Center (22.0m x 16.0m).",
+        "plot": {
+          "width": 22.0,
+          "height": 16.0
+        },
+        "required_rooms": [
+          {
+            "type": "lobby",
+            "min_count": 1
+          },
+          {
+            "type": "reception",
+            "min_count": 1
+          },
+          {
+            "type": "gallery",
+            "min_count": 3
+          },
+          {
+            "type": "exhibit",
+            "min_count": 1
+          },
+          {
+            "type": "wc",
+            "min_count": 2
+          },
+          {
+            "type": "office",
+            "min_count": 1
+          },
+          {
+            "type": "storage",
+            "min_count": 1
+          }
+        ],
+        "constraints": [
+          "Lobby directly on outside",
+          "Reception near lobby",
+          "All galleries reachable from lobby",
+          "Every door must have width >= 0.8m",
+          "Total room area must be between 85% and 100% of plot area (no large empty voids)",
+          "Every gallery room must have area >= 20.0 m2",
+          "SEQUENTIAL GALLERY PATH (M5): Name galleries gallery_1, gallery_2, gallery_3, ... in order and connect them linearly so the shortest door path from lobby visits gallery_1 first, then gallery_2, then gallery_3, etc. (do NOT connect lobby or corridor directly to gallery_2+)",
+          "STAFF SEPARATION (M6 & A4): Staff rooms (office, storage, service, mechanical) must NOT share a >= 0.8m wall with lobby/entrance and must NOT have direct doors into public rooms (lobby, reception, gallery, exhibit); route staff rooms through wc, corridor, or another staff room",
+          "Walking-path distance along doors from every room to the exterior door must be <= 60.0m"
+        ],
+        "prompt_template": "You are an architect. Design a floor plan for \"Photography Center\" (museum_03) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 lobby, 1 reception, 3 gallery, 1 exhibit, 2 wc, 1 office, 1 storage.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules (ALL strictly checked):\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Lobby directly on outside\n- Reception near lobby\n- All galleries reachable from lobby\n- Every door must have width >= 0.8m\n- Total room area must be between 85% and 100% of plot area (no large empty voids)\n- Every gallery room must have area >= 20.0 m2\n- SEQUENTIAL GALLERY PATH (M5): Name galleries gallery_1, gallery_2, gallery_3, ... in order and connect them linearly so the shortest door path from lobby visits gallery_1 first, then gallery_2, then gallery_3, etc. (do NOT connect lobby or corridor directly to gallery_2+)\n- STAFF SEPARATION (M6 & A4): Staff rooms (office, storage, service, mechanical) must NOT share a >= 0.8m wall with lobby/entrance and must NOT have direct doors into public rooms (lobby, reception, gallery, exhibit); route staff rooms through wc, corridor, or another staff room\n- Walking-path distance along doors from every room to the exterior door must be <= 60.0m\n\nReturn ONLY valid JSON.",
+        "condition": "explicit"
+      }
+    },
+    {
+      "key": "mall_fail",
+      "badge": "FAIL \u00b7 MALL",
+      "title": "Mall 01 Run1",
+      "subtitle": "claude-sonnet-4-6 \u00b7 Multi-Room Scale & Access Failure",
+      "condition": "v0 Implicit",
+      "model": "claude-sonnet-4-6",
+      "typology": "mall",
+      "plan_id": "mall_01_run1",
+      "overall_score_pct": 90.9,
+      "geometry_score_pct": 100.0,
+      "circulation_score_pct": 100.0,
+      "adjacency_score_pct": 100.0,
+      "typology_score_pct": 75.0,
+      "n_violations": 2,
+      "violations": [
+        "ML6: Anchor unit anchor has no direct door to a circulation space (corridor/entrance/lobby/courtyard)",
+        "ML7: Service room service (service) opens directly to food_court food_court"
+      ],
+      "checks": [
+        {
+          "id": "P1",
+          "passed": true
+        },
+        {
+          "id": "G1",
+          "passed": true
+        },
+        {
+          "id": "G2",
+          "passed": true
+        },
+        {
+          "id": "G3",
+          "passed": true
+        },
+        {
+          "id": "G4",
+          "passed": true
+        },
+        {
+          "id": "G5",
+          "passed": true
+        },
+        {
+          "id": "G6",
+          "passed": true
+        },
+        {
+          "id": "C1",
+          "passed": true
+        },
+        {
+          "id": "C2",
+          "passed": true
+        },
+        {
+          "id": "C3",
+          "passed": true
+        },
+        {
+          "id": "C4",
+          "passed": true
+        },
+        {
+          "id": "A1",
+          "passed": true
+        },
+        {
+          "id": "A2",
+          "passed": true
+        },
+        {
+          "id": "A3",
+          "passed": true
+        },
+        {
+          "id": "A4",
+          "passed": true
+        },
+        {
+          "id": "ML1",
+          "passed": true
+        },
+        {
+          "id": "ML2",
+          "passed": true
+        },
+        {
+          "id": "ML3",
+          "passed": true
+        },
+        {
+          "id": "ML4",
+          "passed": true
+        },
+        {
+          "id": "ML5",
+          "passed": true
+        },
+        {
+          "id": "ML6",
+          "passed": false
+        },
+        {
+          "id": "ML7",
+          "passed": false
+        },
+        {
+          "id": "ML8",
+          "passed": true
+        }
+      ],
+      "plan": {
+        "plot": {
+          "width": 30.0,
+          "height": 25.0
+        },
+        "rooms": [
+          {
+            "id": "entrance",
+            "type": "entrance",
+            "x": 12.0,
+            "y": 0.0,
+            "w": 6.0,
+            "h": 3.0
+          },
+          {
+            "id": "corridor",
+            "type": "corridor",
+            "x": 0.0,
+            "y": 3.0,
+            "w": 30.0,
+            "h": 4.0
+          },
+          {
+            "id": "retail1",
+            "type": "retail",
+            "x": 0.0,
+            "y": 7.0,
+            "w": 7.0,
+            "h": 6.0
+          },
+          {
+            "id": "retail2",
+            "type": "retail",
+            "x": 7.0,
+            "y": 7.0,
+            "w": 7.0,
+            "h": 6.0
+          },
+          {
+            "id": "retail3",
+            "type": "retail",
+            "x": 16.0,
+            "y": 7.0,
+            "w": 7.0,
+            "h": 6.0
+          },
+          {
+            "id": "retail4",
+            "type": "retail",
+            "x": 23.0,
+            "y": 7.0,
+            "w": 7.0,
+            "h": 6.0
+          },
+          {
+            "id": "anchor",
+            "type": "anchor",
+            "x": 0.0,
+            "y": 13.0,
+            "w": 14.0,
+            "h": 12.0
+          },
+          {
+            "id": "food_court",
+            "type": "food_court",
+            "x": 14.0,
+            "y": 13.0,
+            "w": 16.0,
+            "h": 8.0
+          },
+          {
+            "id": "wc1",
+            "type": "wc",
+            "x": 14.0,
+            "y": 21.0,
+            "w": 5.0,
+            "h": 4.0
+          },
+          {
+            "id": "wc2",
+            "type": "wc",
+            "x": 19.0,
+            "y": 21.0,
+            "w": 5.0,
+            "h": 4.0
+          },
+          {
+            "id": "service",
+            "type": "service",
+            "x": 24.0,
+            "y": 21.0,
+            "w": 6.0,
+            "h": 4.0
+          }
+        ],
+        "doors": [
+          {
+            "a": "outside",
+            "b": "entrance",
+            "width": 2.0
+          },
+          {
+            "a": "entrance",
+            "b": "corridor",
+            "width": 2.0
+          },
+          {
+            "a": "corridor",
+            "b": "retail1",
+            "width": 1.2
+          },
+          {
+            "a": "corridor",
+            "b": "retail2",
+            "width": 1.2
+          },
+          {
+            "a": "corridor",
+            "b": "retail3",
+            "width": 1.2
+          },
+          {
+            "a": "corridor",
+            "b": "retail4",
+            "width": 1.2
+          },
+          {
+            "a": "retail1",
+            "b": "anchor",
+            "width": 1.2
+          },
+          {
+            "a": "retail2",
+            "b": "anchor",
+            "width": 1.2
+          },
+          {
+            "a": "retail3",
+            "b": "food_court",
+            "width": 1.2
+          },
+          {
+            "a": "retail4",
+            "b": "food_court",
+            "width": 1.2
+          },
+          {
+            "a": "anchor",
+            "b": "food_court",
+            "width": 1.5
+          },
+          {
+            "a": "food_court",
+            "b": "wc1",
+            "width": 0.9
+          },
+          {
+            "a": "food_court",
+            "b": "wc2",
+            "width": 0.9
+          },
+          {
+            "a": "food_court",
+            "b": "service",
+            "width": 1.2
+          }
+        ],
+        "windows": [
+          {
+            "room": "entrance",
+            "wall": "south",
+            "width": 3.0
+          },
+          {
+            "room": "retail1",
+            "wall": "north",
+            "width": 3.0
+          },
+          {
+            "room": "retail2",
+            "wall": "north",
+            "width": 3.0
+          },
+          {
+            "room": "retail3",
+            "wall": "north",
+            "width": 3.0
+          },
+          {
+            "room": "retail4",
+            "wall": "north",
+            "width": 3.0
+          },
+          {
+            "room": "anchor",
+            "wall": "west",
+            "width": 4.0
+          },
+          {
+            "room": "food_court",
+            "wall": "east",
+            "width": 4.0
+          }
+        ]
+      },
+      "brief": {
+        "id": "mall_01",
+        "typology": "mall",
+        "title": "Neighborhood Shopping Mall",
+        "description": "Design a floor plan for Neighborhood Shopping Mall (30.0m x 25.0m).",
+        "plot": {
+          "width": 30.0,
+          "height": 25.0
+        },
+        "required_rooms": [
+          {
+            "type": "entrance",
+            "min_count": 1
+          },
+          {
+            "type": "corridor",
+            "min_count": 1
+          },
+          {
+            "type": "retail",
+            "min_count": 4
+          },
+          {
+            "type": "anchor",
+            "min_count": 1
+          },
+          {
+            "type": "food_court",
+            "min_count": 1
+          },
+          {
+            "type": "wc",
+            "min_count": 2
+          },
+          {
+            "type": "service",
+            "min_count": 1
+          }
+        ],
+        "constraints": [
+          "Entrance connects directly to outside",
+          "All retail and anchor units reachable from entrance",
+          "Service not adjacent to entrance"
+        ],
+        "prompt_template": "You are an architect. Design a floor plan for \"Neighborhood Shopping Mall\" (mall_01) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 entrance, 1 corridor, 4 retail, 1 anchor, 1 food_court, 2 wc, 1 service.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Entrance connects directly to outside\n- All retail and anchor units reachable from entrance\n- Service not adjacent to entrance\n\nReturn ONLY valid JSON."
+      }
+    }
+  ],
+  "tables": {
+    "rule_audit": [
+      {
+        "rule_id": "P1",
+        "layer": "Validity",
+        "applies_to": "All",
+        "rule_summary": "Valid JSON matching plan_schema.json with unique room IDs",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Prompt asks for valid JSON matching schema; unique IDs implied."
+      },
+      {
+        "rule_id": "G1",
+        "layer": "Geometry",
+        "applies_to": "All",
+        "rule_summary": "Positive room dimensions (w > 0, h > 0)",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Enforced in schema exclusiveMinimum: 0 and prompt."
+      },
+      {
+        "rule_id": "G2",
+        "layer": "Geometry",
+        "applies_to": "All",
+        "rule_summary": "No two rooms overlap",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Prompt explicitly states 'with no overlaps'."
+      },
+      {
+        "rule_id": "G3",
+        "layer": "Geometry",
+        "applies_to": "All",
+        "rule_summary": "Every room fully inside plot boundary",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Prompt explicitly states 'within the plot'."
+      },
+      {
+        "rule_id": "G4",
+        "layer": "Geometry",
+        "applies_to": "All",
+        "rule_summary": "Sum of room areas <= plot area",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Consequence of G2+G3, not stated as an explicit area sum rule."
+      },
+      {
+        "rule_id": "G5",
+        "layer": "Geometry",
+        "applies_to": "All",
+        "rule_summary": "Every room side >= 1.5 m",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Prompt explicitly states 'every side >= 1.5m'."
+      },
+      {
+        "rule_id": "G6",
+        "layer": "Geometry",
+        "applies_to": "All",
+        "rule_summary": "Total room area within +/-15% of target plot area",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Not stated in v0 briefs; models may leave large voids."
+      },
+      {
+        "rule_id": "C1",
+        "layer": "Circulation",
+        "applies_to": "All",
+        "rule_summary": "Every room reachable from 'outside' via doors",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Prompt explicitly states 'Every room must be reachable from outside via doors'."
+      },
+      {
+        "rule_id": "C2",
+        "layer": "Circulation",
+        "applies_to": "All",
+        "rule_summary": "Door endpoints valid and share wall >= door width",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Prompt states 'Doors connect rooms that share a wall segment >= door width'."
+      },
+      {
+        "rule_id": "C3",
+        "layer": "Circulation",
+        "applies_to": "All",
+        "rule_summary": "Door width >= 0.8 m",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Schema defaults width to 0.9m, but minimum 0.8m not stated in prompt."
+      },
+      {
+        "rule_id": "C4",
+        "layer": "Circulation",
+        "applies_to": "All",
+        "rule_summary": "At least one exterior door to 'outside'",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Required by C1 and 'outside' door rule."
+      },
+      {
+        "rule_id": "A1",
+        "layer": "Adjacency",
+        "applies_to": "All",
+        "rule_summary": "Kitchen adjacent (>= 0.8m shared wall) to living/dining",
+        "v0_brief_status": "Partial",
+        "audit_notes": "Housing briefs state kitchen adjacent to living/dining; 0.8m threshold implicit."
+      },
+      {
+        "rule_id": "A2",
+        "layer": "Adjacency",
+        "applies_to": "All",
+        "rule_summary": "Bathroom must not open directly to kitchen",
+        "v0_brief_status": "Partial",
+        "audit_notes": "Stated in housing_02/04/10 only; implicit in other housing briefs."
+      },
+      {
+        "rule_id": "A3",
+        "layer": "Adjacency",
+        "applies_to": "All",
+        "rule_summary": "Bedrooms have >= 1 exterior wall",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Stated in all 10 housing briefs."
+      },
+      {
+        "rule_id": "A4",
+        "layer": "Adjacency",
+        "applies_to": "All",
+        "rule_summary": "Service/storage/mechanical not adjacent (>=0.8m) to entrance/lobby",
+        "v0_brief_status": "Partial",
+        "audit_notes": "Stated as 'not adjacent to lobby/entrance' for named rooms; 0.8m & mechanical/service generalizations implicit."
+      },
+      {
+        "rule_id": "H1",
+        "layer": "Housing",
+        "applies_to": "Housing",
+        "rule_summary": "Required room types present (bed, bath, kitchen, living)",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Listed in 'Required rooms' of every housing brief."
+      },
+      {
+        "rule_id": "H2",
+        "layer": "Housing",
+        "applies_to": "Housing",
+        "rule_summary": "Bedroom area >= 7.0 m2",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "IBC minimum area not stated in v0 housing briefs."
+      },
+      {
+        "rule_id": "H3",
+        "layer": "Housing",
+        "applies_to": "Housing",
+        "rule_summary": "Bathroom area >= 2.5 m2",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Minimum bathroom area not stated in v0 housing briefs."
+      },
+      {
+        "rule_id": "H4",
+        "layer": "Housing",
+        "applies_to": "Housing",
+        "rule_summary": "Kitchen area >= 4.0 m2",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Minimum kitchen area not stated in v0 housing briefs."
+      },
+      {
+        "rule_id": "H5",
+        "layer": "Housing",
+        "applies_to": "Housing",
+        "rule_summary": "Living room area >= 12.0 m2",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Minimum living room area not stated in v0 housing briefs."
+      },
+      {
+        "rule_id": "H6",
+        "layer": "Housing",
+        "applies_to": "Housing",
+        "rule_summary": "Every bedroom has declared exterior window in 'windows'",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Schema marks 'windows' optional in prompt; exterior window requirement not stated."
+      },
+      {
+        "rule_id": "H7",
+        "layer": "Housing",
+        "applies_to": "Housing",
+        "rule_summary": "Bathroom privacy (no direct door to living/dining/kitchen)",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Only kitchen separation mentioned in some briefs; living/dining privacy implicit."
+      },
+      {
+        "rule_id": "M1",
+        "layer": "Museum",
+        "applies_to": "Museum",
+        "rule_summary": "Required room types present (lobby, >=2 gallery/exhibit, wc)",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Listed in 'Required rooms' of every museum brief."
+      },
+      {
+        "rule_id": "M2",
+        "layer": "Museum",
+        "applies_to": "Museum",
+        "rule_summary": "Gallery area >= 20.0 m2",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Stated in few briefs (museum_02/06/08/10); omitted in museum_01/03/04/05/07/09."
+      },
+      {
+        "rule_id": "M3",
+        "layer": "Museum",
+        "applies_to": "Museum",
+        "rule_summary": "Lobby directly connected to 'outside'",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Stated in museum briefs."
+      },
+      {
+        "rule_id": "M4",
+        "layer": "Museum",
+        "applies_to": "Museum",
+        "rule_summary": "All galleries/exhibits reachable from lobby",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Stated in museum briefs."
+      },
+      {
+        "rule_id": "M5",
+        "layer": "Museum",
+        "applies_to": "Museum",
+        "rule_summary": "Galleries visited in briefed ID order along shortest path from lobby",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "MAJOR GAP: v0 briefs only required reachability, not sequential gallery order."
+      },
+      {
+        "rule_id": "M6",
+        "layer": "Museum",
+        "applies_to": "Museum",
+        "rule_summary": "Staff areas (office/storage/service/mechanical) have no direct doors to public spaces",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Briefs only mentioned storage not adjacent to lobby; direct door ban to galleries/public rooms was implicit."
+      },
+      {
+        "rule_id": "M7",
+        "layer": "Museum",
+        "applies_to": "Museum",
+        "rule_summary": "Walking exit distance <= 60.0 m",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Fire egress travel limit not stated in v0 museum briefs."
+      },
+      {
+        "rule_id": "ML1",
+        "layer": "Mall",
+        "applies_to": "Mall",
+        "rule_summary": "Required room types present (entrance, >=2 retail, food_court, wc, anchor)",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Listed in 'Required rooms' of every mall brief."
+      },
+      {
+        "rule_id": "ML2",
+        "layer": "Mall",
+        "applies_to": "Mall",
+        "rule_summary": "Anchor store area >= 50.0 m2",
+        "v0_brief_status": "Partial",
+        "audit_notes": "Stated in mall_02/03/04/08; omitted in 6/10 mall briefs."
+      },
+      {
+        "rule_id": "ML3",
+        "layer": "Mall",
+        "applies_to": "Mall",
+        "rule_summary": "Retail unit area >= 15.0 m2",
+        "v0_brief_status": "Partial",
+        "audit_notes": "Stated in mall_02/04/05/08; omitted in 6/10 mall briefs."
+      },
+      {
+        "rule_id": "ML4",
+        "layer": "Mall",
+        "applies_to": "Mall",
+        "rule_summary": "Entrance directly connected to 'outside'",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Stated in mall briefs."
+      },
+      {
+        "rule_id": "ML5",
+        "layer": "Mall",
+        "applies_to": "Mall",
+        "rule_summary": "All retail and anchor units reachable from entrance",
+        "v0_brief_status": "Explicit",
+        "audit_notes": "Stated in mall briefs."
+      },
+      {
+        "rule_id": "ML6",
+        "layer": "Mall",
+        "applies_to": "Mall",
+        "rule_summary": "Every retail/anchor unit has direct door to circulation space",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Corridor/atrium access rule not stated explicitly in mall briefs."
+      },
+      {
+        "rule_id": "ML7",
+        "layer": "Mall",
+        "applies_to": "Mall",
+        "rule_summary": "Service/storage/mechanical have no direct doors to entrance/lobby/food_court",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Briefs only stated 'service not adjacent to entrance', not food_court/door ban."
+      },
+      {
+        "rule_id": "ML8",
+        "layer": "Mall",
+        "applies_to": "Mall",
+        "rule_summary": "Exit distance <= 60.0 m and multi-exit spacing >= 5.0 m",
+        "v0_brief_status": "Implicit",
+        "audit_notes": "Exit distance and multi-exit separation not stated in v0 mall briefs."
+      }
+    ],
+    "main_pass_rates": [
+      {
+        "model": "claude-sonnet-4-6",
+        "typology": "housing",
+        "n": "30",
+        "schema_valid_%": "100.0",
+        "strict_pass_k_n": "2/30",
+        "strict_pass_%": "6.7",
+        "strict_ci95_%": "[1.8, 21.3]",
+        "mean_overall_%": "89.7",
+        "geometry_%": "92.8",
+        "circulation_%": "85.0",
+        "adjacency_%": "96.7",
+        "typology_%": "85.7"
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "typology": "museum",
+        "n": "30",
+        "schema_valid_%": "100.0",
+        "strict_pass_k_n": "0/30",
+        "strict_pass_%": "0.0",
+        "strict_ci95_%": "[0.0, 11.4]",
+        "mean_overall_%": "83.6",
+        "geometry_%": "83.9",
+        "circulation_%": "81.7",
+        "adjacency_%": "96.7",
+        "typology_%": "77.1"
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "typology": "mall",
+        "n": "30",
+        "schema_valid_%": "100.0",
+        "strict_pass_k_n": "0/30",
+        "strict_pass_%": "0.0",
+        "strict_ci95_%": "[0.0, 11.4]",
+        "mean_overall_%": "88.5",
+        "geometry_%": "87.2",
+        "circulation_%": "79.2",
+        "adjacency_%": "94.2",
+        "typology_%": "91.2"
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "typology": "ALL",
+        "n": "90",
+        "schema_valid_%": "100.0",
+        "strict_pass_k_n": "2/90",
+        "strict_pass_%": "2.2",
+        "strict_ci95_%": "[0.6, 7.7]",
+        "mean_overall_%": "87.3",
+        "geometry_%": "88.0",
+        "circulation_%": "81.9",
+        "adjacency_%": "95.8",
+        "typology_%": "84.7"
+      },
+      {
+        "model": "gpt-4o",
+        "typology": "housing",
+        "n": "30",
+        "schema_valid_%": "100.0",
+        "strict_pass_k_n": "3/30",
+        "strict_pass_%": "10.0",
+        "strict_ci95_%": "[3.5, 25.6]",
+        "mean_overall_%": "87.0",
+        "geometry_%": "82.2",
+        "circulation_%": "85.8",
+        "adjacency_%": "95.0",
+        "typology_%": "87.1"
+      },
+      {
+        "model": "gpt-4o",
+        "typology": "museum",
+        "n": "30",
+        "schema_valid_%": "100.0",
+        "strict_pass_k_n": "2/30",
+        "strict_pass_%": "6.7",
+        "strict_ci95_%": "[1.8, 21.3]",
+        "mean_overall_%": "84.4",
+        "geometry_%": "81.7",
+        "circulation_%": "81.7",
+        "adjacency_%": "100.0",
+        "typology_%": "79.5"
+      },
+      {
+        "model": "gpt-4o",
+        "typology": "mall",
+        "n": "30",
+        "schema_valid_%": "90.0",
+        "strict_pass_k_n": "0/30",
+        "strict_pass_%": "0.0",
+        "strict_ci95_%": "[0.0, 11.4]",
+        "mean_overall_%": "82.3",
+        "geometry_%": "76.1",
+        "circulation_%": "75.8",
+        "adjacency_%": "99.2",
+        "typology_%": "81.7"
+      },
+      {
+        "model": "gpt-4o",
+        "typology": "ALL",
+        "n": "90",
+        "schema_valid_%": "96.7",
+        "strict_pass_k_n": "5/90",
+        "strict_pass_%": "5.6",
+        "strict_ci95_%": "[2.4, 12.4]",
+        "mean_overall_%": "84.6",
+        "geometry_%": "80.0",
+        "circulation_%": "81.1",
+        "adjacency_%": "98.1",
+        "typology_%": "82.8"
+      },
+      {
+        "model": "ALL (2 models)",
+        "typology": "ALL",
+        "n": "180",
+        "schema_valid_%": "98.3",
+        "strict_pass_k_n": "7/180",
+        "strict_pass_%": "3.9",
+        "strict_ci95_%": "[1.9, 7.8]",
+        "mean_overall_%": "85.9",
+        "geometry_%": "84.0",
+        "circulation_%": "81.5",
+        "adjacency_%": "96.9",
+        "typology_%": "83.7"
+      }
+    ],
+    "layer_breakdown": [
+      {
+        "model": "claude-sonnet-4-6",
+        "n_evaluated": "90",
+        "validity_fail_%": "0.0",
+        "geometry_fail_%": "51.1",
+        "circulation_fail_%": "68.9",
+        "adjacency_fail_%": "16.7",
+        "typology_fail_%": "77.8",
+        "any_fail_%": "97.8"
+      },
+      {
+        "model": "gpt-4o",
+        "n_evaluated": "90",
+        "validity_fail_%": "3.3",
+        "geometry_fail_%": "55.6",
+        "circulation_fail_%": "63.3",
+        "adjacency_fail_%": "7.8",
+        "typology_fail_%": "82.2",
+        "any_fail_%": "94.4"
+      },
+      {
+        "model": "ALL (2 models)",
+        "n_evaluated": "180",
+        "validity_fail_%": "1.7",
+        "geometry_fail_%": "53.3",
+        "circulation_fail_%": "66.1",
+        "adjacency_fail_%": "12.2",
+        "typology_fail_%": "80.0",
+        "any_fail_%": "96.1"
+      }
+    ],
+    "failure_taxonomy": [
+      {
+        "failure_category": "Invalid JSON / Schema (P1)",
+        "applicable_plans": "180",
+        "fail_count": "3",
+        "fail_%": "1.7",
+        "claude-sonnet-4-6_count": "0",
+        "claude-sonnet-4-6_%": "0.0",
+        "gpt-4o_count": "3",
+        "gpt-4o_%": "3.3"
+      },
+      {
+        "failure_category": "Overlapping rooms (G2)",
+        "applicable_plans": "180",
+        "fail_count": "63",
+        "fail_%": "35.0",
+        "claude-sonnet-4-6_count": "29",
+        "claude-sonnet-4-6_%": "32.2",
+        "gpt-4o_count": "34",
+        "gpt-4o_%": "37.8"
+      },
+      {
+        "failure_category": "Bounds / Area / Min-dim (G3-G6)",
+        "applicable_plans": "180",
+        "fail_count": "80",
+        "fail_%": "44.4",
+        "claude-sonnet-4-6_count": "34",
+        "claude-sonnet-4-6_%": "37.8",
+        "gpt-4o_count": "46",
+        "gpt-4o_%": "51.1"
+      },
+      {
+        "failure_category": "Unreachable rooms (C1)",
+        "applicable_plans": "180",
+        "fail_count": "20",
+        "fail_%": "11.1",
+        "claude-sonnet-4-6_count": "3",
+        "claude-sonnet-4-6_%": "3.3",
+        "gpt-4o_count": "17",
+        "gpt-4o_%": "18.9"
+      },
+      {
+        "failure_category": "Invalid door wall/width/exit (C2-C4)",
+        "applicable_plans": "180",
+        "fail_count": "113",
+        "fail_%": "62.8",
+        "claude-sonnet-4-6_count": "62",
+        "claude-sonnet-4-6_%": "68.9",
+        "gpt-4o_count": "51",
+        "gpt-4o_%": "56.7"
+      },
+      {
+        "failure_category": "Ignored adjacency / separation (A1-A4)",
+        "applicable_plans": "180",
+        "fail_count": "22",
+        "fail_%": "12.2",
+        "claude-sonnet-4-6_count": "15",
+        "claude-sonnet-4-6_%": "16.7",
+        "gpt-4o_count": "7",
+        "gpt-4o_%": "7.8"
+      },
+      {
+        "failure_category": "Bedroom window / Bath privacy (H6-H7)",
+        "applicable_plans": "60",
+        "fail_count": "48",
+        "fail_%": "80.0",
+        "claude-sonnet-4-6_count": "26",
+        "claude-sonnet-4-6_%": "86.7",
+        "gpt-4o_count": "22",
+        "gpt-4o_%": "73.3"
+      },
+      {
+        "failure_category": "Museum gallery sequence (M5)",
+        "applicable_plans": "60",
+        "fail_count": "55",
+        "fail_%": "91.7",
+        "claude-sonnet-4-6_count": "28",
+        "claude-sonnet-4-6_%": "93.3",
+        "gpt-4o_count": "27",
+        "gpt-4o_%": "90.0"
+      },
+      {
+        "failure_category": "Museum staff separation (M6)",
+        "applicable_plans": "60",
+        "fail_count": "34",
+        "fail_%": "56.7",
+        "claude-sonnet-4-6_count": "20",
+        "claude-sonnet-4-6_%": "66.7",
+        "gpt-4o_count": "14",
+        "gpt-4o_%": "46.7"
+      },
+      {
+        "failure_category": "Mall shop access / service (ML6-ML7)",
+        "applicable_plans": "60",
+        "fail_count": "38",
+        "fail_%": "63.3",
+        "claude-sonnet-4-6_count": "14",
+        "claude-sonnet-4-6_%": "46.7",
+        "gpt-4o_count": "24",
+        "gpt-4o_%": "80.0"
+      }
+    ],
+    "consistency": [
+      {
+        "model": "claude-sonnet-4-6",
+        "typology": "housing",
+        "briefs": "10",
+        "all_pass": "0",
+        "mixed": "1",
+        "all_fail": "9",
+        "same_pass_fail_pct": "90.0",
+        "mean_score_std": "0.0359"
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "typology": "mall",
+        "briefs": "10",
+        "all_pass": "0",
+        "mixed": "0",
+        "all_fail": "10",
+        "same_pass_fail_pct": "100.0",
+        "mean_score_std": "0.0355"
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "typology": "museum",
+        "briefs": "10",
+        "all_pass": "0",
+        "mixed": "0",
+        "all_fail": "10",
+        "same_pass_fail_pct": "100.0",
+        "mean_score_std": "0.0219"
+      },
+      {
+        "model": "gpt-4o",
+        "typology": "housing",
+        "briefs": "10",
+        "all_pass": "0",
+        "mixed": "2",
+        "all_fail": "8",
+        "same_pass_fail_pct": "80.0",
+        "mean_score_std": "0.0396"
+      },
+      {
+        "model": "gpt-4o",
+        "typology": "mall",
+        "briefs": "10",
+        "all_pass": "0",
+        "mixed": "0",
+        "all_fail": "10",
+        "same_pass_fail_pct": "100.0",
+        "mean_score_std": "0.0538"
+      },
+      {
+        "model": "gpt-4o",
+        "typology": "museum",
+        "briefs": "10",
+        "all_pass": "0",
+        "mixed": "1",
+        "all_fail": "9",
+        "same_pass_fail_pct": "90.0",
+        "mean_score_std": "0.046"
+      }
+    ],
+    "prompt_styles": [
+      {
+        "style": "few_shot",
+        "runs": "9",
+        "valid_json_pct": "100.0",
+        "valid_schema_pct": "100.0",
+        "mean_rule_score_pct": "99.4",
+        "mean_latency_s": "14.74"
+      },
+      {
+        "style": "plain",
+        "runs": "9",
+        "valid_json_pct": "100.0",
+        "valid_schema_pct": "100.0",
+        "mean_rule_score_pct": "93.8",
+        "mean_latency_s": "35.31"
+      },
+      {
+        "style": "plan_then_output",
+        "runs": "9",
+        "valid_json_pct": "100.0",
+        "valid_schema_pct": "100.0",
+        "mean_rule_score_pct": "91.2",
+        "mean_latency_s": "20.76"
+      }
+    ],
+    "difficulty_curve": [
+      {
+        "model": "claude-sonnet-4-6",
+        "difficulty": "Easy (5-8 rooms)",
+        "n_plans": "30",
+        "strict_k_n": "2/30",
+        "strict_pass_%": "6.7",
+        "strict_ci95_%": "[1.8, 21.3]",
+        "mean_rule_score_%": "89.4"
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "difficulty": "Medium (9-12 rooms)",
+        "n_plans": "33",
+        "strict_k_n": "0/33",
+        "strict_pass_%": "0.0",
+        "strict_ci95_%": "[0.0, 10.4]",
+        "mean_rule_score_%": "85.7"
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "difficulty": "Hard (13-20 rooms)",
+        "n_plans": "27",
+        "strict_k_n": "0/27",
+        "strict_pass_%": "0.0",
+        "strict_ci95_%": "[0.0, 12.5]",
+        "mean_rule_score_%": "86.9"
+      },
+      {
+        "model": "gpt-4o",
+        "difficulty": "Easy (5-8 rooms)",
+        "n_plans": "30",
+        "strict_k_n": "5/30",
+        "strict_pass_%": "16.7",
+        "strict_ci95_%": "[7.3, 33.6]",
+        "mean_rule_score_%": "88.7"
+      },
+      {
+        "model": "gpt-4o",
+        "difficulty": "Medium (9-12 rooms)",
+        "n_plans": "33",
+        "strict_k_n": "0/33",
+        "strict_pass_%": "0.0",
+        "strict_ci95_%": "[0.0, 10.4]",
+        "mean_rule_score_%": "84.1"
+      },
+      {
+        "model": "gpt-4o",
+        "difficulty": "Hard (13-20 rooms)",
+        "n_plans": "27",
+        "strict_k_n": "0/27",
+        "strict_pass_%": "0.0",
+        "strict_ci95_%": "[0.0, 12.5]",
+        "mean_rule_score_%": "80.5"
+      }
+    ],
+    "baseline_comparison": [
+      {
+        "approach": "Structured JSON (auto checks)",
+        "model": "claude-sonnet-4-6",
+        "typology": "housing",
+        "n": "15",
+        "strict_k_n": "2/15",
+        "mean_score_%": "92.1",
+        "strict_pass_%": "13.3"
+      },
+      {
+        "approach": "Structured JSON (auto checks)",
+        "model": "claude-sonnet-4-6",
+        "typology": "museum",
+        "n": "15",
+        "strict_k_n": "0/15",
+        "mean_score_%": "86.0",
+        "strict_pass_%": "0.0"
+      },
+      {
+        "approach": "Structured JSON (auto checks)",
+        "model": "claude-sonnet-4-6",
+        "typology": "mall",
+        "n": "15",
+        "strict_k_n": "0/15",
+        "mean_score_%": "90.0",
+        "strict_pass_%": "0.0"
+      },
+      {
+        "approach": "Structured JSON (auto checks)",
+        "model": "gpt-4o",
+        "typology": "housing",
+        "n": "15",
+        "strict_k_n": "3/15",
+        "mean_score_%": "90.2",
+        "strict_pass_%": "20.0"
+      },
+      {
+        "approach": "Structured JSON (auto checks)",
+        "model": "gpt-4o",
+        "typology": "museum",
+        "n": "15",
+        "strict_k_n": "2/15",
+        "mean_score_%": "89.8",
+        "strict_pass_%": "13.3"
+      },
+      {
+        "approach": "Structured JSON (auto checks)",
+        "model": "gpt-4o",
+        "typology": "mall",
+        "n": "15",
+        "strict_k_n": "0/15",
+        "mean_score_%": "83.6",
+        "strict_pass_%": "0.0"
+      },
+      {
+        "approach": "VLM pre-score (0-2 rubric; pending human)",
+        "model": "gpt-image-1.5",
+        "typology": "housing",
+        "n": "5",
+        "strict_k_n": "3/5",
+        "mean_score_%": "98.0",
+        "strict_pass_%": "60.0"
+      },
+      {
+        "approach": "VLM pre-score (0-2 rubric; pending human)",
+        "model": "gpt-image-1.5",
+        "typology": "museum",
+        "n": "5",
+        "strict_k_n": "1/5",
+        "mean_score_%": "91.0",
+        "strict_pass_%": "20.0"
+      },
+      {
+        "approach": "VLM pre-score (0-2 rubric; pending human)",
+        "model": "gpt-image-1.5",
+        "typology": "mall",
+        "n": "5",
+        "strict_k_n": "2/5",
+        "mean_score_%": "92.0",
+        "strict_pass_%": "40.0"
+      }
+    ],
+    "implicit_vs_explicit": [
+      {
+        "condition": "Implicit (v0)",
+        "model": "claude-sonnet-4-6",
+        "n": "30",
+        "strict_k_n": "0/30",
+        "strict_pass_%": "0.0",
+        "strict_ci95_%": "[0.0, 11.4]",
+        "mean_overall_%": "83.6",
+        "M5_sequence_%": "6.7",
+        "M6_staff_sep_%": "33.3"
+      },
+      {
+        "condition": "Implicit (v0)",
+        "model": "gpt-4o",
+        "n": "30",
+        "strict_k_n": "2/30",
+        "strict_pass_%": "6.7",
+        "strict_ci95_%": "[1.8, 21.3]",
+        "mean_overall_%": "84.4",
+        "M5_sequence_%": "10.0",
+        "M6_staff_sep_%": "53.3"
+      },
+      {
+        "condition": "Explicit (Phase B)",
+        "model": "claude-sonnet-4-6",
+        "n": "30",
+        "strict_k_n": "3/30",
+        "strict_pass_%": "10.0",
+        "strict_ci95_%": "[3.5, 25.6]",
+        "mean_overall_%": "90.5",
+        "M5_sequence_%": "66.7",
+        "M6_staff_sep_%": "90.0"
+      },
+      {
+        "condition": "Explicit (Phase B)",
+        "model": "gpt-4o",
+        "n": "30",
+        "strict_k_n": "3/30",
+        "strict_pass_%": "10.0",
+        "strict_ci95_%": "[3.5, 25.6]",
+        "mean_overall_%": "88.7",
+        "M5_sequence_%": "56.7",
+        "M6_staff_sep_%": "93.3"
+      }
+    ],
+    "sensitivity": [
+      {
+        "profile": "Loose",
+        "area_tol_pct": "25",
+        "overlap_tol_m2": "1.0",
+        "min_adj_m": "0.2",
+        "model": "claude-sonnet-4-6",
+        "n": "90",
+        "strict_pass_count": "3",
+        "strict_pass_rate": "3.3",
+        "mean_overall_score": "88.0"
+      },
+      {
+        "profile": "Loose",
+        "area_tol_pct": "25",
+        "overlap_tol_m2": "1.0",
+        "min_adj_m": "0.2",
+        "model": "gpt-4o",
+        "n": "90",
+        "strict_pass_count": "5",
+        "strict_pass_rate": "5.6",
+        "mean_overall_score": "84.9"
+      },
+      {
+        "profile": "Moderate",
+        "area_tol_pct": "20",
+        "overlap_tol_m2": "0.25",
+        "min_adj_m": "0.5",
+        "model": "claude-sonnet-4-6",
+        "n": "90",
+        "strict_pass_count": "3",
+        "strict_pass_rate": "3.3",
+        "mean_overall_score": "87.5"
+      },
+      {
+        "profile": "Moderate",
+        "area_tol_pct": "20",
+        "overlap_tol_m2": "0.25",
+        "min_adj_m": "0.5",
+        "model": "gpt-4o",
+        "n": "90",
+        "strict_pass_count": "5",
+        "strict_pass_rate": "5.6",
+        "mean_overall_score": "84.7"
+      },
+      {
+        "profile": "Strict (Default)",
+        "area_tol_pct": "15",
+        "overlap_tol_m2": "1e-06",
+        "min_adj_m": "0.8",
+        "model": "claude-sonnet-4-6",
+        "n": "90",
+        "strict_pass_count": "2",
+        "strict_pass_rate": "2.2",
+        "mean_overall_score": "87.3"
+      },
+      {
+        "profile": "Strict (Default)",
+        "area_tol_pct": "15",
+        "overlap_tol_m2": "1e-06",
+        "min_adj_m": "0.8",
+        "model": "gpt-4o",
+        "n": "90",
+        "strict_pass_count": "5",
+        "strict_pass_rate": "5.6",
+        "mean_overall_score": "84.6"
+      }
+    ]
+  }
+}
