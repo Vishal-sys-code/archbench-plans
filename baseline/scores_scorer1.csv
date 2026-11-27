@@ -1,0 +1,16 @@
+brief_id,typology,tool,image_path,scorer,scale_plausibility,wall_continuity,door_circulation_logic,room_labels_readable_correct,required_adjacencies_satisfied,notes
+housing_01,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_01.png,gpt-4o-vision,2,2,2,2,2,"All criteria are met with correct dimensions, labels, and adjacencies."
+housing_02,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_02.png,gpt-4o-vision,2,2,2,2,2,All criteria are satisfied with correct dimensions and adjacencies.
+housing_03,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_03.png,gpt-4o-vision,2,2,2,2,2,"All criteria are met with correct dimensions, labels, and adjacencies."
+housing_04,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_04.png,gpt-4o-vision,2,2,2,2,2,All criteria are satisfied with correct room placements and adjacencies.
+housing_05,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_05.png,gpt-4o-vision,2,2,2,2,2,"All criteria are met with correct dimensions, labels, and adjacencies."
+museum_01,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_01.png,gpt-4o-vision,2,2,2,2,2,All criteria are met with correct room placements and adjacencies.
+museum_02,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_02.png,gpt-4o-vision,2,2,2,2,1,Storage is not sufficiently separated from the lobby.
+museum_03,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_03.png,gpt-4o-vision,2,2,2,1,1,"Two exhibits instead of one, and galleries not all directly reachable from lobby."
+museum_04,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_04.png,gpt-4o-vision,2,2,2,2,2,"All criteria are satisfied with correct dimensions, labels, and adjacencies."
+museum_05,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_05.png,gpt-4o-vision,2,2,2,2,2,"All criteria are met with correct dimensions, labels, and logical layout."
+mall_01,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_01.png,gpt-4o-vision,2,2,2,2,2,All criteria are fully satisfied with correct layout and labeling.
+mall_02,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_02.png,gpt-4o-vision,2,2,2,2,2,"All criteria are met with correct dimensions, labels, and adjacencies."
+mall_03,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_03.png,gpt-4o-vision,2,2,2,2,2,"All criteria are met with correct dimensions, labels, and logical layout."
+mall_04,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_04.png,gpt-4o-vision,2,2,2,2,2,All criteria are met with correct room placements and dimensions.
+mall_05,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_05.png,gpt-4o-vision,2,2,2,2,1,"Service room is adjacent to the entrance, violating constraints."

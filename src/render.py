@@ -77,13 +77,17 @@ def render_plan(
     room_map = {r["id"]: r for r in rooms}
 
     pw, ph = plot["width"], plot["height"]
+    min_x = min([0.0] + [r["x"] for r in rooms])
+    min_y = min([0.0] + [r["y"] for r in rooms])
+    max_x = max([pw] + [r["x"] + r["w"] for r in rooms])
+    max_y = max([ph] + [r["y"] + r["h"] for r in rooms])
     if figsize is None:
-        scale = min(0.8, 12.0 / max(pw, ph))
-        figsize = (max(6.0, pw * scale + 2.5), max(5.0, ph * scale + 2.0))
+        scale = min(0.8, 12.0 / max(max_x - min_x, max_y - min_y))
+        figsize = (max(6.0, (max_x - min_x) * scale + 2.5), max(5.0, (max_y - min_y) * scale + 2.0))
 
     fig, ax = plt.subplots(1, 1, figsize=figsize)
-    ax.set_xlim(-0.5, pw + 0.5)
-    ax.set_ylim(-0.5, ph + 0.5)
+    ax.set_xlim(min_x - 0.5, max_x + 0.5)
+    ax.set_ylim(min_y - 0.5, max_y + 0.5)
     ax.set_aspect("equal")
     ax.set_title(title, fontsize=13, fontweight="bold", pad=10)
 

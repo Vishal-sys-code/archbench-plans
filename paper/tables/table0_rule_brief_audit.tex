@@ -1,0 +1,43 @@
+\begin{tabular}{llllll}
+\toprule
+rule_id & layer & applies_to & rule_summary & v0_brief_status & audit_notes \\
+\midrule
+P1 & Validity & All & Valid JSON matching plan_schema.json with unique room IDs & Explicit & Prompt asks for valid JSON matching schema; unique IDs implied. \\
+G1 & Geometry & All & Positive room dimensions (w > 0, h > 0) & Explicit & Enforced in schema exclusiveMinimum: 0 and prompt. \\
+G2 & Geometry & All & No two rooms overlap & Explicit & Prompt explicitly states 'with no overlaps'. \\
+G3 & Geometry & All & Every room fully inside plot boundary & Explicit & Prompt explicitly states 'within the plot'. \\
+G4 & Geometry & All & Sum of room areas <= plot area & Implicit & Consequence of G2+G3, not stated as an explicit area sum rule. \\
+G5 & Geometry & All & Every room side >= 1.5 m & Explicit & Prompt explicitly states 'every side >= 1.5m'. \\
+G6 & Geometry & All & Total room area within +/-15% of target plot area & Implicit & Not stated in v0 briefs; models may leave large voids. \\
+C1 & Circulation & All & Every room reachable from 'outside' via doors & Explicit & Prompt explicitly states 'Every room must be reachable from outside via doors'. \\
+C2 & Circulation & All & Door endpoints valid and share wall >= door width & Explicit & Prompt states 'Doors connect rooms that share a wall segment >= door width'. \\
+C3 & Circulation & All & Door width >= 0.8 m & Implicit & Schema defaults width to 0.9m, but minimum 0.8m not stated in prompt. \\
+C4 & Circulation & All & At least one exterior door to 'outside' & Explicit & Required by C1 and 'outside' door rule. \\
+A1 & Adjacency & All & Kitchen adjacent (>= 0.8m shared wall) to living/dining & Partial & Housing briefs state kitchen adjacent to living/dining; 0.8m threshold implicit. \\
+A2 & Adjacency & All & Bathroom must not open directly to kitchen & Partial & Stated in housing_02/04/10 only; implicit in other housing briefs. \\
+A3 & Adjacency & All & Bedrooms have >= 1 exterior wall & Explicit & Stated in all 10 housing briefs. \\
+A4 & Adjacency & All & Service/storage/mechanical not adjacent (>=0.8m) to entrance/lobby & Partial & Stated as 'not adjacent to lobby/entrance' for named rooms; 0.8m & mechanical/service generalizations implicit. \\
+H1 & Housing & Housing & Required room types present (bed, bath, kitchen, living) & Explicit & Listed in 'Required rooms' of every housing brief. \\
+H2 & Housing & Housing & Bedroom area >= 7.0 m2 & Implicit & IBC minimum area not stated in v0 housing briefs. \\
+H3 & Housing & Housing & Bathroom area >= 2.5 m2 & Implicit & Minimum bathroom area not stated in v0 housing briefs. \\
+H4 & Housing & Housing & Kitchen area >= 4.0 m2 & Implicit & Minimum kitchen area not stated in v0 housing briefs. \\
+H5 & Housing & Housing & Living room area >= 12.0 m2 & Implicit & Minimum living room area not stated in v0 housing briefs. \\
+H6 & Housing & Housing & Every bedroom has declared exterior window in 'windows' & Implicit & Schema marks 'windows' optional in prompt; exterior window requirement not stated. \\
+H7 & Housing & Housing & Bathroom privacy (no direct door to living/dining/kitchen) & Implicit & Only kitchen separation mentioned in some briefs; living/dining privacy implicit. \\
+M1 & Museum & Museum & Required room types present (lobby, >=2 gallery/exhibit, wc) & Explicit & Listed in 'Required rooms' of every museum brief. \\
+M2 & Museum & Museum & Gallery area >= 20.0 m2 & Implicit & Stated in few briefs (museum_02/06/08/10); omitted in museum_01/03/04/05/07/09. \\
+M3 & Museum & Museum & Lobby directly connected to 'outside' & Explicit & Stated in museum briefs. \\
+M4 & Museum & Museum & All galleries/exhibits reachable from lobby & Explicit & Stated in museum briefs. \\
+M5 & Museum & Museum & Galleries visited in briefed ID order along shortest path from lobby & Implicit & MAJOR GAP: v0 briefs only required reachability, not sequential gallery order. \\
+M6 & Museum & Museum & Staff areas (office/storage/service/mechanical) have no direct doors to public spaces & Implicit & Briefs only mentioned storage not adjacent to lobby; direct door ban to galleries/public rooms was implicit. \\
+M7 & Museum & Museum & Walking exit distance <= 60.0 m & Implicit & Fire egress travel limit not stated in v0 museum briefs. \\
+ML1 & Mall & Mall & Required room types present (entrance, >=2 retail, food_court, wc, anchor) & Explicit & Listed in 'Required rooms' of every mall brief. \\
+ML2 & Mall & Mall & Anchor store area >= 50.0 m2 & Partial & Stated in mall_02/03/04/08; omitted in 6/10 mall briefs. \\
+ML3 & Mall & Mall & Retail unit area >= 15.0 m2 & Partial & Stated in mall_02/04/05/08; omitted in 6/10 mall briefs. \\
+ML4 & Mall & Mall & Entrance directly connected to 'outside' & Explicit & Stated in mall briefs. \\
+ML5 & Mall & Mall & All retail and anchor units reachable from entrance & Explicit & Stated in mall briefs. \\
+ML6 & Mall & Mall & Every retail/anchor unit has direct door to circulation space & Implicit & Corridor/atrium access rule not stated explicitly in mall briefs. \\
+ML7 & Mall & Mall & Service/storage/mechanical have no direct doors to entrance/lobby/food_court & Implicit & Briefs only stated 'service not adjacent to entrance', not food_court/door ban. \\
+ML8 & Mall & Mall & Exit distance <= 60.0 m and multi-exit spacing >= 5.0 m & Implicit & Exit distance and multi-exit separation not stated in v0 mall briefs. \\
+\bottomrule
+\end{tabular}

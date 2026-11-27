@@ -1,0 +1,4 @@
+style,runs,valid_json_rate,valid_schema_rate,mean_rule_score,mean_latency_s
+few_shot,9,100.0,100.0,99.4,14.74
+plain,9,100.0,100.0,93.8,35.31
+plan_then_output,9,100.0,100.0,91.2,20.76

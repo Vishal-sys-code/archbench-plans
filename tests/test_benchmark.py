@@ -15,6 +15,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.baseline_agreement import compute_agreement
+from src.baseline_generate import BASELINE_BRIEF_IDS, RUBRIC_CRITERIA, build_image_prompt
 from src.parse import PlanSemanticError, compute_parse_rates, load_plan, parse_plan
 from src.evaluate import evaluate_plan, results_to_csv
 from src.generate import (
@@ -271,6 +273,52 @@ class TestRenderAndGenerateHelpers(unittest.TestCase):
             self.assertEqual(s["api_error"], 1)
             self.assertAlmostEqual(s["json_rate"], 0.5)
             self.assertAlmostEqual(s["schema_rate"], 0.25)
+
+    def test_baseline_subset_and_prompts(self):
+        self.assertEqual(len(BASELINE_BRIEF_IDS), 15)
+        for typo in ("housing", "museum", "mall"):
+            self.assertEqual(sum(1 for b in BASELINE_BRIEF_IDS if b.startswith(typo)), 5)
+        prompt = build_image_prompt(load_brief("housing_01"))
+        self.assertIn("10.0m x 8.0m", prompt)
+        self.assertNotIn("$schema", prompt)
+
+    def test_baseline_agreement_calculation(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            s1 = root / "s1.csv"
+            s2 = root / "s2.csv"
+            merged = root / "merged.csv"
+            report = root / "report.md"
+
+            fields = ["brief_id", "typology", "tool", "image_path", "scorer", *RUBRIC_CRITERIA, "notes"]
+            rows1 = [
+                {"brief_id": "housing_01", "typology": "housing", "tool": "img", "image_path": "p1", "scorer": "her",
+                 "scale_plausibility": 2, "wall_continuity": 1, "door_circulation_logic": 1,
+                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 0, "notes": "ok"},
+                {"brief_id": "museum_01", "typology": "museum", "tool": "img", "image_path": "p2", "scorer": "her",
+                 "scale_plausibility": 1, "wall_continuity": 1, "door_circulation_logic": 0,
+                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 1, "notes": ""},
+            ]
+            rows2 = [
+                {"brief_id": "housing_01", "typology": "housing", "tool": "img", "image_path": "p1", "scorer": "ruzina",
+                 "scale_plausibility": 2, "wall_continuity": 1, "door_circulation_logic": 2,
+                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 0, "notes": ""},
+                {"brief_id": "museum_01", "typology": "museum", "tool": "img", "image_path": "p2", "scorer": "ruzina",
+                 "scale_plausibility": 1, "wall_continuity": 0, "door_circulation_logic": 0,
+                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 1, "notes": ""},
+            ]
+            for p, rows in ((s1, rows1), (s2, rows2)):
+                with open(p, "w", newline="", encoding="utf-8") as f:
+                    w = csv.DictWriter(f, fieldnames=fields)
+                    w.writeheader()
+                    w.writerows(rows)
+
+            res = compute_agreement(s1, s2, merged_out=merged, report_out=report)
+            self.assertEqual(res["n_images"], 2)
+            self.assertEqual(res["n_paired_ratings"], 10)
+            self.assertAlmostEqual(res["exact_agreement"], 0.8)
+            self.assertAlmostEqual(res["within_one_agreement"], 1.0)
+            self.assertTrue(merged.exists() and report.exists())
 
 
 if __name__ == "__main__":
