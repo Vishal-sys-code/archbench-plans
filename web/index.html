@@ -148,7 +148,7 @@
         <a href="#results">Empirical Data</a>
         <a href="#experiments">Museum &amp; Tolerance</a>
         <a href="#baseline">Image vs. Code</a>
-        <a href="#docs">Docs &amp; Vercel</a>
+        <a href="#limitations">Limitations</a>
       </nav>
 
       <div class="header-actions">
@@ -178,7 +178,7 @@
 
           <div class="hero-cta-row">
             <a href="#inspector" class="btn-primary">Inspect Live Generated Plans ↓</a>
-            <a href="#docs" class="btn-secondary">Run Pipeline &amp; Deploy Guide</a>
+            <a href="./assets/archbench_paper.pdf" target="_blank" rel="noopener" class="btn-secondary">Read 4-Page Paper (PDF)</a>
           </div>
 
           <div class="kpi-strip">
@@ -550,45 +550,22 @@
       </div>
     </section>
 
-    <!-- SECTION 07: DOCUMENTATION, LIMITATIONS & VERCEL DEPLOYMENT -->
-    <section id="docs" class="section">
+    <!-- SECTION 07: SCOPE & STUDY LIMITATIONS -->
+    <section id="limitations" class="section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="sheet-id">DRAWING A-07 · REPRODUCIBILITY, LIMITATIONS &amp; DEPLOY</span>
-            <h2>Open engineering documentation &amp; Vercel deployment</h2>
+            <span class="sheet-id">DRAWING A-07 · SCOPE &amp; BOUNDARY CONDITIONS</span>
+            <h2>Explicitly documented study limitations</h2>
           </div>
           <p class="section-desc">
-            Designed so any reviewer can clone tag <code>v1-final-numbers</code>, run all <code>27</code> pytest checks offline, regenerate all paper tables &amp; figures, and deploy this site directly to Vercel.
+            Every benchmark claim is bounded by six transparent geometric, methodological, and evaluation constraints stated alongside our paper findings.
           </p>
         </div>
 
         <div class="docs-grid reveal">
-          <div class="doc-card">
-            <h3>1. Reproduce Locally (No API Keys Needed)</h3>
-            <pre class="code-pre small"><code>git clone --branch v1-final-numbers &lt;repo-url&gt;
-cd archbench-plans
-pip install -r requirements.txt
-python -m pytest -v            # 27 passed
-python src/audit_and_sensitivity.py
-jupyter nbconvert --to notebook --execute --inplace analysis/make_tables.ipynb</code></pre>
-            <p class="doc-note">Verified in a clean fresh clone with <code>env_exists=False</code> and zero committed credentials.</p>
-          </div>
-
-          <div class="doc-card">
-            <h3>2. Deploy This Site on Vercel</h3>
-            <pre class="code-pre small"><code># Option A: Vercel CLI from repository root
-npx vercel --prod
-
-# Option B: Connect GitHub repo on vercel.com
-# Root vercel.json configures:
-#   "framework": null, "buildCommand": null,
-#   "outputDirectory": "web", "cleanUrls": true</code></pre>
-            <p class="doc-note">Static Edge CDN deployment with zero npm build dependencies—ready in seconds.</p>
-          </div>
-
           <div class="doc-card full-span">
-            <h3>3. Explicitly Documented Study Limitations</h3>
+            <h3>Six Scope Constraints</h3>
             <ol class="limits-list">
               <li><strong>Axis-aligned rectangles only:</strong> Rooms use orthogonal bounding boxes (<code>x, y, w, h</code>), excluding L-shaped or diagonal floorplates.</li>
               <li><strong>2D single-storey footprints only:</strong> Multi-floor vertical circulation (stairs/elevators), structural grids, and MEP systems are omitted.</li>
