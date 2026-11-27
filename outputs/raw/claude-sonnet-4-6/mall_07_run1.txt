@@ -1,0 +1,278 @@
+```json
+{
+  "plot": {
+    "width": 34.0,
+    "height": 22.0
+  },
+  "rooms": [
+    {
+      "id": "ent1",
+      "type": "entrance",
+      "x": 0.0,
+      "y": 8.0,
+      "w": 4.0,
+      "h": 6.0
+    },
+    {
+      "id": "ent2",
+      "type": "entrance",
+      "x": 30.0,
+      "y": 8.0,
+      "w": 4.0,
+      "h": 6.0
+    },
+    {
+      "id": "cor1",
+      "type": "corridor",
+      "x": 4.0,
+      "y": 8.0,
+      "w": 26.0,
+      "h": 6.0
+    },
+    {
+      "id": "ret1",
+      "type": "retail",
+      "x": 4.0,
+      "y": 14.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "ret2",
+      "type": "retail",
+      "x": 9.0,
+      "y": 14.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "ret3",
+      "type": "retail",
+      "x": 14.0,
+      "y": 14.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "ret4",
+      "type": "retail",
+      "x": 4.0,
+      "y": 4.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "ret5",
+      "type": "retail",
+      "x": 9.0,
+      "y": 4.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "anc1",
+      "type": "anchor",
+      "x": 19.0,
+      "y": 14.0,
+      "w": 11.0,
+      "h": 8.0
+    },
+    {
+      "id": "fc1",
+      "type": "food_court",
+      "x": 14.0,
+      "y": 0.0,
+      "w": 16.0,
+      "h": 8.0
+    },
+    {
+      "id": "wc1",
+      "type": "wc",
+      "x": 4.0,
+      "y": 18.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "wc2",
+      "type": "wc",
+      "x": 9.0,
+      "y": 18.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "svc1",
+      "type": "service",
+      "x": 14.0,
+      "y": 18.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "fill1",
+      "type": "storage",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 14.0,
+      "h": 8.0
+    },
+    {
+      "id": "fill2",
+      "type": "storage",
+      "x": 0.0,
+      "y": 14.0,
+      "w": 4.0,
+      "h": 8.0
+    },
+    {
+      "id": "fill3",
+      "type": "storage",
+      "x": 19.0,
+      "y": 18.0,
+      "w": 11.0,
+      "h": 4.0
+    },
+    {
+      "id": "fill4",
+      "type": "storage",
+      "x": 30.0,
+      "y": 0.0,
+      "w": 4.0,
+      "h": 8.0
+    },
+    {
+      "id": "fill5",
+      "type": "storage",
+      "x": 30.0,
+      "y": 14.0,
+      "w": 4.0,
+      "h": 8.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "ent1",
+      "width": 2.0
+    },
+    {
+      "a": "outside",
+      "b": "ent2",
+      "width": 2.0
+    },
+    {
+      "a": "ent1",
+      "b": "cor1",
+      "width": 2.0
+    },
+    {
+      "a": "ent2",
+      "b": "cor1",
+      "width": 2.0
+    },
+    {
+      "a": "cor1",
+      "b": "ret1",
+      "width": 1.5
+    },
+    {
+      "a": "cor1",
+      "b": "ret2",
+      "width": 1.5
+    },
+    {
+      "a": "cor1",
+      "b": "ret3",
+      "width": 1.5
+    },
+    {
+      "a": "cor1",
+      "b": "ret4",
+      "width": 1.5
+    },
+    {
+      "a": "cor1",
+      "b": "ret5",
+      "width": 1.5
+    },
+    {
+      "a": "cor1",
+      "b": "anc1",
+      "width": 2.0
+    },
+    {
+      "a": "cor1",
+      "b": "fc1",
+      "width": 2.0
+    },
+    {
+      "a": "cor1",
+      "b": "wc1",
+      "width": 1.2
+    },
+    {
+      "a": "cor1",
+      "b": "wc2",
+      "width": 1.2
+    },
+    {
+      "a": "ret3",
+      "b": "svc1",
+      "width": 1.2
+    },
+    {
+      "a": "svc1",
+      "b": "anc1",
+      "width": 1.2
+    }
+  ],
+  "windows": [
+    {
+      "room": "ent1",
+      "wall": "west",
+      "width": 2.0
+    },
+    {
+      "room": "ent2",
+      "wall": "east",
+      "width": 2.0
+    },
+    {
+      "room": "ret1",
+      "wall": "south",
+      "width": 2.0
+    },
+    {
+      "room": "ret2",
+      "wall": "south",
+      "width": 2.0
+    },
+    {
+      "room": "ret3",
+      "wall": "south",
+      "width": 2.0
+    },
+    {
+      "room": "ret4",
+      "wall": "north",
+      "width": 2.0
+    },
+    {
+      "room": "ret5",
+      "wall": "north",
+      "width": 2.0
+    },
+    {
+      "room": "fc1",
+      "wall": "north",
+      "width": 4.0
+    },
+    {
+      "room": "anc1",
+      "wall": "south",
+      "width": 4.0
+    }
+  ]
+}
+```

@@ -1,0 +1,39 @@
+{
+  "plot": { "width": 30.0, "height": 25.0 },
+  "rooms": [
+    { "id": "entrance",   "type": "entrance",    "x": 12.0, "y": 0.0,  "w": 6.0,  "h": 3.0  },
+    { "id": "corridor",   "type": "corridor",    "x": 0.0,  "y": 3.0,  "w": 30.0, "h": 3.0  },
+    { "id": "retail_01",  "type": "retail",      "x": 0.0,  "y": 6.0,  "w": 7.0,  "h": 6.0  },
+    { "id": "retail_02",  "type": "retail",      "x": 7.0,  "y": 6.0,  "w": 7.0,  "h": 6.0  },
+    { "id": "retail_03",  "type": "retail",      "x": 14.0, "y": 6.0,  "w": 7.0,  "h": 6.0  },
+    { "id": "retail_04",  "type": "retail",      "x": 21.0, "y": 6.0,  "w": 9.0,  "h": 6.0  },
+    { "id": "anchor",     "type": "anchor",      "x": 0.0,  "y": 12.0, "w": 14.0, "h": 13.0 },
+    { "id": "food_court", "type": "food_court",  "x": 14.0, "y": 12.0, "w": 10.0, "h": 13.0 },
+    { "id": "wc_01",      "type": "wc",          "x": 24.0, "y": 12.0, "w": 3.0,  "h": 6.0  },
+    { "id": "wc_02",      "type": "wc",          "x": 24.0, "y": 18.0, "w": 3.0,  "h": 7.0  },
+    { "id": "service",    "type": "service",     "x": 27.0, "y": 12.0, "w": 3.0,  "h": 13.0 }
+  ],
+  "doors": [
+    { "a": "outside",    "b": "entrance",   "width": 2.0 },
+    { "a": "entrance",   "b": "corridor",   "width": 2.0 },
+    { "a": "corridor",   "b": "retail_01",  "width": 1.2 },
+    { "a": "corridor",   "b": "retail_02",  "width": 1.2 },
+    { "a": "corridor",   "b": "retail_03",  "width": 1.2 },
+    { "a": "corridor",   "b": "retail_04",  "width": 1.2 },
+    { "a": "corridor",   "b": "anchor",     "width": 1.5 },
+    { "a": "corridor",   "b": "food_court", "width": 1.5 },
+    { "a": "corridor",   "b": "wc_01",      "width": 0.9 },
+    { "a": "food_court", "b": "wc_01",      "width": 0.9 },
+    { "a": "wc_01",      "b": "wc_02",      "width": 0.9 },
+    { "a": "wc_02",      "b": "service",    "width": 0.9 }
+  ],
+  "windows": [
+    { "room": "entrance",   "wall": "south", "width": 3.0 },
+    { "room": "retail_01",  "wall": "north", "width": 3.0 },
+    { "room": "retail_02",  "wall": "north", "width": 3.0 },
+    { "room": "retail_03",  "wall": "north", "width": 3.0 },
+    { "room": "retail_04",  "wall": "north", "width": 3.0 },
+    { "room": "anchor",     "wall": "south", "width": 6.0 },
+    { "room": "food_court", "wall": "south", "width": 5.0 }
+  ]
+}

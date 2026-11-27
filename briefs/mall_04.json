@@ -1,0 +1,50 @@
+{
+  "id": "mall_04",
+  "typology": "mall",
+  "title": "Food-Hall Focused Retail Center",
+  "description": "Design a floor plan for Food-Hall Focused Retail Center (32.0m x 24.0m).",
+  "plot": {
+    "width": 32.0,
+    "height": 24.0
+  },
+  "required_rooms": [
+    {
+      "type": "entrance",
+      "min_count": 1
+    },
+    {
+      "type": "corridor",
+      "min_count": 1
+    },
+    {
+      "type": "retail",
+      "min_count": 4
+    },
+    {
+      "type": "anchor",
+      "min_count": 1
+    },
+    {
+      "type": "food_court",
+      "min_count": 2
+    },
+    {
+      "type": "wc",
+      "min_count": 2
+    },
+    {
+      "type": "service",
+      "min_count": 1
+    },
+    {
+      "type": "storage",
+      "min_count": 1
+    }
+  ],
+  "constraints": [
+    "Service and storage away from entrance",
+    "Anchor >= 50 m\u00b2, retail >= 15 m\u00b2",
+    "All retail reachable from entrance"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for \"Food-Hall Focused Retail Center\" (mall_04) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 entrance, 1 corridor, 4 retail, 1 anchor, 2 food_court, 2 wc, 1 service, 1 storage.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Service and storage away from entrance\n- Anchor >= 50 m\u00b2, retail >= 15 m\u00b2\n- All retail reachable from entrance\n\nReturn ONLY valid JSON."
+}

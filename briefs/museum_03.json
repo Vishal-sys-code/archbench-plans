@@ -1,0 +1,46 @@
+{
+  "id": "museum_03",
+  "typology": "museum",
+  "title": "Photography Center",
+  "description": "Design a floor plan for Photography Center (22.0m x 16.0m).",
+  "plot": {
+    "width": 22.0,
+    "height": 16.0
+  },
+  "required_rooms": [
+    {
+      "type": "lobby",
+      "min_count": 1
+    },
+    {
+      "type": "reception",
+      "min_count": 1
+    },
+    {
+      "type": "gallery",
+      "min_count": 3
+    },
+    {
+      "type": "exhibit",
+      "min_count": 1
+    },
+    {
+      "type": "wc",
+      "min_count": 2
+    },
+    {
+      "type": "office",
+      "min_count": 1
+    },
+    {
+      "type": "storage",
+      "min_count": 1
+    }
+  ],
+  "constraints": [
+    "Lobby directly on outside",
+    "Reception near lobby",
+    "All galleries reachable from lobby"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for \"Photography Center\" (museum_03) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 lobby, 1 reception, 3 gallery, 1 exhibit, 2 wc, 1 office, 1 storage.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Lobby directly on outside\n- Reception near lobby\n- All galleries reachable from lobby\n\nReturn ONLY valid JSON."
+}

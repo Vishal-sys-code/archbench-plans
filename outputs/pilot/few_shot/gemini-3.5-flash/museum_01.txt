@@ -1,0 +1,136 @@
+{
+  "plot": {
+    "width": 20.0,
+    "height": 15.0
+  },
+  "rooms": [
+    {
+      "id": "r_lobby",
+      "type": "lobby",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 8.0,
+      "h": 5.0
+    },
+    {
+      "id": "r_office",
+      "type": "office",
+      "x": 8.0,
+      "y": 0.0,
+      "w": 6.0,
+      "h": 5.0
+    },
+    {
+      "id": "r_wc",
+      "type": "wc",
+      "x": 14.0,
+      "y": 0.0,
+      "w": 6.0,
+      "h": 5.0
+    },
+    {
+      "id": "r_gallery1",
+      "type": "gallery",
+      "x": 0.0,
+      "y": 5.0,
+      "w": 8.0,
+      "h": 5.0
+    },
+    {
+      "id": "r_gallery2",
+      "type": "gallery",
+      "x": 8.0,
+      "y": 5.0,
+      "w": 6.0,
+      "h": 5.0
+    },
+    {
+      "id": "r_exhibit",
+      "type": "exhibit",
+      "x": 14.0,
+      "y": 5.0,
+      "w": 6.0,
+      "h": 5.0
+    },
+    {
+      "id": "r_gallery3",
+      "type": "gallery",
+      "x": 0.0,
+      "y": 10.0,
+      "w": 8.0,
+      "h": 5.0
+    },
+    {
+      "id": "r_storage",
+      "type": "storage",
+      "x": 8.0,
+      "y": 10.0,
+      "w": 12.0,
+      "h": 5.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "r_lobby",
+      "width": 1.2
+    },
+    {
+      "a": "r_lobby",
+      "b": "r_gallery1",
+      "width": 1.0
+    },
+    {
+      "a": "r_lobby",
+      "b": "r_office",
+      "width": 0.9
+    },
+    {
+      "a": "r_office",
+      "b": "r_wc",
+      "width": 0.9
+    },
+    {
+      "a": "r_gallery1",
+      "b": "r_gallery2",
+      "width": 1.0
+    },
+    {
+      "a": "r_gallery1",
+      "b": "r_gallery3",
+      "width": 1.0
+    },
+    {
+      "a": "r_gallery2",
+      "b": "r_exhibit",
+      "width": 1.0
+    },
+    {
+      "a": "r_gallery2",
+      "b": "r_storage",
+      "width": 1.0
+    }
+  ],
+  "windows": [
+    {
+      "room": "r_lobby",
+      "wall": "south",
+      "width": 2.0
+    },
+    {
+      "room": "r_office",
+      "wall": "south",
+      "width": 1.5
+    },
+    {
+      "room": "r_exhibit",
+      "wall": "east",
+      "width": 1.5
+    },
+    {
+      "room": "r_gallery3",
+      "wall": "north",
+      "width": 2.0
+    }
+  ]
+}

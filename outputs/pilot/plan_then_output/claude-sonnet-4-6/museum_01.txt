@@ -1,0 +1,102 @@
+## Planning
+
+**Plot:** 20.0m wide × 15.0m tall
+
+**Layout Strategy:**
+- Lobby at the front (south), centered, with exterior access
+- 3 Galleries accessible from lobby
+- Exhibit accessible from a gallery
+- Office and WC in back area
+- Storage in back corner (not adjacent to lobby)
+
+**Room Layout:**
+
+Let me define coordinates (x=left, y=bottom, w=width, h=height, y increases northward — but in schema y is top-left corner, so y=0 is top):
+
+I'll use top-left origin (y increases downward):
+
+| Room | x | y | w | h | Notes |
+|------|---|---|---|---|-------|
+| lobby | 7.0 | 0 | 6.0 | 4.0 | South center, exterior door |
+| gallery_1 | 0 | 0 | 7.0 | 7.0 | West side |
+| gallery_2 | 13.0 | 0 | 7.0 | 7.0 | East side |
+| gallery_3 | 0 | 7.0 | 10.0 | 5.0 | North-west |
+| exhibit | 10.0 | 7.0 | 10.0 | 5.0 | North-east |
+| office | 7.0 | 4.0 | 3.5 | 3.0 | Behind lobby left |
+| wc | 10.5 | 4.0 | 2.5 | 3.0 | Behind lobby right |
+| storage | 13.0 | 7.0 | 7.0 | 3.0 | Wait, exhibit is there |
+
+Let me redo more carefully:
+
+- lobby: x=7, y=0, w=6, h=4 → covers x[7..13], y[0..4]
+- gallery_1: x=0, y=0, w=7, h=7 → x[0..7], y[0..7]
+- gallery_2: x=13, y=0, w=7, h=7 → x[13..20], y[0..7]
+- office: x=7, y=4, w=3, h=3 → x[7..10], y[4..7]
+- wc: x=10, y=4, w=3, h=3 → x[10..13], y[4..7]
+- gallery_3: x=0, y=7, w=8, h=8 → x[0..8], y[7..15]
+- exhibit: x=8, y=7, w=7, h=8 → x[8..15], y[7..15]
+- storage: x=15, y=7, w=5, h=8 → x[15..20], y[7..15]
+
+Check: gallery_2 x[13..20], y[0..7]; storage x[15..20], y[7..15] — they share wall at y=7, x[15..20] ✓ but storage not adjacent to lobby (lobby y[0..4]) ✓
+
+Doors:
+- outside → lobby (south wall y=0)
+- lobby → gallery_1 (shared wall x=7, y[0..4])
+- lobby → gallery_2 (shared wall x=13, y[0..4])
+- lobby → office (shared wall y=4, x[7..10])
+- office → wc (shared wall x=10, y[4..7])
+- office → gallery_3 (shared wall y=7, x[7..8]? office x[7..10], gallery_3 x[0..8] → shared y=7, x[7..8]=1m — too narrow for door)
+
+Let me adjust: gallery_3: x=0, y=7, w=10, h=8; exhibit: x=10, y=7, w=5, h=8; storage: x=15, y=7, w=5, h=8
+
+- gallery_1 → gallery_3: shared wall y=7, x[0..7] ✓
+- gallery_2 → exhibit: shared wall x=13? gallery_2 x[13..20], exhibit x[10..15] → shared x=13, y[7..15]? gallery_2 y[0..7], exhibit y[7..15] — no shared wall segment.
+- gallery_2 → storage: shared wall x=15? No. gallery_2 x[13..20], storage x[15..20], shared y=7 x[15..20] ✓ but need path to exhibit.
+- exhibit → gallery_3: shared wall x=10, y[7..15] ✓
+- wc → exhibit: wc x[10..13], y[4..7]; exhibit x[10..15], y[7..15] → shared y=7, x[10..13] ✓
+- storage → exhibit: shared wall x=15, y[7..15] ✓
+- storage → gallery_2: shared y=7, x[15..20] ✓
+
+Reachability: outside→lobby→gallery_1→gallery_3→exhibit→storage ✓; lobby→gallery_2→storage ✓; lobby→office→wc→exhibit ✓
+
+All rooms reachable ✓. Storage not adjacent to lobby ✓.
+
+```json
+{
+  "plot": { "width": 20.0, "height": 15.0 },
+  "rooms": [
+    { "id": "lobby",     "type": "lobby",   "x": 7.0,  "y": 0.0, "w": 6.0, "h": 4.0 },
+    { "id": "gallery_1", "type": "gallery", "x": 0.0,  "y": 0.0, "w": 7.0, "h": 7.0 },
+    { "id": "gallery_2", "type": "gallery", "x": 13.0, "y": 0.0, "w": 7.0, "h": 7.0 },
+    { "id": "office",    "type": "office",  "x": 7.0,  "y": 4.0, "w": 3.0, "h": 3.0 },
+    { "id": "wc",        "type": "wc",      "x": 10.0, "y": 4.0, "w": 3.0, "h": 3.0 },
+    { "id": "gallery_3", "type": "gallery", "x": 0.0,  "y": 7.0, "w": 10.0,"h": 8.0 },
+    { "id": "exhibit",   "type": "exhibit", "x": 10.0, "y": 7.0, "w": 5.0, "h": 8.0 },
+    { "id": "storage",   "type": "storage", "x": 15.0, "y": 7.0, "w": 5.0, "h": 8.0 }
+  ],
+  "doors": [
+    { "a": "outside",   "b": "lobby",     "width": 1.5 },
+    { "a": "lobby",     "b": "gallery_1", "width": 1.2 },
+    { "a": "lobby",     "b": "gallery_2", "width": 1.2 },
+    { "a": "lobby",     "b": "office",    "width": 0.9 },
+    { "a": "office",    "b": "wc",        "width": 0.9 },
+    { "a": "gallery_1", "b": "gallery_3", "width": 1.2 },
+    { "a": "gallery_3", "b": "exhibit",   "width": 1.2 },
+    { "a": "wc",        "b": "exhibit",   "width": 0.9 },
+    { "a": "exhibit",   "b": "storage",   "width": 0.9 },
+    { "a": "gallery_2", "b": "storage",   "width": 0.9 }
+  ],
+  "windows": [
+    { "room": "lobby",     "wall": "south", "width": 3.0 },
+    { "room": "gallery_1", "wall": "west",  "width": 3.0 },
+    { "room": "gallery_1", "wall": "north", "width": 3.0 },
+    { "room": "gallery_2", "wall": "east",  "width": 3.0 },
+    { "room": "gallery_2", "wall": "north", "width": 3.0 },
+    { "room": "gallery_3", "wall": "south", "width": 4.0 },
+    { "room": "gallery_3", "wall": "west",  "width": 4.0 },
+    { "room": "exhibit",   "wall": "south", "width": 3.0 },
+    { "room": "office",    "wall": "south", "width": 1.5 },
+    { "room": "storage",   "wall": "east",  "width": 2.0 }
+  ]
+}
+```

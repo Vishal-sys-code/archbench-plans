@@ -1,0 +1,144 @@
+```json
+{
+  "plot": {
+    "width": 30.0,
+    "height": 25.0
+  },
+  "rooms": [
+    {
+      "id": "entrance_1",
+      "type": "entrance",
+      "x": 12.0,
+      "y": 0.0,
+      "w": 6.0,
+      "h": 4.0
+    },
+    {
+      "id": "corridor_1",
+      "type": "corridor",
+      "x": 12.0,
+      "y": 4.0,
+      "w": 6.0,
+      "h": 21.0
+    },
+    {
+      "id": "anchor_1",
+      "type": "anchor",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 12.0,
+      "h": 10.0
+    },
+    {
+      "id": "retail_1",
+      "type": "retail",
+      "x": 0.0,
+      "y": 10.0,
+      "w": 12.0,
+      "h": 5.0
+    },
+    {
+      "id": "retail_2",
+      "type": "retail",
+      "x": 0.0,
+      "y": 15.0,
+      "w": 12.0,
+      "h": 5.0
+    },
+    {
+      "id": "wc_1",
+      "type": "wc",
+      "x": 0.0,
+      "y": 20.0,
+      "w": 12.0,
+      "h": 5.0
+    },
+    {
+      "id": "food_court_1",
+      "type": "food_court",
+      "x": 18.0,
+      "y": 0.0,
+      "w": 12.0,
+      "h": 10.0
+    },
+    {
+      "id": "retail_3",
+      "type": "retail",
+      "x": 18.0,
+      "y": 10.0,
+      "w": 12.0,
+      "h": 5.0
+    },
+    {
+      "id": "retail_4",
+      "type": "retail",
+      "x": 18.0,
+      "y": 15.0,
+      "w": 12.0,
+      "h": 5.0
+    },
+    {
+      "id": "service_1",
+      "type": "service",
+      "x": 18.0,
+      "y": 20.0,
+      "w": 6.0,
+      "h": 5.0
+    },
+    {
+      "id": "wc_2",
+      "type": "wc",
+      "x": 24.0,
+      "y": 20.0,
+      "w": 6.0,
+      "h": 5.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "entrance_1",
+      "b": "outside"
+    },
+    {
+      "a": "entrance_1",
+      "b": "corridor_1"
+    },
+    {
+      "a": "corridor_1",
+      "b": "anchor_1"
+    },
+    {
+      "a": "corridor_1",
+      "b": "retail_1"
+    },
+    {
+      "a": "corridor_1",
+      "b": "retail_2"
+    },
+    {
+      "a": "corridor_1",
+      "b": "wc_1"
+    },
+    {
+      "a": "corridor_1",
+      "b": "food_court_1"
+    },
+    {
+      "a": "corridor_1",
+      "b": "retail_3"
+    },
+    {
+      "a": "corridor_1",
+      "b": "retail_4"
+    },
+    {
+      "a": "corridor_1",
+      "b": "service_1"
+    },
+    {
+      "a": "retail_4",
+      "b": "wc_2"
+    }
+  ]
+}
+```

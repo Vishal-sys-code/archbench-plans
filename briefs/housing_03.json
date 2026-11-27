@@ -1,0 +1,46 @@
+{
+  "id": "housing_03",
+  "typology": "housing",
+  "title": "Two-Bedroom with Dining & Storage",
+  "description": "Design a floor plan for Two-Bedroom with Dining & Storage (14.0m x 10.0m).",
+  "plot": {
+    "width": 14.0,
+    "height": 10.0
+  },
+  "required_rooms": [
+    {
+      "type": "living",
+      "min_count": 1
+    },
+    {
+      "type": "dining",
+      "min_count": 1
+    },
+    {
+      "type": "kitchen",
+      "min_count": 1
+    },
+    {
+      "type": "bedroom",
+      "min_count": 2
+    },
+    {
+      "type": "bathroom",
+      "min_count": 1
+    },
+    {
+      "type": "hallway",
+      "min_count": 1
+    },
+    {
+      "type": "storage",
+      "min_count": 1
+    }
+  ],
+  "constraints": [
+    "Kitchen adjacent to dining or living",
+    "Both bedrooms have exterior walls",
+    "Storage accessible from hallway"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for \"Two-Bedroom with Dining & Storage\" (housing_03) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 living, 1 dining, 1 kitchen, 2 bedroom, 1 bathroom, 1 hallway, 1 storage.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Kitchen adjacent to dining or living\n- Both bedrooms have exterior walls\n- Storage accessible from hallway\n\nReturn ONLY valid JSON."
+}

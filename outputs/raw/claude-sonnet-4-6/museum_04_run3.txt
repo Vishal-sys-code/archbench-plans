@@ -1,0 +1,148 @@
+```json
+{
+  "plot": {
+    "width": 28.0,
+    "height": 12.0
+  },
+  "rooms": [
+    {
+      "id": "lobby",
+      "type": "lobby",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 12.0
+    },
+    {
+      "id": "corridor",
+      "type": "corridor",
+      "x": 5.0,
+      "y": 4.5,
+      "w": 20.0,
+      "h": 3.0
+    },
+    {
+      "id": "g1",
+      "type": "gallery",
+      "x": 5.0,
+      "y": 7.5,
+      "w": 5.0,
+      "h": 4.5
+    },
+    {
+      "id": "g2",
+      "type": "gallery",
+      "x": 10.0,
+      "y": 7.5,
+      "w": 5.0,
+      "h": 4.5
+    },
+    {
+      "id": "g3",
+      "type": "gallery",
+      "x": 15.0,
+      "y": 7.5,
+      "w": 5.0,
+      "h": 4.5
+    },
+    {
+      "id": "g4",
+      "type": "gallery",
+      "x": 20.0,
+      "y": 7.5,
+      "w": 5.0,
+      "h": 4.5
+    },
+    {
+      "id": "wc",
+      "type": "wc",
+      "x": 5.0,
+      "y": 0.0,
+      "w": 4.0,
+      "h": 4.5
+    },
+    {
+      "id": "storage",
+      "type": "storage",
+      "x": 25.0,
+      "y": 0.0,
+      "w": 3.0,
+      "h": 12.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "lobby",
+      "width": 1.5
+    },
+    {
+      "a": "lobby",
+      "b": "corridor",
+      "width": 1.2
+    },
+    {
+      "a": "lobby",
+      "b": "wc",
+      "width": 0.9
+    },
+    {
+      "a": "corridor",
+      "b": "g1",
+      "width": 1.2
+    },
+    {
+      "a": "corridor",
+      "b": "g2",
+      "width": 1.2
+    },
+    {
+      "a": "corridor",
+      "b": "g3",
+      "width": 1.2
+    },
+    {
+      "a": "corridor",
+      "b": "g4",
+      "width": 1.2
+    },
+    {
+      "a": "corridor",
+      "b": "storage",
+      "width": 1.0
+    }
+  ],
+  "windows": [
+    {
+      "room": "lobby",
+      "wall": "west",
+      "width": 2.0
+    },
+    {
+      "room": "g1",
+      "wall": "north",
+      "width": 2.0
+    },
+    {
+      "room": "g2",
+      "wall": "north",
+      "width": 2.0
+    },
+    {
+      "room": "g3",
+      "wall": "north",
+      "width": 2.0
+    },
+    {
+      "room": "g4",
+      "wall": "north",
+      "width": 2.0
+    },
+    {
+      "room": "wc",
+      "wall": "south",
+      "width": 1.0
+    }
+  ]
+}
+```

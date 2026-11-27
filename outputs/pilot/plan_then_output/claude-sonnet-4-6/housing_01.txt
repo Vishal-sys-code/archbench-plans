@@ -1,0 +1,83 @@
+## Planning
+
+Plot: 10.0m wide (x) × 8.0m tall (y)
+
+### Room Layout Strategy
+
+I'll arrange rooms as follows:
+
+**Bottom row (y=0 to y=4.5):**
+- Hallway: x=0, y=0, w=2.5, h=4.5
+- Living: x=2.5, y=0, w=4.5, h=4.5
+- Kitchen: x=7.0, y=0, w=3.0, h=4.5
+
+**Top row (y=4.5 to y=8.0):**
+- Bathroom: x=0, y=4.5, w=2.5, h=3.5
+- Bedroom: x=2.5, y=4.5, w=7.5, h=3.5
+
+### Verification
+
+- All rooms within 10.0×8.0 ✓
+- All sides ≥ 1.5m ✓
+- No overlaps ✓
+
+**Shared walls:**
+- Hallway/Living: x=2.5, y=0 to y=4.5 (shared wall h=4.5) ✓
+- Living/Kitchen: x=7.0, y=0 to y=4.5 (shared wall h=4.5) ✓
+- Hallway/Bathroom: y=4.5, x=0 to x=2.5 (shared wall w=2.5) ✓
+- Hallway/Bedroom: y=4.5, x=2.5... wait, hallway only goes to y=4.5 and x=0-2.5. Bedroom is x=2.5-10.0, y=4.5-8.0. They share corner only.
+
+Let me adjust: Make hallway wider to share wall with bedroom.
+
+**Revised:**
+- Hallway: x=0, y=0, w=3.0, h=8.0 — too wide
+  
+Better approach:
+- Hallway: x=0, y=0, w=2.5, h=8.0 (full height corridor on west)
+- Living: x=2.5, y=0, w=4.5, h=4.5
+- Kitchen: x=7.0, y=0, w=3.0, h=4.5
+- Bathroom: x=2.5, y=4.5, w=2.5, h=3.5
+- Bedroom: x=5.0, y=4.5, w=5.0, h=3.5
+
+**Shared walls:**
+- Hallway/Living: x=2.5, y=0→4.5 ✓
+- Hallway/Bathroom: x=2.5, y=4.5→8.0 ✓
+- Hallway/Bedroom: x=2.5... Bedroom starts at x=5.0, no shared wall with hallway.
+
+Let me try: Bedroom x=2.5, y=4.5, w=7.5, h=3.5; Bathroom x=0, y=4.5, w=2.5, h=3.5
+
+- Hallway/Bathroom: x=2.5, y=4.5→8.0 — hallway east wall, bathroom west wall at x=2.5 ✓
+- Hallway/Bedroom: Bedroom starts x=2.5, hallway east wall x=2.5, y=4.5→8.0, bedroom west wall x=2.5, y=4.5→8.0 ✓
+- Bedroom on exterior wall (north y=8.0, east x=10.0) ✓
+- Outside→Hallway: hallway on west exterior wall ✓
+
+All checks pass!
+
+```json
+{
+  "plot": { "width": 10.0, "height": 8.0 },
+  "rooms": [
+    { "id": "hallway", "type": "hallway", "x": 0.0, "y": 0.0, "w": 2.5, "h": 8.0 },
+    { "id": "living",  "type": "living",  "x": 2.5, "y": 0.0, "w": 4.5, "h": 4.5 },
+    { "id": "kitchen", "type": "kitchen", "x": 7.0, "y": 0.0, "w": 3.0, "h": 4.5 },
+    { "id": "bathroom","type": "bathroom","x": 0.0, "y": 4.5, "w": 2.5, "h": 3.5 },
+    { "id": "bedroom", "type": "bedroom", "x": 2.5, "y": 4.5, "w": 7.5, "h": 3.5 }
+  ],
+  "doors": [
+    { "a": "outside",  "b": "hallway",  "width": 0.9 },
+    { "a": "hallway",  "b": "living",   "width": 0.9 },
+    { "a": "living",   "b": "kitchen",  "width": 0.9 },
+    { "a": "hallway",  "b": "bathroom", "width": 0.9 },
+    { "a": "hallway",  "b": "bedroom",  "width": 0.9 }
+  ],
+  "windows": [
+    { "room": "living",   "wall": "south", "width": 1.8 },
+    { "room": "kitchen",  "wall": "south", "width": 1.2 },
+    { "room": "kitchen",  "wall": "east",  "width": 1.2 },
+    { "room": "bedroom",  "wall": "north", "width": 1.8 },
+    { "room": "bedroom",  "wall": "east",  "width": 1.2 },
+    { "room": "hallway",  "wall": "west",  "width": 1.0 },
+    { "room": "bathroom", "wall": "west",  "width": 0.6 }
+  ]
+}
+```

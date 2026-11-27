@@ -1,0 +1,395 @@
+```json
+{
+  "plot": {
+    "width": 13.0,
+    "height": 11.0
+  },
+  "rooms": [
+    {
+      "id": "r1",
+      "type": "hallway",
+      "x": 0.0,
+      "y": 4.0,
+      "w": 13.0,
+      "h": 2.0
+    },
+    {
+      "id": "r2",
+      "type": "living",
+      "x": 0.0,
+      "y": 6.0,
+      "w": 7.0,
+      "h": 5.0
+    },
+    {
+      "id": "r3",
+      "type": "kitchen",
+      "x": 7.0,
+      "y": 6.0,
+      "w": 6.0,
+      "h": 5.0
+    },
+    {
+      "id": "r4",
+      "type": "bedroom",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 6.0,
+      "h": 4.0
+    },
+    {
+      "id": "r5",
+      "type": "bedroom",
+      "x": 6.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "r6",
+      "type": "bathroom",
+      "x": 11.0,
+      "y": 0.0,
+      "w": 2.0,
+      "h": 4.0
+    },
+    {
+      "id": "r7",
+      "type": "bathroom",
+      "x": 11.0,
+      "y": 4.0,
+      "w": 2.0,
+      "h": 2.0
+    },
+    {
+      "id": "r8",
+      "type": "storage",
+      "x": 0.0,
+      "y": 4.0,
+      "w": 0.0,
+      "h": 0.0
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r1",
+      "type": "hallway",
+      "x": 0.0,
+      "y": 4.0,
+      "w": 11.0,
+      "h": 2.0
+    },
+    {
+      "id": "r2",
+      "type": "living",
+      "x": 0.0,
+      "y": 6.0,
+      "w": 7.0,
+      "h": 5.0
+    },
+    {
+      "id": "r3",
+      "type": "kitchen",
+      "x": 7.0,
+      "y": 6.0,
+      "w": 6.0,
+      "h": 5.0
+    },
+    {
+      "id": "r4",
+      "type": "bedroom",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 6.0,
+      "h": 4.0
+    },
+    {
+      "id": "r5",
+      "type": "bedroom",
+      "x": 6.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "r6",
+      "type": "bathroom",
+      "x": 11.0,
+      "y": 0.0,
+      "w": 2.0,
+      "h": 4.0
+    },
+    {
+      "id": "r7",
+      "type": "bathroom",
+      "x": 11.0,
+      "y": 4.0,
+      "w": 2.0,
+      "h": 2.0
+    },
+    {
+      "id": "r8",
+      "type": "storage",
+      "x": 0.0,
+      "y": 4.0,
+      "w": 2.0,
+      "h": 2.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "r1",
+      "width": 1.0
+    },
+    {
+      "a": "r1",
+      "b": "r2",
+      "width": 1.0
+    },
+    {
+      "a": "r1",
+      "b": "r3",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r4",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r5",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r7",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r8",
+      "width": 0.9
+    },
+    {
+      "a": "r6",
+      "b": "r5",
+      "width": 0.9
+    },
+    {
+      "a": "r2",
+      "b": "r3",
+      "width": 0.9
+    }
+  ],
+  "windows": [
+    {
+      "room": "r2",
+      "wall": "west",
+      "width": 1.8
+    },
+    {
+      "room": "r2",
+      "wall": "south",
+      "width": 2.0
+    },
+    {
+      "room": "r3",
+      "wall": "south",
+      "width": 1.8
+    },
+    {
+      "room": "r3",
+      "wall": "east",
+      "width": 1.5
+    },
+    {
+      "room": "r4",
+      "wall": "north",
+      "width": 1.5
+    },
+    {
+      "room": "r4",
+      "wall": "west",
+      "width": 1.5
+    },
+    {
+      "room": "r5",
+      "wall": "north",
+      "width": 1.5
+    },
+    {
+      "room": "r6",
+      "wall": "east",
+      "width": 1.0
+    }
+  ]
+}
+```
+
+I need to fix the duplicate "rooms" key and ensure the layout is valid. Let me provide the correct JSON:
+
+```json
+{
+  "plot": {
+    "width": 13.0,
+    "height": 11.0
+  },
+  "rooms": [
+    {
+      "id": "r1",
+      "type": "hallway",
+      "x": 2.0,
+      "y": 4.0,
+      "w": 9.0,
+      "h": 2.0
+    },
+    {
+      "id": "r2",
+      "type": "living",
+      "x": 0.0,
+      "y": 6.0,
+      "w": 7.0,
+      "h": 5.0
+    },
+    {
+      "id": "r3",
+      "type": "kitchen",
+      "x": 7.0,
+      "y": 6.0,
+      "w": 6.0,
+      "h": 5.0
+    },
+    {
+      "id": "r4",
+      "type": "bedroom",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 6.0,
+      "h": 4.0
+    },
+    {
+      "id": "r5",
+      "type": "bedroom",
+      "x": 6.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "r6",
+      "type": "bathroom",
+      "x": 11.0,
+      "y": 0.0,
+      "w": 2.0,
+      "h": 4.0
+    },
+    {
+      "id": "r7",
+      "type": "bathroom",
+      "x": 11.0,
+      "y": 4.0,
+      "w": 2.0,
+      "h": 2.0
+    },
+    {
+      "id": "r8",
+      "type": "storage",
+      "x": 0.0,
+      "y": 4.0,
+      "w": 2.0,
+      "h": 2.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "r1",
+      "width": 1.0
+    },
+    {
+      "a": "r1",
+      "b": "r2",
+      "width": 1.0
+    },
+    {
+      "a": "r1",
+      "b": "r3",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r4",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r5",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r7",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r8",
+      "width": 0.9
+    },
+    {
+      "a": "r5",
+      "b": "r6",
+      "width": 0.9
+    },
+    {
+      "a": "r2",
+      "b": "r3",
+      "width": 0.9
+    }
+  ],
+  "windows": [
+    {
+      "room": "r2",
+      "wall": "west",
+      "width": 1.8
+    },
+    {
+      "room": "r2",
+      "wall": "south",
+      "width": 2.0
+    },
+    {
+      "room": "r3",
+      "wall": "south",
+      "width": 1.8
+    },
+    {
+      "room": "r3",
+      "wall": "east",
+      "width": 1.5
+    },
+    {
+      "room": "r4",
+      "wall": "north",
+      "width": 1.5
+    },
+    {
+      "room": "r4",
+      "wall": "west",
+      "width": 1.5
+    },
+    {
+      "room": "r5",
+      "wall": "north",
+      "width": 1.5
+    },
+    {
+      "room": "r6",
+      "wall": "east",
+      "width": 1.0
+    }
+  ]
+}
+```

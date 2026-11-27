@@ -1,0 +1,184 @@
+```json
+{
+  "plot": {
+    "width": 15.0,
+    "height": 15.0
+  },
+  "rooms": [
+    {
+      "id": "bed1",
+      "type": "bedroom",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "bed2",
+      "type": "bedroom",
+      "x": 5.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "bed3",
+      "type": "bedroom",
+      "x": 10.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "hall",
+      "type": "hallway",
+      "x": 0.0,
+      "y": 4.0,
+      "w": 15.0,
+      "h": 2.0
+    },
+    {
+      "id": "living",
+      "type": "living",
+      "x": 0.0,
+      "y": 6.0,
+      "w": 5.0,
+      "h": 5.0
+    },
+    {
+      "id": "kitchen",
+      "type": "kitchen",
+      "x": 0.0,
+      "y": 11.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "courtyard",
+      "type": "courtyard",
+      "x": 5.0,
+      "y": 6.0,
+      "w": 5.0,
+      "h": 5.0
+    },
+    {
+      "id": "dining",
+      "type": "dining",
+      "x": 5.0,
+      "y": 11.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "bath1",
+      "type": "bathroom",
+      "x": 10.0,
+      "y": 6.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "bath2",
+      "type": "bathroom",
+      "x": 10.0,
+      "y": 10.0,
+      "w": 5.0,
+      "h": 5.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "hall",
+      "width": 1.0
+    },
+    {
+      "a": "hall",
+      "b": "bed1",
+      "width": 0.9
+    },
+    {
+      "a": "hall",
+      "b": "bed2",
+      "width": 0.9
+    },
+    {
+      "a": "hall",
+      "b": "bed3",
+      "width": 0.9
+    },
+    {
+      "a": "hall",
+      "b": "living",
+      "width": 0.9
+    },
+    {
+      "a": "hall",
+      "b": "courtyard",
+      "width": 0.9
+    },
+    {
+      "a": "hall",
+      "b": "bath1",
+      "width": 0.9
+    },
+    {
+      "a": "living",
+      "b": "kitchen",
+      "width": 0.9
+    },
+    {
+      "a": "kitchen",
+      "b": "dining",
+      "width": 0.9
+    },
+    {
+      "a": "courtyard",
+      "b": "dining",
+      "width": 0.9
+    },
+    {
+      "a": "dining",
+      "b": "bath2",
+      "width": 0.9
+    }
+  ],
+  "windows": [
+    {
+      "room": "bed1",
+      "wall": "south",
+      "width": 1.5
+    },
+    {
+      "room": "bed2",
+      "wall": "south",
+      "width": 1.5
+    },
+    {
+      "room": "bed3",
+      "wall": "south",
+      "width": 1.5
+    },
+    {
+      "room": "living",
+      "wall": "west",
+      "width": 2.0
+    },
+    {
+      "room": "kitchen",
+      "wall": "north",
+      "width": 1.5
+    },
+    {
+      "room": "dining",
+      "wall": "north",
+      "width": 2.0
+    },
+    {
+      "room": "bath2",
+      "wall": "east",
+      "width": 1.2
+    }
+  ]
+}
+```

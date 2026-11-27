@@ -1,0 +1,89 @@
+```json
+{
+  "plot": {
+    "width": 10.0,
+    "height": 8.0
+  },
+  "rooms": [
+    {
+      "id": "living",
+      "type": "living",
+      "x": 0,
+      "y": 0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "kitchen",
+      "type": "kitchen",
+      "x": 5.0,
+      "y": 0,
+      "w": 5.0,
+      "h": 3.0
+    },
+    {
+      "id": "bedroom",
+      "type": "bedroom",
+      "x": 0,
+      "y": 4.0,
+      "w": 6.0,
+      "h": 4.0
+    },
+    {
+      "id": "bathroom",
+      "type": "bathroom",
+      "x": 6.0,
+      "y": 4.0,
+      "w": 4.0,
+      "h": 2.0
+    },
+    {
+      "id": "hallway",
+      "type": "hallway",
+      "x": 5.0,
+      "y": 3.0,
+      "w": 5.0,
+      "h": 1.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "living",
+      "width": 0.9
+    },
+    {
+      "a": "living",
+      "b": "kitchen",
+      "width": 0.9
+    },
+    {
+      "a": "living",
+      "b": "bedroom",
+      "width": 0.9
+    },
+    {
+      "a": "kitchen",
+      "b": "hallway",
+      "width": 0.9
+    },
+    {
+      "a": "hallway",
+      "b": "bathroom",
+      "width": 0.9
+    }
+  ],
+  "windows": [
+    {
+      "room": "living",
+      "wall": "north",
+      "width": 2.0
+    },
+    {
+      "room": "bedroom",
+      "wall": "south",
+      "width": 2.0
+    }
+  ]
+}
+```

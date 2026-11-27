@@ -1,0 +1,38 @@
+{
+  "id": "housing_01",
+  "typology": "housing",
+  "title": "Compact One-Bedroom Apartment",
+  "description": "Design a floor plan for Compact One-Bedroom Apartment (10.0m x 8.0m).",
+  "plot": {
+    "width": 10.0,
+    "height": 8.0
+  },
+  "required_rooms": [
+    {
+      "type": "living",
+      "min_count": 1
+    },
+    {
+      "type": "kitchen",
+      "min_count": 1
+    },
+    {
+      "type": "bedroom",
+      "min_count": 1
+    },
+    {
+      "type": "bathroom",
+      "min_count": 1
+    },
+    {
+      "type": "hallway",
+      "min_count": 1
+    }
+  ],
+  "constraints": [
+    "Kitchen adjacent to living room",
+    "Bedroom on exterior wall",
+    "All rooms reachable from entrance"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for \"Compact One-Bedroom Apartment\" (housing_01) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 living, 1 kitchen, 1 bedroom, 1 bathroom, 1 hallway.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Kitchen adjacent to living room\n- Bedroom on exterior wall\n- All rooms reachable from entrance\n\nReturn ONLY valid JSON."
+}

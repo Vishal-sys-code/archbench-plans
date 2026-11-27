@@ -1,0 +1,141 @@
+To design the floor plan for the "Small Neighborhood Art Museum" on a 20.0m x 15.0m plot, we need to ensure that all rooms are properly placed within the plot, with no overlaps, and that all rooms are accessible as per the requirements. Here's a brief plan:
+
+1. **Lobby**: Place the lobby at the entrance, directly accessible from outside. Let's position it at the northwest corner.
+   - Coordinates: (0, 0, 5, 5)
+
+2. **Gallery 1**: Adjacent to the lobby, ensuring accessibility.
+   - Coordinates: (5, 0, 7.5, 5)
+
+3. **Gallery 2**: Adjacent to Gallery 1.
+   - Coordinates: (12.5, 0, 7.5, 5)
+
+4. **Gallery 3**: Below Gallery 1, ensuring accessibility from the lobby.
+   - Coordinates: (5, 5, 7.5, 5)
+
+5. **Exhibit Room**: Below Gallery 2, accessible from Gallery 3.
+   - Coordinates: (12.5, 5, 7.5, 5)
+
+6. **Office**: Positioned at the southeast corner, accessible from Gallery 3.
+   - Coordinates: (15, 10, 5, 5)
+
+7. **WC**: Adjacent to the office, accessible from Gallery 3.
+   - Coordinates: (10, 10, 5, 5)
+
+8. **Storage**: Positioned at the southwest corner, not adjacent to the lobby.
+   - Coordinates: (0, 5, 5, 10)
+
+**Doors**:
+- Lobby to Gallery 1
+- Gallery 1 to Gallery 2
+- Gallery 1 to Gallery 3
+- Gallery 3 to Exhibit Room
+- Gallery 3 to WC
+- WC to Office
+- Gallery 3 to Storage
+
+Now, let's output the JSON:
+
+```json
+{
+  "plot": {
+    "width": 20.0,
+    "height": 15.0
+  },
+  "rooms": [
+    {
+      "id": "lobby",
+      "type": "lobby",
+      "x": 0,
+      "y": 0,
+      "w": 5,
+      "h": 5
+    },
+    {
+      "id": "gallery_1",
+      "type": "gallery",
+      "x": 5,
+      "y": 0,
+      "w": 7.5,
+      "h": 5
+    },
+    {
+      "id": "gallery_2",
+      "type": "gallery",
+      "x": 12.5,
+      "y": 0,
+      "w": 7.5,
+      "h": 5
+    },
+    {
+      "id": "gallery_3",
+      "type": "gallery",
+      "x": 5,
+      "y": 5,
+      "w": 7.5,
+      "h": 5
+    },
+    {
+      "id": "exhibit",
+      "type": "exhibit",
+      "x": 12.5,
+      "y": 5,
+      "w": 7.5,
+      "h": 5
+    },
+    {
+      "id": "office",
+      "type": "office",
+      "x": 15,
+      "y": 10,
+      "w": 5,
+      "h": 5
+    },
+    {
+      "id": "wc",
+      "type": "wc",
+      "x": 10,
+      "y": 10,
+      "w": 5,
+      "h": 5
+    },
+    {
+      "id": "storage",
+      "type": "storage",
+      "x": 0,
+      "y": 5,
+      "w": 5,
+      "h": 10
+    }
+  ],
+  "doors": [
+    {
+      "a": "lobby",
+      "b": "gallery_1"
+    },
+    {
+      "a": "gallery_1",
+      "b": "gallery_2"
+    },
+    {
+      "a": "gallery_1",
+      "b": "gallery_3"
+    },
+    {
+      "a": "gallery_3",
+      "b": "exhibit"
+    },
+    {
+      "a": "gallery_3",
+      "b": "wc"
+    },
+    {
+      "a": "wc",
+      "b": "office"
+    },
+    {
+      "a": "gallery_3",
+      "b": "storage"
+    }
+  ]
+}
+```

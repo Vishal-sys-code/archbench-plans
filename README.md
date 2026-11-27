@@ -79,12 +79,13 @@ python -m unittest discover -s tests -v
 # 3. Preview prompts without calling LLM APIs
 python src/generate.py --model all --typology all --dry-run
 
-# 4. Generate plans with an LLM (requires API keys)
-export GEMINI_API_KEY="..."
-python src/generate.py --model gemini-3.5-flash --typology housing --runs 5
+# 4. Generate plans across all 30 briefs (3 runs each) with the selected few-shot prompt style
+python src/generate.py --model all --typology all --runs 3 --style few_shot --resume
 
-# 5. Evaluate a single plan or an entire directory
-python src/evaluate.py outputs/plans/gemini-3.5-flash_housing_run1.json -t housing -m gemini-3.5-flash --render
+# 5. Compute parse rates across raw outputs
+python src/parse.py --dir outputs/raw --out outputs/parse_report.csv
+
+# 6. Evaluate all parsed plans
 python src/evaluate.py --input-dir outputs/plans --render --csv outputs/results.csv
 ```
 

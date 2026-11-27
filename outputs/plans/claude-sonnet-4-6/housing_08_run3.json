@@ -1,0 +1,245 @@
+{
+  "plot": {
+    "width": 15.0,
+    "height": 15.0
+  },
+  "rooms": [
+    {
+      "id": "r1",
+      "type": "hallway",
+      "x": 5.0,
+      "y": 6.0,
+      "w": 5.0,
+      "h": 3.0
+    },
+    {
+      "id": "r2",
+      "type": "courtyard",
+      "x": 5.0,
+      "y": 9.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "r3",
+      "type": "living",
+      "x": 0.0,
+      "y": 6.0,
+      "w": 5.0,
+      "h": 5.0
+    },
+    {
+      "id": "r4",
+      "type": "dining",
+      "x": 0.0,
+      "y": 11.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "r5",
+      "type": "kitchen",
+      "x": 5.0,
+      "y": 13.0,
+      "w": 5.0,
+      "h": 2.0
+    },
+    {
+      "id": "r6",
+      "type": "bathroom",
+      "x": 10.0,
+      "y": 13.0,
+      "w": 5.0,
+      "h": 2.0
+    },
+    {
+      "id": "r7",
+      "type": "bathroom",
+      "x": 10.0,
+      "y": 9.0,
+      "w": 5.0,
+      "h": 4.0
+    },
+    {
+      "id": "r8",
+      "type": "bedroom",
+      "x": 10.0,
+      "y": 6.0,
+      "w": 5.0,
+      "h": 3.0
+    },
+    {
+      "id": "r9",
+      "type": "bedroom",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 6.0
+    },
+    {
+      "id": "r10",
+      "type": "bedroom",
+      "x": 10.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 6.0
+    },
+    {
+      "id": "r11",
+      "type": "living",
+      "x": 5.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 6.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "r1",
+      "width": 1.0
+    },
+    {
+      "a": "r1",
+      "b": "r3",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r8",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r2",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r11",
+      "width": 0.9
+    },
+    {
+      "a": "r3",
+      "b": "r4",
+      "width": 0.9
+    },
+    {
+      "a": "r3",
+      "b": "r9",
+      "width": 0.9
+    },
+    {
+      "a": "r4",
+      "b": "r5",
+      "width": 0.9
+    },
+    {
+      "a": "r2",
+      "b": "r5",
+      "width": 0.9
+    },
+    {
+      "a": "r2",
+      "b": "r7",
+      "width": 0.9
+    },
+    {
+      "a": "r7",
+      "b": "r8",
+      "width": 0.9
+    },
+    {
+      "a": "r7",
+      "b": "r6",
+      "width": 0.9
+    },
+    {
+      "a": "r8",
+      "b": "r10",
+      "width": 0.9
+    },
+    {
+      "a": "r11",
+      "b": "r9",
+      "width": 0.9
+    },
+    {
+      "a": "r11",
+      "b": "r10",
+      "width": 0.9
+    }
+  ],
+  "windows": [
+    {
+      "room": "r3",
+      "wall": "west",
+      "width": 1.5
+    },
+    {
+      "room": "r4",
+      "wall": "west",
+      "width": 1.5
+    },
+    {
+      "room": "r4",
+      "wall": "south",
+      "width": 1.5
+    },
+    {
+      "room": "r5",
+      "wall": "south",
+      "width": 1.5
+    },
+    {
+      "room": "r6",
+      "wall": "south",
+      "width": 1.2
+    },
+    {
+      "room": "r6",
+      "wall": "east",
+      "width": 1.2
+    },
+    {
+      "room": "r7",
+      "wall": "east",
+      "width": 1.5
+    },
+    {
+      "room": "r8",
+      "wall": "east",
+      "width": 1.5
+    },
+    {
+      "room": "r9",
+      "wall": "west",
+      "width": 1.5
+    },
+    {
+      "room": "r9",
+      "wall": "north",
+      "width": 1.5
+    },
+    {
+      "room": "r10",
+      "wall": "east",
+      "width": 1.5
+    },
+    {
+      "room": "r10",
+      "wall": "north",
+      "width": 1.5
+    },
+    {
+      "room": "r11",
+      "wall": "north",
+      "width": 1.5
+    },
+    {
+      "room": "r2",
+      "wall": "south",
+      "width": 2.0
+    }
+  ]
+}

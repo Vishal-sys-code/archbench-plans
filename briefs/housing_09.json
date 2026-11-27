@@ -1,0 +1,42 @@
+{
+  "id": "housing_09",
+  "typology": "housing",
+  "title": "Accessible Two-Bedroom Unit",
+  "description": "Design a floor plan for Accessible Two-Bedroom Unit (13.0m x 11.0m).",
+  "plot": {
+    "width": 13.0,
+    "height": 11.0
+  },
+  "required_rooms": [
+    {
+      "type": "living",
+      "min_count": 1
+    },
+    {
+      "type": "kitchen",
+      "min_count": 1
+    },
+    {
+      "type": "bedroom",
+      "min_count": 2
+    },
+    {
+      "type": "bathroom",
+      "min_count": 2
+    },
+    {
+      "type": "hallway",
+      "min_count": 1
+    },
+    {
+      "type": "storage",
+      "min_count": 1
+    }
+  ],
+  "constraints": [
+    "Generous circulation widths (doors >= 0.9m)",
+    "Both bedrooms on exterior walls",
+    "Kitchen adjacent to living"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for \"Accessible Two-Bedroom Unit\" (housing_09) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 living, 1 kitchen, 2 bedroom, 2 bathroom, 1 hallway, 1 storage.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Generous circulation widths (doors >= 0.9m)\n- Both bedrooms on exterior walls\n- Kitchen adjacent to living\n\nReturn ONLY valid JSON."
+}

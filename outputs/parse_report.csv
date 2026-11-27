@@ -1,0 +1,271 @@
+model,brief_id,typology,run_id,valid_json,valid_schema,error,raw_path
+claude-sonnet-4-6,housing_01,housing,1,True,True,,outputs\raw\claude-sonnet-4-6\housing_01_run1.txt
+claude-sonnet-4-6,housing_01,housing,2,True,True,,outputs\raw\claude-sonnet-4-6\housing_01_run2.txt
+claude-sonnet-4-6,housing_01,housing,3,True,True,,outputs\raw\claude-sonnet-4-6\housing_01_run3.txt
+claude-sonnet-4-6,housing_02,housing,1,True,True,,outputs\raw\claude-sonnet-4-6\housing_02_run1.txt
+claude-sonnet-4-6,housing_02,housing,2,True,True,,outputs\raw\claude-sonnet-4-6\housing_02_run2.txt
+claude-sonnet-4-6,housing_02,housing,3,True,True,,outputs\raw\claude-sonnet-4-6\housing_02_run3.txt
+claude-sonnet-4-6,housing_03,housing,1,True,True,,outputs\raw\claude-sonnet-4-6\housing_03_run1.txt
+claude-sonnet-4-6,housing_03,housing,2,True,True,,outputs\raw\claude-sonnet-4-6\housing_03_run2.txt
+claude-sonnet-4-6,housing_03,housing,3,True,True,,outputs\raw\claude-sonnet-4-6\housing_03_run3.txt
+claude-sonnet-4-6,housing_04,housing,1,True,True,,outputs\raw\claude-sonnet-4-6\housing_04_run1.txt
+claude-sonnet-4-6,housing_04,housing,2,True,True,,outputs\raw\claude-sonnet-4-6\housing_04_run2.txt
+claude-sonnet-4-6,housing_04,housing,3,True,True,,outputs\raw\claude-sonnet-4-6\housing_04_run3.txt
+claude-sonnet-4-6,housing_05,housing,1,True,True,,outputs\raw\claude-sonnet-4-6\housing_05_run1.txt
+claude-sonnet-4-6,housing_05,housing,2,True,True,,outputs\raw\claude-sonnet-4-6\housing_05_run2.txt
+claude-sonnet-4-6,housing_05,housing,3,True,True,,outputs\raw\claude-sonnet-4-6\housing_05_run3.txt
+claude-sonnet-4-6,housing_06,housing,1,True,True,,outputs\raw\claude-sonnet-4-6\housing_06_run1.txt
+claude-sonnet-4-6,housing_06,housing,2,True,True,,outputs\raw\claude-sonnet-4-6\housing_06_run2.txt
+claude-sonnet-4-6,housing_06,housing,3,True,True,,outputs\raw\claude-sonnet-4-6\housing_06_run3.txt
+claude-sonnet-4-6,housing_07,housing,1,True,True,,outputs\raw\claude-sonnet-4-6\housing_07_run1.txt
+claude-sonnet-4-6,housing_07,housing,2,True,True,,outputs\raw\claude-sonnet-4-6\housing_07_run2.txt
+claude-sonnet-4-6,housing_07,housing,3,True,True,,outputs\raw\claude-sonnet-4-6\housing_07_run3.txt
+claude-sonnet-4-6,housing_08,housing,1,True,True,,outputs\raw\claude-sonnet-4-6\housing_08_run1.txt
+claude-sonnet-4-6,housing_08,housing,2,True,True,,outputs\raw\claude-sonnet-4-6\housing_08_run2.txt
+claude-sonnet-4-6,housing_08,housing,3,True,True,,outputs\raw\claude-sonnet-4-6\housing_08_run3.txt
+claude-sonnet-4-6,housing_09,housing,1,True,True,,outputs\raw\claude-sonnet-4-6\housing_09_run1.txt
+claude-sonnet-4-6,housing_09,housing,2,True,True,,outputs\raw\claude-sonnet-4-6\housing_09_run2.txt
+claude-sonnet-4-6,housing_09,housing,3,True,True,,outputs\raw\claude-sonnet-4-6\housing_09_run3.txt
+claude-sonnet-4-6,housing_10,housing,1,True,True,,outputs\raw\claude-sonnet-4-6\housing_10_run1.txt
+claude-sonnet-4-6,housing_10,housing,2,True,True,,outputs\raw\claude-sonnet-4-6\housing_10_run2.txt
+claude-sonnet-4-6,housing_10,housing,3,True,True,,outputs\raw\claude-sonnet-4-6\housing_10_run3.txt
+claude-sonnet-4-6,mall_01,mall,1,True,True,,outputs\raw\claude-sonnet-4-6\mall_01_run1.txt
+claude-sonnet-4-6,mall_01,mall,2,True,True,,outputs\raw\claude-sonnet-4-6\mall_01_run2.txt
+claude-sonnet-4-6,mall_01,mall,3,True,True,,outputs\raw\claude-sonnet-4-6\mall_01_run3.txt
+claude-sonnet-4-6,mall_02,mall,1,True,True,,outputs\raw\claude-sonnet-4-6\mall_02_run1.txt
+claude-sonnet-4-6,mall_02,mall,2,True,True,,outputs\raw\claude-sonnet-4-6\mall_02_run2.txt
+claude-sonnet-4-6,mall_02,mall,3,True,True,,outputs\raw\claude-sonnet-4-6\mall_02_run3.txt
+claude-sonnet-4-6,mall_03,mall,1,True,True,,outputs\raw\claude-sonnet-4-6\mall_03_run1.txt
+claude-sonnet-4-6,mall_03,mall,2,True,True,,outputs\raw\claude-sonnet-4-6\mall_03_run2.txt
+claude-sonnet-4-6,mall_03,mall,3,True,True,,outputs\raw\claude-sonnet-4-6\mall_03_run3.txt
+claude-sonnet-4-6,mall_04,mall,1,True,True,,outputs\raw\claude-sonnet-4-6\mall_04_run1.txt
+claude-sonnet-4-6,mall_04,mall,2,True,True,,outputs\raw\claude-sonnet-4-6\mall_04_run2.txt
+claude-sonnet-4-6,mall_04,mall,3,True,True,,outputs\raw\claude-sonnet-4-6\mall_04_run3.txt
+claude-sonnet-4-6,mall_05,mall,1,True,True,,outputs\raw\claude-sonnet-4-6\mall_05_run1.txt
+claude-sonnet-4-6,mall_05,mall,2,True,True,,outputs\raw\claude-sonnet-4-6\mall_05_run2.txt
+claude-sonnet-4-6,mall_05,mall,3,True,True,,outputs\raw\claude-sonnet-4-6\mall_05_run3.txt
+claude-sonnet-4-6,mall_06,mall,1,True,True,,outputs\raw\claude-sonnet-4-6\mall_06_run1.txt
+claude-sonnet-4-6,mall_06,mall,2,True,True,,outputs\raw\claude-sonnet-4-6\mall_06_run2.txt
+claude-sonnet-4-6,mall_06,mall,3,True,True,,outputs\raw\claude-sonnet-4-6\mall_06_run3.txt
+claude-sonnet-4-6,mall_07,mall,1,True,True,,outputs\raw\claude-sonnet-4-6\mall_07_run1.txt
+claude-sonnet-4-6,mall_07,mall,2,True,True,,outputs\raw\claude-sonnet-4-6\mall_07_run2.txt
+claude-sonnet-4-6,mall_07,mall,3,True,True,,outputs\raw\claude-sonnet-4-6\mall_07_run3.txt
+claude-sonnet-4-6,mall_08,mall,1,True,True,,outputs\raw\claude-sonnet-4-6\mall_08_run1.txt
+claude-sonnet-4-6,mall_08,mall,2,True,True,,outputs\raw\claude-sonnet-4-6\mall_08_run2.txt
+claude-sonnet-4-6,mall_08,mall,3,True,True,,outputs\raw\claude-sonnet-4-6\mall_08_run3.txt
+claude-sonnet-4-6,mall_09,mall,1,True,True,,outputs\raw\claude-sonnet-4-6\mall_09_run1.txt
+claude-sonnet-4-6,mall_09,mall,2,True,True,,outputs\raw\claude-sonnet-4-6\mall_09_run2.txt
+claude-sonnet-4-6,mall_09,mall,3,True,True,,outputs\raw\claude-sonnet-4-6\mall_09_run3.txt
+claude-sonnet-4-6,mall_10,mall,1,True,True,,outputs\raw\claude-sonnet-4-6\mall_10_run1.txt
+claude-sonnet-4-6,mall_10,mall,2,True,True,,outputs\raw\claude-sonnet-4-6\mall_10_run2.txt
+claude-sonnet-4-6,mall_10,mall,3,True,True,,outputs\raw\claude-sonnet-4-6\mall_10_run3.txt
+claude-sonnet-4-6,museum_01,museum,1,True,True,,outputs\raw\claude-sonnet-4-6\museum_01_run1.txt
+claude-sonnet-4-6,museum_01,museum,2,True,True,,outputs\raw\claude-sonnet-4-6\museum_01_run2.txt
+claude-sonnet-4-6,museum_01,museum,3,True,True,,outputs\raw\claude-sonnet-4-6\museum_01_run3.txt
+claude-sonnet-4-6,museum_02,museum,1,True,True,,outputs\raw\claude-sonnet-4-6\museum_02_run1.txt
+claude-sonnet-4-6,museum_02,museum,2,True,True,,outputs\raw\claude-sonnet-4-6\museum_02_run2.txt
+claude-sonnet-4-6,museum_02,museum,3,True,True,,outputs\raw\claude-sonnet-4-6\museum_02_run3.txt
+claude-sonnet-4-6,museum_03,museum,1,True,True,,outputs\raw\claude-sonnet-4-6\museum_03_run1.txt
+claude-sonnet-4-6,museum_03,museum,2,True,True,,outputs\raw\claude-sonnet-4-6\museum_03_run2.txt
+claude-sonnet-4-6,museum_03,museum,3,True,True,,outputs\raw\claude-sonnet-4-6\museum_03_run3.txt
+claude-sonnet-4-6,museum_04,museum,1,True,True,,outputs\raw\claude-sonnet-4-6\museum_04_run1.txt
+claude-sonnet-4-6,museum_04,museum,2,True,True,,outputs\raw\claude-sonnet-4-6\museum_04_run2.txt
+claude-sonnet-4-6,museum_04,museum,3,True,True,,outputs\raw\claude-sonnet-4-6\museum_04_run3.txt
+claude-sonnet-4-6,museum_05,museum,1,True,True,,outputs\raw\claude-sonnet-4-6\museum_05_run1.txt
+claude-sonnet-4-6,museum_05,museum,2,True,True,,outputs\raw\claude-sonnet-4-6\museum_05_run2.txt
+claude-sonnet-4-6,museum_05,museum,3,True,True,,outputs\raw\claude-sonnet-4-6\museum_05_run3.txt
+claude-sonnet-4-6,museum_06,museum,1,True,True,,outputs\raw\claude-sonnet-4-6\museum_06_run1.txt
+claude-sonnet-4-6,museum_06,museum,2,True,True,,outputs\raw\claude-sonnet-4-6\museum_06_run2.txt
+claude-sonnet-4-6,museum_06,museum,3,True,True,,outputs\raw\claude-sonnet-4-6\museum_06_run3.txt
+claude-sonnet-4-6,museum_07,museum,1,True,True,,outputs\raw\claude-sonnet-4-6\museum_07_run1.txt
+claude-sonnet-4-6,museum_07,museum,2,True,True,,outputs\raw\claude-sonnet-4-6\museum_07_run2.txt
+claude-sonnet-4-6,museum_07,museum,3,True,True,,outputs\raw\claude-sonnet-4-6\museum_07_run3.txt
+claude-sonnet-4-6,museum_08,museum,1,True,True,,outputs\raw\claude-sonnet-4-6\museum_08_run1.txt
+claude-sonnet-4-6,museum_08,museum,2,True,True,,outputs\raw\claude-sonnet-4-6\museum_08_run2.txt
+claude-sonnet-4-6,museum_08,museum,3,True,True,,outputs\raw\claude-sonnet-4-6\museum_08_run3.txt
+claude-sonnet-4-6,museum_09,museum,1,True,True,,outputs\raw\claude-sonnet-4-6\museum_09_run1.txt
+claude-sonnet-4-6,museum_09,museum,2,True,True,,outputs\raw\claude-sonnet-4-6\museum_09_run2.txt
+claude-sonnet-4-6,museum_09,museum,3,True,True,,outputs\raw\claude-sonnet-4-6\museum_09_run3.txt
+claude-sonnet-4-6,museum_10,museum,1,True,True,,outputs\raw\claude-sonnet-4-6\museum_10_run1.txt
+claude-sonnet-4-6,museum_10,museum,2,True,True,,outputs\raw\claude-sonnet-4-6\museum_10_run2.txt
+claude-sonnet-4-6,museum_10,museum,3,True,True,,outputs\raw\claude-sonnet-4-6\museum_10_run3.txt
+gemini-3.5-flash,housing_01,housing,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_01_run1.txt
+gemini-3.5-flash,housing_01,housing,2,True,True,,outputs\raw\gemini-3.5-flash\housing_01_run2.txt
+gemini-3.5-flash,housing_01,housing,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_01_run3.txt
+gemini-3.5-flash,housing_02,housing,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_02_run1.txt
+gemini-3.5-flash,housing_02,housing,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_02_run2.txt
+gemini-3.5-flash,housing_02,housing,3,True,True,,outputs\raw\gemini-3.5-flash\housing_02_run3.txt
+gemini-3.5-flash,housing_03,housing,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_03_run1.txt
+gemini-3.5-flash,housing_03,housing,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_03_run2.txt
+gemini-3.5-flash,housing_03,housing,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_03_run3.txt
+gemini-3.5-flash,housing_04,housing,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_04_run1.txt
+gemini-3.5-flash,housing_04,housing,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_04_run2.txt
+gemini-3.5-flash,housing_04,housing,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_04_run3.txt
+gemini-3.5-flash,housing_05,housing,1,True,True,,outputs\raw\gemini-3.5-flash\housing_05_run1.txt
+gemini-3.5-flash,housing_05,housing,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_05_run2.txt
+gemini-3.5-flash,housing_05,housing,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_05_run3.txt
+gemini-3.5-flash,housing_06,housing,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_06_run1.txt
+gemini-3.5-flash,housing_06,housing,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_06_run2.txt
+gemini-3.5-flash,housing_06,housing,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_06_run3.txt
+gemini-3.5-flash,housing_07,housing,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_07_run1.txt
+gemini-3.5-flash,housing_07,housing,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_07_run2.txt
+gemini-3.5-flash,housing_07,housing,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_07_run3.txt
+gemini-3.5-flash,housing_08,housing,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_08_run1.txt
+gemini-3.5-flash,housing_08,housing,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_08_run2.txt
+gemini-3.5-flash,housing_08,housing,3,True,True,,outputs\raw\gemini-3.5-flash\housing_08_run3.txt
+gemini-3.5-flash,housing_09,housing,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_09_run1.txt
+gemini-3.5-flash,housing_09,housing,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_09_run2.txt
+gemini-3.5-flash,housing_09,housing,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_09_run3.txt
+gemini-3.5-flash,housing_10,housing,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_10_run1.txt
+gemini-3.5-flash,housing_10,housing,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_10_run2.txt
+gemini-3.5-flash,housing_10,housing,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\housing_10_run3.txt
+gemini-3.5-flash,mall_01,mall,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_01_run1.txt
+gemini-3.5-flash,mall_01,mall,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_01_run2.txt
+gemini-3.5-flash,mall_01,mall,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_01_run3.txt
+gemini-3.5-flash,mall_02,mall,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_02_run1.txt
+gemini-3.5-flash,mall_02,mall,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_02_run2.txt
+gemini-3.5-flash,mall_02,mall,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_02_run3.txt
+gemini-3.5-flash,mall_03,mall,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_03_run1.txt
+gemini-3.5-flash,mall_03,mall,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_03_run2.txt
+gemini-3.5-flash,mall_03,mall,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_03_run3.txt
+gemini-3.5-flash,mall_04,mall,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_04_run1.txt
+gemini-3.5-flash,mall_04,mall,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_04_run2.txt
+gemini-3.5-flash,mall_04,mall,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_04_run3.txt
+gemini-3.5-flash,mall_05,mall,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_05_run1.txt
+gemini-3.5-flash,mall_05,mall,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_05_run2.txt
+gemini-3.5-flash,mall_05,mall,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_05_run3.txt
+gemini-3.5-flash,mall_06,mall,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_06_run1.txt
+gemini-3.5-flash,mall_06,mall,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_06_run2.txt
+gemini-3.5-flash,mall_06,mall,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_06_run3.txt
+gemini-3.5-flash,mall_07,mall,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_07_run1.txt
+gemini-3.5-flash,mall_07,mall,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_07_run2.txt
+gemini-3.5-flash,mall_07,mall,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_07_run3.txt
+gemini-3.5-flash,mall_08,mall,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_08_run1.txt
+gemini-3.5-flash,mall_08,mall,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_08_run2.txt
+gemini-3.5-flash,mall_08,mall,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_08_run3.txt
+gemini-3.5-flash,mall_09,mall,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_09_run1.txt
+gemini-3.5-flash,mall_09,mall,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_09_run2.txt
+gemini-3.5-flash,mall_09,mall,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_09_run3.txt
+gemini-3.5-flash,mall_10,mall,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_10_run1.txt
+gemini-3.5-flash,mall_10,mall,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_10_run2.txt
+gemini-3.5-flash,mall_10,mall,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\mall_10_run3.txt
+gemini-3.5-flash,museum_01,museum,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_01_run1.txt
+gemini-3.5-flash,museum_01,museum,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_01_run2.txt
+gemini-3.5-flash,museum_01,museum,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_01_run3.txt
+gemini-3.5-flash,museum_02,museum,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_02_run1.txt
+gemini-3.5-flash,museum_02,museum,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_02_run2.txt
+gemini-3.5-flash,museum_02,museum,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_02_run3.txt
+gemini-3.5-flash,museum_03,museum,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_03_run1.txt
+gemini-3.5-flash,museum_03,museum,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_03_run2.txt
+gemini-3.5-flash,museum_03,museum,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_03_run3.txt
+gemini-3.5-flash,museum_04,museum,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_04_run1.txt
+gemini-3.5-flash,museum_04,museum,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_04_run2.txt
+gemini-3.5-flash,museum_04,museum,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_04_run3.txt
+gemini-3.5-flash,museum_05,museum,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_05_run1.txt
+gemini-3.5-flash,museum_05,museum,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_05_run2.txt
+gemini-3.5-flash,museum_05,museum,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_05_run3.txt
+gemini-3.5-flash,museum_06,museum,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_06_run1.txt
+gemini-3.5-flash,museum_06,museum,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_06_run2.txt
+gemini-3.5-flash,museum_06,museum,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_06_run3.txt
+gemini-3.5-flash,museum_07,museum,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_07_run1.txt
+gemini-3.5-flash,museum_07,museum,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_07_run2.txt
+gemini-3.5-flash,museum_07,museum,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_07_run3.txt
+gemini-3.5-flash,museum_08,museum,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_08_run1.txt
+gemini-3.5-flash,museum_08,museum,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_08_run2.txt
+gemini-3.5-flash,museum_08,museum,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_08_run3.txt
+gemini-3.5-flash,museum_09,museum,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_09_run1.txt
+gemini-3.5-flash,museum_09,museum,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_09_run2.txt
+gemini-3.5-flash,museum_09,museum,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_09_run3.txt
+gemini-3.5-flash,museum_10,museum,1,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_10_run1.txt
+gemini-3.5-flash,museum_10,museum,2,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_10_run2.txt
+gemini-3.5-flash,museum_10,museum,3,False,False,"[API_ERROR] API call error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: http",outputs\raw\gemini-3.5-flash\museum_10_run3.txt
+gpt-4o,housing_01,housing,1,True,True,,outputs\raw\gpt-4o\housing_01_run1.txt
+gpt-4o,housing_01,housing,2,True,True,,outputs\raw\gpt-4o\housing_01_run2.txt
+gpt-4o,housing_01,housing,3,True,True,,outputs\raw\gpt-4o\housing_01_run3.txt
+gpt-4o,housing_02,housing,1,True,True,,outputs\raw\gpt-4o\housing_02_run1.txt
+gpt-4o,housing_02,housing,2,True,True,,outputs\raw\gpt-4o\housing_02_run2.txt
+gpt-4o,housing_02,housing,3,True,True,,outputs\raw\gpt-4o\housing_02_run3.txt
+gpt-4o,housing_03,housing,1,True,True,,outputs\raw\gpt-4o\housing_03_run1.txt
+gpt-4o,housing_03,housing,2,True,True,,outputs\raw\gpt-4o\housing_03_run2.txt
+gpt-4o,housing_03,housing,3,True,True,,outputs\raw\gpt-4o\housing_03_run3.txt
+gpt-4o,housing_04,housing,1,True,True,,outputs\raw\gpt-4o\housing_04_run1.txt
+gpt-4o,housing_04,housing,2,True,True,,outputs\raw\gpt-4o\housing_04_run2.txt
+gpt-4o,housing_04,housing,3,True,True,,outputs\raw\gpt-4o\housing_04_run3.txt
+gpt-4o,housing_05,housing,1,True,True,,outputs\raw\gpt-4o\housing_05_run1.txt
+gpt-4o,housing_05,housing,2,True,True,,outputs\raw\gpt-4o\housing_05_run2.txt
+gpt-4o,housing_05,housing,3,True,True,,outputs\raw\gpt-4o\housing_05_run3.txt
+gpt-4o,housing_06,housing,1,True,True,,outputs\raw\gpt-4o\housing_06_run1.txt
+gpt-4o,housing_06,housing,2,True,True,,outputs\raw\gpt-4o\housing_06_run2.txt
+gpt-4o,housing_06,housing,3,True,True,,outputs\raw\gpt-4o\housing_06_run3.txt
+gpt-4o,housing_07,housing,1,True,True,,outputs\raw\gpt-4o\housing_07_run1.txt
+gpt-4o,housing_07,housing,2,True,True,,outputs\raw\gpt-4o\housing_07_run2.txt
+gpt-4o,housing_07,housing,3,True,True,,outputs\raw\gpt-4o\housing_07_run3.txt
+gpt-4o,housing_08,housing,1,True,True,,outputs\raw\gpt-4o\housing_08_run1.txt
+gpt-4o,housing_08,housing,2,True,True,,outputs\raw\gpt-4o\housing_08_run2.txt
+gpt-4o,housing_08,housing,3,True,True,,outputs\raw\gpt-4o\housing_08_run3.txt
+gpt-4o,housing_09,housing,1,True,True,,outputs\raw\gpt-4o\housing_09_run1.txt
+gpt-4o,housing_09,housing,2,True,True,,outputs\raw\gpt-4o\housing_09_run2.txt
+gpt-4o,housing_09,housing,3,True,True,,outputs\raw\gpt-4o\housing_09_run3.txt
+gpt-4o,housing_10,housing,1,True,True,,outputs\raw\gpt-4o\housing_10_run1.txt
+gpt-4o,housing_10,housing,2,True,True,,outputs\raw\gpt-4o\housing_10_run2.txt
+gpt-4o,housing_10,housing,3,True,True,,outputs\raw\gpt-4o\housing_10_run3.txt
+gpt-4o,mall_01,mall,1,True,True,,outputs\raw\gpt-4o\mall_01_run1.txt
+gpt-4o,mall_01,mall,2,True,True,,outputs\raw\gpt-4o\mall_01_run2.txt
+gpt-4o,mall_01,mall,3,True,True,,outputs\raw\gpt-4o\mall_01_run3.txt
+gpt-4o,mall_02,mall,1,True,True,,outputs\raw\gpt-4o\mall_02_run1.txt
+gpt-4o,mall_02,mall,2,True,True,,outputs\raw\gpt-4o\mall_02_run2.txt
+gpt-4o,mall_02,mall,3,True,True,,outputs\raw\gpt-4o\mall_02_run3.txt
+gpt-4o,mall_03,mall,1,True,True,,outputs\raw\gpt-4o\mall_03_run1.txt
+gpt-4o,mall_03,mall,2,True,True,,outputs\raw\gpt-4o\mall_03_run2.txt
+gpt-4o,mall_03,mall,3,True,True,,outputs\raw\gpt-4o\mall_03_run3.txt
+gpt-4o,mall_04,mall,1,True,True,,outputs\raw\gpt-4o\mall_04_run1.txt
+gpt-4o,mall_04,mall,2,True,True,,outputs\raw\gpt-4o\mall_04_run2.txt
+gpt-4o,mall_04,mall,3,True,True,,outputs\raw\gpt-4o\mall_04_run3.txt
+gpt-4o,mall_05,mall,1,True,True,,outputs\raw\gpt-4o\mall_05_run1.txt
+gpt-4o,mall_05,mall,2,True,True,,outputs\raw\gpt-4o\mall_05_run2.txt
+gpt-4o,mall_05,mall,3,True,False,0.0 is less than or equal to the minimum of 0,outputs\raw\gpt-4o\mall_05_run3.txt
+gpt-4o,mall_06,mall,1,True,True,,outputs\raw\gpt-4o\mall_06_run1.txt
+gpt-4o,mall_06,mall,2,True,True,,outputs\raw\gpt-4o\mall_06_run2.txt
+gpt-4o,mall_06,mall,3,True,True,,outputs\raw\gpt-4o\mall_06_run3.txt
+gpt-4o,mall_07,mall,1,True,True,,outputs\raw\gpt-4o\mall_07_run1.txt
+gpt-4o,mall_07,mall,2,True,True,,outputs\raw\gpt-4o\mall_07_run2.txt
+gpt-4o,mall_07,mall,3,True,True,,outputs\raw\gpt-4o\mall_07_run3.txt
+gpt-4o,mall_08,mall,1,True,True,,outputs\raw\gpt-4o\mall_08_run1.txt
+gpt-4o,mall_08,mall,2,True,False,0.0 is less than or equal to the minimum of 0,outputs\raw\gpt-4o\mall_08_run2.txt
+gpt-4o,mall_08,mall,3,True,True,,outputs\raw\gpt-4o\mall_08_run3.txt
+gpt-4o,mall_09,mall,1,True,True,,outputs\raw\gpt-4o\mall_09_run1.txt
+gpt-4o,mall_09,mall,2,True,False,0.0 is less than or equal to the minimum of 0,outputs\raw\gpt-4o\mall_09_run2.txt
+gpt-4o,mall_09,mall,3,True,True,,outputs\raw\gpt-4o\mall_09_run3.txt
+gpt-4o,mall_10,mall,1,True,True,,outputs\raw\gpt-4o\mall_10_run1.txt
+gpt-4o,mall_10,mall,2,True,True,,outputs\raw\gpt-4o\mall_10_run2.txt
+gpt-4o,mall_10,mall,3,True,True,,outputs\raw\gpt-4o\mall_10_run3.txt
+gpt-4o,museum_01,museum,1,True,True,,outputs\raw\gpt-4o\museum_01_run1.txt
+gpt-4o,museum_01,museum,2,True,True,,outputs\raw\gpt-4o\museum_01_run2.txt
+gpt-4o,museum_01,museum,3,True,True,,outputs\raw\gpt-4o\museum_01_run3.txt
+gpt-4o,museum_02,museum,1,True,True,,outputs\raw\gpt-4o\museum_02_run1.txt
+gpt-4o,museum_02,museum,2,True,True,,outputs\raw\gpt-4o\museum_02_run2.txt
+gpt-4o,museum_02,museum,3,True,True,,outputs\raw\gpt-4o\museum_02_run3.txt
+gpt-4o,museum_03,museum,1,True,True,,outputs\raw\gpt-4o\museum_03_run1.txt
+gpt-4o,museum_03,museum,2,True,True,,outputs\raw\gpt-4o\museum_03_run2.txt
+gpt-4o,museum_03,museum,3,True,True,,outputs\raw\gpt-4o\museum_03_run3.txt
+gpt-4o,museum_04,museum,1,True,True,,outputs\raw\gpt-4o\museum_04_run1.txt
+gpt-4o,museum_04,museum,2,True,True,,outputs\raw\gpt-4o\museum_04_run2.txt
+gpt-4o,museum_04,museum,3,True,True,,outputs\raw\gpt-4o\museum_04_run3.txt
+gpt-4o,museum_05,museum,1,True,True,,outputs\raw\gpt-4o\museum_05_run1.txt
+gpt-4o,museum_05,museum,2,True,True,,outputs\raw\gpt-4o\museum_05_run2.txt
+gpt-4o,museum_05,museum,3,True,True,,outputs\raw\gpt-4o\museum_05_run3.txt
+gpt-4o,museum_06,museum,1,True,True,,outputs\raw\gpt-4o\museum_06_run1.txt
+gpt-4o,museum_06,museum,2,True,True,,outputs\raw\gpt-4o\museum_06_run2.txt
+gpt-4o,museum_06,museum,3,True,True,,outputs\raw\gpt-4o\museum_06_run3.txt
+gpt-4o,museum_07,museum,1,True,True,,outputs\raw\gpt-4o\museum_07_run1.txt
+gpt-4o,museum_07,museum,2,True,True,,outputs\raw\gpt-4o\museum_07_run2.txt
+gpt-4o,museum_07,museum,3,True,True,,outputs\raw\gpt-4o\museum_07_run3.txt
+gpt-4o,museum_08,museum,1,True,True,,outputs\raw\gpt-4o\museum_08_run1.txt
+gpt-4o,museum_08,museum,2,True,True,,outputs\raw\gpt-4o\museum_08_run2.txt
+gpt-4o,museum_08,museum,3,True,True,,outputs\raw\gpt-4o\museum_08_run3.txt
+gpt-4o,museum_09,museum,1,True,True,,outputs\raw\gpt-4o\museum_09_run1.txt
+gpt-4o,museum_09,museum,2,True,True,,outputs\raw\gpt-4o\museum_09_run2.txt
+gpt-4o,museum_09,museum,3,True,True,,outputs\raw\gpt-4o\museum_09_run3.txt
+gpt-4o,museum_10,museum,1,True,True,,outputs\raw\gpt-4o\museum_10_run1.txt
+gpt-4o,museum_10,museum,2,True,True,,outputs\raw\gpt-4o\museum_10_run2.txt
+gpt-4o,museum_10,museum,3,True,True,,outputs\raw\gpt-4o\museum_10_run3.txt

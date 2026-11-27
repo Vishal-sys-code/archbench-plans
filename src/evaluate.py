@@ -175,15 +175,34 @@ def evaluate_plan(
     return result
 
 
-def infer_metadata_from_filename(path: Path, default_model: str, default_typology: str) -> tuple[str, str, int]:
-    """Infer (model, typology, run_id) from `<model>_<typology>_run<n>.json`."""
-    match = re.match(r"^(.+)_(housing|museum|mall)_run(\d+)$", path.stem)
-    if match:
-        return match.group(1), match.group(2), int(match.group(3))
+def infer_metadata_from_filename(
+    path: Path, default_model: str, default_typology: str, *, root_dir: Path | None = None
+) -> tuple[str, str, int]:
+    """Infer (model, typology, run_id) from nested or flat plan paths."""
+    stem = path.stem
+    run_match = re.match(r"^(.+)_run(\d+)$", stem)
+    run_id = int(run_match.group(2)) if run_match else 1
+    prefix = run_match.group(1) if run_match else stem
+
+    model = default_model
+    if root_dir is not None:
+        try:
+            rel = path.relative_to(root_dir)
+            if len(rel.parts) >= 2:
+                model = rel.parts[0]
+        except ValueError:
+            pass
+
+    flat_match = re.match(r"^(.+)_(housing|museum|mall)(?:_\d+)?_run(\d+)$", stem)
+    if flat_match:
+        if model == default_model:
+            model = flat_match.group(1)
+        return model, flat_match.group(2), int(flat_match.group(3))
+
     for typo in ("housing", "museum", "mall"):
-        if typo in path.stem:
-            return default_model, typo, 1
-    return default_model, default_typology, 1
+        if typo in prefix:
+            return model, typo, run_id
+    return model, default_typology, run_id
 
 
 def results_to_csv(results: list[dict], output_path: str | Path) -> None:
@@ -265,14 +284,14 @@ def evaluate_directory(
     render_ext: str = "png",
     csv_path: Optional[str | Path] = None,
 ) -> list[dict]:
-    """Evaluate all JSON plans in a directory and optionally write a combined CSV."""
+    """Evaluate all JSON plans in a directory (recursively) and write a combined CSV."""
     input_dir = Path(input_dir)
-    json_files = sorted(input_dir.glob("*.json"))
+    json_files = sorted(input_dir.rglob("*.json"))
     results = []
 
     for path in json_files:
         model, typology, run_id = infer_metadata_from_filename(
-            path, default_model, default_typology
+            path, default_model, default_typology, root_dir=input_dir
         )
         with open(path, "r", encoding="utf-8") as f:
             raw_text = f.read()

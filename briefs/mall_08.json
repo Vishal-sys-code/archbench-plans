@@ -1,0 +1,54 @@
+{
+  "id": "mall_08",
+  "typology": "mall",
+  "title": "Boutique Gallery Mall",
+  "description": "Design a floor plan for Boutique Gallery Mall (28.0m x 24.0m).",
+  "plot": {
+    "width": 28.0,
+    "height": 24.0
+  },
+  "required_rooms": [
+    {
+      "type": "entrance",
+      "min_count": 1
+    },
+    {
+      "type": "lobby",
+      "min_count": 1
+    },
+    {
+      "type": "corridor",
+      "min_count": 1
+    },
+    {
+      "type": "retail",
+      "min_count": 6
+    },
+    {
+      "type": "anchor",
+      "min_count": 1
+    },
+    {
+      "type": "food_court",
+      "min_count": 1
+    },
+    {
+      "type": "wc",
+      "min_count": 2
+    },
+    {
+      "type": "office",
+      "min_count": 1
+    },
+    {
+      "type": "service",
+      "min_count": 1
+    }
+  ],
+  "constraints": [
+    "Include management office",
+    "Service not adjacent to entrance or lobby",
+    "All retail >= 15 m\u00b2, anchor >= 50 m\u00b2"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for \"Boutique Gallery Mall\" (mall_08) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 entrance, 1 lobby, 1 corridor, 6 retail, 1 anchor, 1 food_court, 2 wc, 1 office, 1 service.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Include management office\n- Service not adjacent to entrance or lobby\n- All retail >= 15 m\u00b2, anchor >= 50 m\u00b2\n\nReturn ONLY valid JSON."
+}

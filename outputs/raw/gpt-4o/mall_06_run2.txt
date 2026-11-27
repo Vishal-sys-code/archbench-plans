@@ -1,0 +1,181 @@
+```json
+{
+  "plot": {
+    "width": 30.0,
+    "height": 30.0
+  },
+  "rooms": [
+    {
+      "id": "entrance",
+      "type": "entrance",
+      "x": 0.0,
+      "y": 13.0,
+      "w": 3.0,
+      "h": 4.0
+    },
+    {
+      "id": "courtyard",
+      "type": "courtyard",
+      "x": 10.0,
+      "y": 10.0,
+      "w": 10.0,
+      "h": 10.0
+    },
+    {
+      "id": "corridor",
+      "type": "corridor",
+      "x": 3.0,
+      "y": 13.0,
+      "w": 7.0,
+      "h": 4.0
+    },
+    {
+      "id": "retail1",
+      "type": "retail",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 10.0,
+      "h": 10.0
+    },
+    {
+      "id": "retail2",
+      "type": "retail",
+      "x": 20.0,
+      "y": 0.0,
+      "w": 10.0,
+      "h": 10.0
+    },
+    {
+      "id": "retail3",
+      "type": "retail",
+      "x": 0.0,
+      "y": 20.0,
+      "w": 10.0,
+      "h": 10.0
+    },
+    {
+      "id": "retail4",
+      "type": "retail",
+      "x": 20.0,
+      "y": 20.0,
+      "w": 10.0,
+      "h": 10.0
+    },
+    {
+      "id": "retail5",
+      "type": "retail",
+      "x": 10.0,
+      "y": 0.0,
+      "w": 10.0,
+      "h": 5.0
+    },
+    {
+      "id": "anchor",
+      "type": "anchor",
+      "x": 10.0,
+      "y": 25.0,
+      "w": 10.0,
+      "h": 5.0
+    },
+    {
+      "id": "food_court",
+      "type": "food_court",
+      "x": 20.0,
+      "y": 10.0,
+      "w": 10.0,
+      "h": 10.0
+    },
+    {
+      "id": "wc1",
+      "type": "wc",
+      "x": 0.0,
+      "y": 10.0,
+      "w": 3.0,
+      "h": 3.0
+    },
+    {
+      "id": "wc2",
+      "type": "wc",
+      "x": 27.0,
+      "y": 10.0,
+      "w": 3.0,
+      "h": 3.0
+    },
+    {
+      "id": "service",
+      "type": "service",
+      "x": 27.0,
+      "y": 13.0,
+      "w": 3.0,
+      "h": 4.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "entrance",
+      "width": 1.5
+    },
+    {
+      "a": "entrance",
+      "b": "corridor",
+      "width": 1.0
+    },
+    {
+      "a": "corridor",
+      "b": "courtyard",
+      "width": 1.0
+    },
+    {
+      "a": "courtyard",
+      "b": "retail1",
+      "width": 1.0
+    },
+    {
+      "a": "courtyard",
+      "b": "retail2",
+      "width": 1.0
+    },
+    {
+      "a": "courtyard",
+      "b": "retail3",
+      "width": 1.0
+    },
+    {
+      "a": "courtyard",
+      "b": "retail4",
+      "width": 1.0
+    },
+    {
+      "a": "courtyard",
+      "b": "retail5",
+      "width": 1.0
+    },
+    {
+      "a": "courtyard",
+      "b": "anchor",
+      "width": 1.0
+    },
+    {
+      "a": "courtyard",
+      "b": "food_court",
+      "width": 1.0
+    },
+    {
+      "a": "wc1",
+      "b": "retail1",
+      "width": 0.9
+    },
+    {
+      "a": "wc2",
+      "b": "retail2",
+      "width": 0.9
+    },
+    {
+      "a": "service",
+      "b": "food_court",
+      "width": 0.9
+    }
+  ]
+}
+```

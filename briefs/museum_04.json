@@ -1,0 +1,38 @@
+{
+  "id": "museum_04",
+  "typology": "museum",
+  "title": "Linear Corridor Gallery",
+  "description": "Design a floor plan for Linear Corridor Gallery (28.0m x 12.0m).",
+  "plot": {
+    "width": 28.0,
+    "height": 12.0
+  },
+  "required_rooms": [
+    {
+      "type": "lobby",
+      "min_count": 1
+    },
+    {
+      "type": "corridor",
+      "min_count": 1
+    },
+    {
+      "type": "gallery",
+      "min_count": 4
+    },
+    {
+      "type": "wc",
+      "min_count": 1
+    },
+    {
+      "type": "storage",
+      "min_count": 1
+    }
+  ],
+  "constraints": [
+    "Elongated 28x12m footprint",
+    "Corridor distributes visitors from lobby to all 4 galleries",
+    "Storage not adjacent to lobby"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for \"Linear Corridor Gallery\" (museum_04) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 lobby, 1 corridor, 4 gallery, 1 wc, 1 storage.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Elongated 28x12m footprint\n- Corridor distributes visitors from lobby to all 4 galleries\n- Storage not adjacent to lobby\n\nReturn ONLY valid JSON."
+}

@@ -1,0 +1,118 @@
+To design the **Compact One-Bedroom Apartment** on a 10.0m x 8.0m plot, we organize the layout around a central hallway that provides access to all rooms and connects directly to the exterior entrance.
+
+### Layout Planning:
+- **Plot Dimensions:** `10.0m x 8.0m`
+- **Left Column ($x = 0.0$ to $4.0$):**
+  - **Bathroom (`bathroom_1`):** $x=0.0, y=0.0, w=4.0, h=2.5$
+  - **Hallway (`hallway_1`):** $x=0.0, y=2.5, w=4.0, h=2.0$ (Entrance area from exterior)
+  - **Kitchen (`kitchen_1`):** $x=0.0, y=4.5, w=4.0, h=3.5$
+- **Right Column ($x = 4.0$ to $10.0$):**
+  - **Bedroom (`bedroom_1`):** $x=4.0, y=0.0, w=6.0, h=3.5$ (Positioned along South & East exterior walls)
+  - **Living Room (`living_1`):** $x=4.0, y=3.5, w=6.0, h=4.5$ (Adjacent to Kitchen and Hallway)
+
+### Adjacency & Reachability Verification:
+1. **Entrance:** `outside` $\rightarrow$ `hallway_1` (via West exterior wall).
+2. **Bathroom:** `hallway_1` $\rightarrow$ `bathroom_1` (shared wall segment $4.0\text{m} \ge 0.9\text{m}$).
+3. **Kitchen:** `hallway_1` $\rightarrow$ `kitchen_1` (shared wall segment $4.0\text{m} \ge 0.9\text{m}$).
+4. **Bedroom:** `hallway_1` $\rightarrow$ `bedroom_1` (shared wall segment $1.0\text{m} \ge 0.9\text{m}$ at $x=4.0, y \in [2.5, 3.5]$).
+5. **Living Room:** `hallway_1` $\rightarrow$ `living_1` (shared wall segment $1.0\text{m} \ge 0.9\text{m}$ at $x=4.0, y \in [3.5, 4.5]$).
+6. **Kitchen-Living Connection:** `kitchen_1` $\rightarrow$ `living_1` (shared wall segment $3.5\text{m} \ge 0.9\text{m}$ at $x=4.0, y \in [4.5, 8.0]$).
+
+```json
+{
+  "plot": {
+    "width": 10.0,
+    "height": 8.0
+  },
+  "rooms": [
+    {
+      "id": "bathroom_1",
+      "type": "bathroom",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 4.0,
+      "h": 2.5
+    },
+    {
+      "id": "hallway_1",
+      "type": "hallway",
+      "x": 0.0,
+      "y": 2.5,
+      "w": 4.0,
+      "h": 2.0
+    },
+    {
+      "id": "kitchen_1",
+      "type": "kitchen",
+      "x": 0.0,
+      "y": 4.5,
+      "w": 4.0,
+      "h": 3.5
+    },
+    {
+      "id": "bedroom_1",
+      "type": "bedroom",
+      "x": 4.0,
+      "y": 0.0,
+      "w": 6.0,
+      "h": 3.5
+    },
+    {
+      "id": "living_1",
+      "type": "living",
+      "x": 4.0,
+      "y": 3.5,
+      "w": 6.0,
+      "h": 4.5
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "hallway_1"
+    },
+    {
+      "a": "hallway_1",
+      "b": "bathroom_1"
+    },
+    {
+      "a": "hallway_1",
+      "b": "kitchen_1"
+    },
+    {
+      "a": "hallway_1",
+      "b": "bedroom_1"
+    },
+    {
+      "a": "hallway_1",
+      "b": "living_1"
+    },
+    {
+      "a": "kitchen_1",
+      "b": "living_1"
+    }
+  ],
+  "windows": [
+    {
+      "room": "bathroom_1",
+      "wall": "west",
+      "width": 0.9
+    },
+    {
+      "room": "kitchen_1",
+      "wall": "north",
+      "width": 1.2
+    },
+    {
+      "room": "living_1",
+      "wall": "east",
+      "width": 2.0
+    },
+    {
+      "room": "bedroom_1",
+      "wall": "south",
+      "width": 1.5
+    }
+  ]
+}
+```

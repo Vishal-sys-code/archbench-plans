@@ -1,0 +1,26 @@
+{
+  "plot": { "width": 10.0, "height": 8.0 },
+  "rooms": [
+    { "id": "hallway",  "type": "hallway",  "x": 0.0, "y": 0.0, "w": 2.5, "h": 3.0 },
+    { "id": "living",   "type": "living",   "x": 2.5, "y": 0.0, "w": 4.5, "h": 4.5 },
+    { "id": "kitchen",  "type": "kitchen",  "x": 7.0, "y": 0.0, "w": 3.0, "h": 4.5 },
+    { "id": "bathroom", "type": "bathroom", "x": 0.0, "y": 3.0, "w": 2.5, "h": 2.5 },
+    { "id": "bedroom",  "type": "bedroom",  "x": 0.0, "y": 5.5, "w": 10.0, "h": 2.5 }
+  ],
+  "doors": [
+    { "a": "outside",  "b": "hallway",  "width": 0.9 },
+    { "a": "hallway",  "b": "living",   "width": 0.9 },
+    { "a": "hallway",  "b": "bathroom", "width": 0.9 },
+    { "a": "living",   "b": "kitchen",  "width": 0.9 },
+    { "a": "living",   "b": "bedroom",  "width": 0.9 }
+  ],
+  "windows": [
+    { "room": "living",   "wall": "south", "width": 2.0 },
+    { "room": "kitchen",  "wall": "east",  "width": 1.2 },
+    { "room": "kitchen",  "wall": "south", "width": 1.2 },
+    { "room": "bedroom",  "wall": "south", "width": 2.5 },
+    { "room": "bedroom",  "wall": "west",  "width": 1.2 },
+    { "room": "hallway",  "wall": "north", "width": 1.0 },
+    { "room": "bathroom", "wall": "west",  "width": 0.6 }
+  ]
+}

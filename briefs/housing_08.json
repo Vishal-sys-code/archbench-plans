@@ -1,0 +1,46 @@
+{
+  "id": "housing_08",
+  "typology": "housing",
+  "title": "Courtyard Residence",
+  "description": "Design a floor plan for Courtyard Residence (15.0m x 15.0m).",
+  "plot": {
+    "width": 15.0,
+    "height": 15.0
+  },
+  "required_rooms": [
+    {
+      "type": "living",
+      "min_count": 1
+    },
+    {
+      "type": "dining",
+      "min_count": 1
+    },
+    {
+      "type": "kitchen",
+      "min_count": 1
+    },
+    {
+      "type": "bedroom",
+      "min_count": 3
+    },
+    {
+      "type": "bathroom",
+      "min_count": 2
+    },
+    {
+      "type": "courtyard",
+      "min_count": 1
+    },
+    {
+      "type": "hallway",
+      "min_count": 1
+    }
+  ],
+  "constraints": [
+    "Include central or side courtyard",
+    "All bedrooms on exterior walls",
+    "Kitchen adjacent to living or dining"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for \"Courtyard Residence\" (housing_08) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 living, 1 dining, 1 kitchen, 3 bedroom, 2 bathroom, 1 courtyard, 1 hallway.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Include central or side courtyard\n- All bedrooms on exterior walls\n- Kitchen adjacent to living or dining\n\nReturn ONLY valid JSON."
+}

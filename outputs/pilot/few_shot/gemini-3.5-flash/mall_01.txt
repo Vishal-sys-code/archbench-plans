@@ -1,0 +1,177 @@
+```json
+{
+  "plot": {
+    "width": 30.0,
+    "height": 25.0
+  },
+  "rooms": [
+    {
+      "id": "entrance",
+      "type": "entrance",
+      "x": 12.0,
+      "y": 0.0,
+      "w": 6.0,
+      "h": 5.0
+    },
+    {
+      "id": "corridor",
+      "type": "corridor",
+      "x": 12.0,
+      "y": 5.0,
+      "w": 6.0,
+      "h": 20.0
+    },
+    {
+      "id": "retail_1",
+      "type": "retail",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 12.0,
+      "h": 6.0
+    },
+    {
+      "id": "retail_2",
+      "type": "retail",
+      "x": 0.0,
+      "y": 6.0,
+      "w": 12.0,
+      "h": 6.0
+    },
+    {
+      "id": "anchor",
+      "type": "anchor",
+      "x": 0.0,
+      "y": 12.0,
+      "w": 12.0,
+      "h": 13.0
+    },
+    {
+      "id": "retail_3",
+      "type": "retail",
+      "x": 18.0,
+      "y": 0.0,
+      "w": 12.0,
+      "h": 6.0
+    },
+    {
+      "id": "retail_4",
+      "type": "retail",
+      "x": 18.0,
+      "y": 6.0,
+      "w": 12.0,
+      "h": 6.0
+    },
+    {
+      "id": "food_court",
+      "type": "food_court",
+      "x": 18.0,
+      "y": 12.0,
+      "w": 12.0,
+      "h": 6.0
+    },
+    {
+      "id": "wc_1",
+      "type": "wc",
+      "x": 18.0,
+      "y": 18.0,
+      "w": 12.0,
+      "h": 2.0
+    },
+    {
+      "id": "wc_2",
+      "type": "wc",
+      "x": 18.0,
+      "y": 20.0,
+      "w": 12.0,
+      "h": 2.5
+    },
+    {
+      "id": "service",
+      "type": "service",
+      "x": 18.0,
+      "y": 22.5,
+      "w": 12.0,
+      "h": 2.5
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "entrance",
+      "width": 2.0
+    },
+    {
+      "a": "entrance",
+      "b": "corridor",
+      "width": 2.0
+    },
+    {
+      "a": "entrance",
+      "b": "retail_1",
+      "width": 1.2
+    },
+    {
+      "a": "entrance",
+      "b": "retail_3",
+      "width": 1.2
+    },
+    {
+      "a": "corridor",
+      "b": "retail_2",
+      "width": 1.2
+    },
+    {
+      "a": "corridor",
+      "b": "anchor",
+      "width": 2.0
+    },
+    {
+      "a": "corridor",
+      "b": "retail_4",
+      "width": 1.2
+    },
+    {
+      "a": "corridor",
+      "b": "food_court",
+      "width": 2.0
+    },
+    {
+      "a": "corridor",
+      "b": "wc_1",
+      "width": 0.9
+    },
+    {
+      "a": "corridor",
+      "b": "wc_2",
+      "width": 0.9
+    },
+    {
+      "a": "corridor",
+      "b": "service",
+      "width": 1.2
+    }
+  ],
+  "windows": [
+    {
+      "room": "retail_1",
+      "wall": "south",
+      "width": 3.0
+    },
+    {
+      "room": "retail_3",
+      "wall": "south",
+      "width": 3.0
+    },
+    {
+      "room": "anchor",
+      "wall": "west",
+      "width": 4.0
+    },
+    {
+      "room": "food_court",
+      "wall": "east",
+      "width": 4.0
+    }
+  ]
+}
+```

@@ -1,0 +1,93 @@
+## Planning
+
+**Plot:** 30.0m wide × 25.0m tall
+
+**Layout Strategy:**
+- Entrance at south center (bottom)
+- Main corridor running east-west through the middle
+- Anchor store at the back (north)
+- 4 retail units flanking the corridor
+- Food court at north-east
+- WCs and service at back/sides
+- Service away from entrance
+
+**Room Coordinates:**
+
+| Room | x | y | w | h | Notes |
+|------|---|---|---|---|-------|
+| entrance | 12.0 | 0.0 | 6.0 | 4.0 | South center |
+| corridor | 0.0 | 4.0 | 30.0 | 4.0 | Full width, middle band |
+| retail_01 | 0.0 | 0.0 | 6.0 | 4.0 | SW corner |
+| retail_02 | 6.0 | 0.0 | 6.0 | 4.0 | South, left of entrance |
+| retail_03 | 18.0 | 0.0 | 6.0 | 4.0 | South, right of entrance |
+| retail_04 | 24.0 | 0.0 | 6.0 | 4.0 | SE corner |
+| anchor | 0.0 | 8.0 | 14.0 | 17.0 | Large north-west |
+| food_court | 14.0 | 8.0 | 16.0 | 12.0 | North-east |
+| wc_01 | 14.0 | 20.0 | 6.0 | 5.0 | Back center |
+| wc_02 | 20.0 | 20.0 | 4.0 | 5.0 | Back center-right |
+| service | 24.0 | 20.0 | 6.0 | 5.0 | Back right, away from entrance |
+
+**Check containment:** All rooms within 30×25 ✓
+
+**Check overlaps:**
+- Row y=0..4: retail_01(0-6), retail_02(6-12), entrance(12-18), retail_03(18-24), retail_04(24-30) ✓
+- Row y=4..8: corridor(0-30, y=4..8) ✓
+- Row y=8..25: anchor(0-14, y=8..25), food_court(14-30, y=8..20), wc_01(14-20, y=20..25), wc_02(20-24, y=20..25), service(24-30, y=20..25) ✓
+
+**Shared walls for doors:**
+- outside → entrance: entrance south wall (y=0) on plot boundary ✓
+- entrance → corridor: shared wall at y=4, x=12..18 ✓
+- corridor → retail_01: shared wall at y=4, x=0..6 ✓
+- corridor → retail_02: shared wall at y=4, x=6..12 ✓
+- corridor → retail_03: shared wall at y=4, x=18..24 ✓
+- corridor → retail_04: shared wall at y=4, x=24..30 ✓
+- corridor → anchor: shared wall at y=8, x=0..14 ✓
+- corridor → food_court: shared wall at y=8, x=14..30 ✓
+- food_court → wc_01: shared wall at y=20, x=14..20 ✓
+- food_court → wc_02: shared wall at y=20, x=20..24 ✓
+- food_court → service: shared wall at y=20, x=24..30 ✓
+
+Service is not adjacent to entrance ✓ (service is at y=20..25, entrance at y=0..4)
+
+```json
+{
+  "plot": { "width": 30.0, "height": 25.0 },
+  "rooms": [
+    { "id": "entrance",    "type": "entrance",    "x": 12.0, "y": 0.0,  "w": 6.0,  "h": 4.0  },
+    { "id": "corridor",    "type": "corridor",    "x": 0.0,  "y": 4.0,  "w": 30.0, "h": 4.0  },
+    { "id": "retail_01",   "type": "retail",      "x": 0.0,  "y": 0.0,  "w": 6.0,  "h": 4.0  },
+    { "id": "retail_02",   "type": "retail",      "x": 6.0,  "y": 0.0,  "w": 6.0,  "h": 4.0  },
+    { "id": "retail_03",   "type": "retail",      "x": 18.0, "y": 0.0,  "w": 6.0,  "h": 4.0  },
+    { "id": "retail_04",   "type": "retail",      "x": 24.0, "y": 0.0,  "w": 6.0,  "h": 4.0  },
+    { "id": "anchor",      "type": "anchor",      "x": 0.0,  "y": 8.0,  "w": 14.0, "h": 17.0 },
+    { "id": "food_court",  "type": "food_court",  "x": 14.0, "y": 8.0,  "w": 16.0, "h": 12.0 },
+    { "id": "wc_01",       "type": "wc",          "x": 14.0, "y": 20.0, "w": 6.0,  "h": 5.0  },
+    { "id": "wc_02",       "type": "wc",          "x": 20.0, "y": 20.0, "w": 4.0,  "h": 5.0  },
+    { "id": "service",     "type": "service",     "x": 24.0, "y": 20.0, "w": 6.0,  "h": 5.0  }
+  ],
+  "doors": [
+    { "a": "outside",    "b": "entrance",   "width": 2.0 },
+    { "a": "entrance",   "b": "corridor",   "width": 2.0 },
+    { "a": "corridor",   "b": "retail_01",  "width": 1.2 },
+    { "a": "corridor",   "b": "retail_02",  "width": 1.2 },
+    { "a": "corridor",   "b": "retail_03",  "width": 1.2 },
+    { "a": "corridor",   "b": "retail_04",  "width": 1.2 },
+    { "a": "corridor",   "b": "anchor",     "width": 2.0 },
+    { "a": "corridor",   "b": "food_court", "width": 2.0 },
+    { "a": "food_court", "b": "wc_01",      "width": 1.2 },
+    { "a": "food_court", "b": "wc_02",      "width": 1.2 },
+    { "a": "food_court", "b": "service",    "width": 1.2 }
+  ],
+  "windows": [
+    { "room": "entrance",   "wall": "south", "width": 3.0 },
+    { "room": "retail_01",  "wall": "south", "width": 2.0 },
+    { "room": "retail_02",  "wall": "south", "width": 2.0 },
+    { "room": "retail_03",  "wall": "south", "width": 2.0 },
+    { "room": "retail_04",  "wall": "south", "width": 2.0 },
+    { "room": "anchor",     "wall": "west",  "width": 4.0 },
+    { "room": "food_court", "wall": "east",  "width": 4.0 },
+    { "room": "anchor",     "wall": "north", "width": 4.0 },
+    { "room": "food_court", "wall": "north", "width": 4.0 }
+  ]
+}
+```

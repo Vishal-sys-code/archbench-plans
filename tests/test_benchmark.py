@@ -15,9 +15,17 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from src.parse import PlanSemanticError, load_plan, parse_plan
+from src.parse import PlanSemanticError, compute_parse_rates, load_plan, parse_plan
 from src.evaluate import evaluate_plan, results_to_csv
-from src.generate import build_prompt, extract_json, load_brief, load_schema
+from src.generate import (
+    PROMPT_STYLES,
+    _call_with_retry,
+    build_prompt,
+    discover_briefs,
+    extract_json,
+    load_brief,
+    load_schema,
+)
 from src.render import render_plan
 
 TESTS_DIR = ROOT / "tests"
@@ -161,11 +169,64 @@ class TestRenderAndGenerateHelpers(unittest.TestCase):
     def test_prompt_building_and_extract_json(self):
         schema = load_schema()
         for typo in ("housing", "museum", "mall"):
-            prompt = build_prompt(load_brief(typo), schema)
-            self.assertNotIn("{schema}", prompt)
-            self.assertNotIn("{plot.width}", prompt)
-        fenced = "Here is the plan:\n```json\n{\"a\": 1}\n```\nDone."
+            for style in PROMPT_STYLES:
+                prompt = build_prompt(load_brief(typo), schema, style=style)
+                self.assertNotIn("{schema}", prompt)
+                self.assertNotIn("{plot.width}", prompt)
+        fenced = "Reasoning {not json}\n```json\n{\"a\": 1}\n```\nDone."
         self.assertEqual(json.loads(extract_json(fenced)), {"a": 1})
+        truncated = '{\n  "plot": {"width": 10, "height": 8},\n  "rooms": [{"id": "r1"}'
+        with self.assertRaises(json.JSONDecodeError):
+            json.loads(extract_json(truncated))
+
+    def test_discover_thirty_briefs(self):
+        all_briefs = discover_briefs("all", suite_only=True)
+        self.assertEqual(len(all_briefs), 30)
+        for typo in ("housing", "museum", "mall"):
+            self.assertEqual(len(discover_briefs(typo, suite_only=True)), 10)
+
+    def test_retry_transient_only(self):
+        calls = {"n": 0}
+
+        def flaky(*args, **kwargs):
+            calls["n"] += 1
+            if calls["n"] < 2:
+                raise RuntimeError("429 rate limit")
+            return "ok"
+
+        text, attempts = _call_with_retry(flaky, "p", "m", temperature=0.2, max_tokens=100, max_retries=3)
+        self.assertEqual(text, "ok")
+        self.assertEqual(attempts, 2)
+
+        bad_calls = {"n": 0}
+
+        def non_transient(*args, **kwargs):
+            bad_calls["n"] += 1
+            raise RuntimeError("404 NOT_FOUND")
+
+        with self.assertRaises(RuntimeError):
+            _call_with_retry(non_transient, "p", "m", temperature=0.2, max_tokens=100, max_retries=3)
+        self.assertEqual(bad_calls["n"], 1)
+
+    def test_compute_parse_rates(self):
+        good_json = (TESTS_DIR / "good_housing.json").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            m1 = root / "model-a"
+            m1.mkdir()
+            (m1 / "housing_01_run1.txt").write_text(good_json, encoding="utf-8")
+            (m1 / "housing_01_run2.txt").write_text("not json at all", encoding="utf-8")
+            (m1 / "housing_01_run3.txt").write_text('{"plot": {"width": 10}}', encoding="utf-8")
+            (m1 / "housing_01_run4.txt").write_text("[API_ERROR] timeout\n", encoding="utf-8")
+
+            report = compute_parse_rates(root, out_csv=root / "parse.csv")
+            s = report["summary"]["model-a"]
+            self.assertEqual(s["total"], 4)
+            self.assertEqual(s["valid_json"], 2)
+            self.assertEqual(s["valid_schema"], 1)
+            self.assertEqual(s["api_error"], 1)
+            self.assertAlmostEqual(s["json_rate"], 0.5)
+            self.assertAlmostEqual(s["schema_rate"], 0.25)
 
 
 if __name__ == "__main__":

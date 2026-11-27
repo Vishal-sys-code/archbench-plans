@@ -1,0 +1,46 @@
+{
+  "id": "museum_06",
+  "typology": "museum",
+  "title": "Contemporary Design Museum",
+  "description": "Design a floor plan for Contemporary Design Museum (25.0m x 18.0m).",
+  "plot": {
+    "width": 25.0,
+    "height": 18.0
+  },
+  "required_rooms": [
+    {
+      "type": "lobby",
+      "min_count": 1
+    },
+    {
+      "type": "reception",
+      "min_count": 1
+    },
+    {
+      "type": "gallery",
+      "min_count": 4
+    },
+    {
+      "type": "exhibit",
+      "min_count": 2
+    },
+    {
+      "type": "wc",
+      "min_count": 2
+    },
+    {
+      "type": "office",
+      "min_count": 1
+    },
+    {
+      "type": "mechanical",
+      "min_count": 1
+    }
+  ],
+  "constraints": [
+    "Mechanical room must not be adjacent to lobby",
+    "Galleries >= 20 m\u00b2",
+    "All galleries/exhibits reachable from lobby"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for \"Contemporary Design Museum\" (museum_06) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 lobby, 1 reception, 4 gallery, 2 exhibit, 2 wc, 1 office, 1 mechanical.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Mechanical room must not be adjacent to lobby\n- Galleries >= 20 m\u00b2\n- All galleries/exhibits reachable from lobby\n\nReturn ONLY valid JSON."
+}

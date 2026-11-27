@@ -1,0 +1,155 @@
+```json
+{
+  "plot": {
+    "width": 30.0,
+    "height": 25.0
+  },
+  "rooms": [
+    {
+      "id": "entrance",
+      "type": "entrance",
+      "x": 0,
+      "y": 0,
+      "w": 5.0,
+      "h": 5.0
+    },
+    {
+      "id": "corridor",
+      "type": "corridor",
+      "x": 5.0,
+      "y": 0,
+      "w": 25.0,
+      "h": 5.0
+    },
+    {
+      "id": "retail_1",
+      "type": "retail",
+      "x": 0,
+      "y": 5.0,
+      "w": 10.0,
+      "h": 10.0
+    },
+    {
+      "id": "retail_2",
+      "type": "retail",
+      "x": 10.0,
+      "y": 5.0,
+      "w": 10.0,
+      "h": 10.0
+    },
+    {
+      "id": "retail_3",
+      "type": "retail",
+      "x": 20.0,
+      "y": 5.0,
+      "w": 10.0,
+      "h": 10.0
+    },
+    {
+      "id": "retail_4",
+      "type": "retail",
+      "x": 0,
+      "y": 15.0,
+      "w": 10.0,
+      "h": 10.0
+    },
+    {
+      "id": "anchor",
+      "type": "anchor",
+      "x": 10.0,
+      "y": 15.0,
+      "w": 20.0,
+      "h": 10.0
+    },
+    {
+      "id": "food_court",
+      "type": "food_court",
+      "x": 0,
+      "y": 25.0,
+      "w": 30.0,
+      "h": 5.0
+    },
+    {
+      "id": "wc_1",
+      "type": "wc",
+      "x": 20.0,
+      "y": 0,
+      "w": 5.0,
+      "h": 5.0
+    },
+    {
+      "id": "wc_2",
+      "type": "wc",
+      "x": 25.0,
+      "y": 0,
+      "w": 5.0,
+      "h": 5.0
+    },
+    {
+      "id": "service",
+      "type": "service",
+      "x": 25.0,
+      "y": 5.0,
+      "w": 5.0,
+      "h": 5.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "entrance",
+      "b": "corridor",
+      "width": 1.5
+    },
+    {
+      "a": "corridor",
+      "b": "retail_1",
+      "width": 1.5
+    },
+    {
+      "a": "corridor",
+      "b": "retail_2",
+      "width": 1.5
+    },
+    {
+      "a": "corridor",
+      "b": "retail_3",
+      "width": 1.5
+    },
+    {
+      "a": "retail_1",
+      "b": "retail_4",
+      "width": 1.5
+    },
+    {
+      "a": "retail_2",
+      "b": "anchor",
+      "width": 1.5
+    },
+    {
+      "a": "retail_3",
+      "b": "anchor",
+      "width": 1.5
+    },
+    {
+      "a": "anchor",
+      "b": "food_court",
+      "width": 1.5
+    },
+    {
+      "a": "corridor",
+      "b": "wc_1",
+      "width": 1.5
+    },
+    {
+      "a": "corridor",
+      "b": "wc_2",
+      "width": 1.5
+    },
+    {
+      "a": "retail_4",
+      "b": "food_court",
+      "width": 1.5
+    }
+  ]
+}
+```

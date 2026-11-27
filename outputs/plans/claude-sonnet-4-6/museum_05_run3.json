@@ -1,0 +1,210 @@
+{
+  "plot": {
+    "width": 24.0,
+    "height": 20.0
+  },
+  "rooms": [
+    {
+      "id": "lobby",
+      "type": "lobby",
+      "x": 9.0,
+      "y": 16.0,
+      "w": 6.0,
+      "h": 4.0
+    },
+    {
+      "id": "courtyard",
+      "type": "courtyard",
+      "x": 7.0,
+      "y": 7.0,
+      "w": 10.0,
+      "h": 8.0
+    },
+    {
+      "id": "gallery1",
+      "type": "gallery",
+      "x": 0.0,
+      "y": 10.0,
+      "w": 7.0,
+      "h": 10.0
+    },
+    {
+      "id": "gallery2",
+      "type": "gallery",
+      "x": 17.0,
+      "y": 10.0,
+      "w": 7.0,
+      "h": 10.0
+    },
+    {
+      "id": "gallery3",
+      "type": "gallery",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 7.0,
+      "h": 10.0
+    },
+    {
+      "id": "gallery4",
+      "type": "gallery",
+      "x": 17.0,
+      "y": 0.0,
+      "w": 7.0,
+      "h": 10.0
+    },
+    {
+      "id": "exhibit",
+      "type": "exhibit",
+      "x": 7.0,
+      "y": 0.0,
+      "w": 10.0,
+      "h": 7.0
+    },
+    {
+      "id": "wc1",
+      "type": "wc",
+      "x": 7.0,
+      "y": 15.0,
+      "w": 2.0,
+      "h": 5.0
+    },
+    {
+      "id": "wc2",
+      "type": "wc",
+      "x": 15.0,
+      "y": 15.0,
+      "w": 2.0,
+      "h": 5.0
+    },
+    {
+      "id": "office",
+      "type": "office",
+      "x": 9.0,
+      "y": 15.0,
+      "w": 3.0,
+      "h": 1.0
+    },
+    {
+      "id": "storage",
+      "type": "storage",
+      "x": 12.0,
+      "y": 15.0,
+      "w": 3.0,
+      "h": 1.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "lobby",
+      "width": 2.0
+    },
+    {
+      "a": "lobby",
+      "b": "courtyard",
+      "width": 2.0
+    },
+    {
+      "a": "lobby",
+      "b": "gallery1",
+      "width": 1.2
+    },
+    {
+      "a": "lobby",
+      "b": "gallery2",
+      "width": 1.2
+    },
+    {
+      "a": "lobby",
+      "b": "wc1",
+      "width": 0.9
+    },
+    {
+      "a": "lobby",
+      "b": "wc2",
+      "width": 0.9
+    },
+    {
+      "a": "courtyard",
+      "b": "gallery1",
+      "width": 1.2
+    },
+    {
+      "a": "courtyard",
+      "b": "gallery2",
+      "width": 1.2
+    },
+    {
+      "a": "courtyard",
+      "b": "exhibit",
+      "width": 2.0
+    },
+    {
+      "a": "gallery1",
+      "b": "gallery3",
+      "width": 1.2
+    },
+    {
+      "a": "gallery2",
+      "b": "gallery4",
+      "width": 1.2
+    },
+    {
+      "a": "gallery3",
+      "b": "exhibit",
+      "width": 1.2
+    },
+    {
+      "a": "gallery4",
+      "b": "exhibit",
+      "width": 1.2
+    },
+    {
+      "a": "courtyard",
+      "b": "office",
+      "width": 0.9
+    },
+    {
+      "a": "courtyard",
+      "b": "storage",
+      "width": 0.9
+    }
+  ],
+  "windows": [
+    {
+      "room": "lobby",
+      "wall": "south",
+      "width": 3.0
+    },
+    {
+      "room": "gallery1",
+      "wall": "west",
+      "width": 3.0
+    },
+    {
+      "room": "gallery2",
+      "wall": "east",
+      "width": 3.0
+    },
+    {
+      "room": "gallery3",
+      "wall": "west",
+      "width": 3.0
+    },
+    {
+      "room": "gallery4",
+      "wall": "east",
+      "width": 3.0
+    },
+    {
+      "room": "exhibit",
+      "wall": "south",
+      "width": 4.0
+    },
+    {
+      "room": "courtyard",
+      "wall": "north",
+      "width": 6.0
+    }
+  ]
+}

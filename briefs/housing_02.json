@@ -1,0 +1,38 @@
+{
+  "id": "housing_02",
+  "typology": "housing",
+  "title": "Standard Two-Bedroom Apartment",
+  "description": "Design a floor plan for Standard Two-Bedroom Apartment (12.0m x 10.0m).",
+  "plot": {
+    "width": 12.0,
+    "height": 10.0
+  },
+  "required_rooms": [
+    {
+      "type": "living",
+      "min_count": 1
+    },
+    {
+      "type": "kitchen",
+      "min_count": 1
+    },
+    {
+      "type": "bedroom",
+      "min_count": 2
+    },
+    {
+      "type": "bathroom",
+      "min_count": 1
+    },
+    {
+      "type": "hallway",
+      "min_count": 1
+    }
+  ],
+  "constraints": [
+    "Kitchen adjacent to living or dining",
+    "All bedrooms on exterior wall",
+    "Bathroom not opening directly into kitchen"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for \"Standard Two-Bedroom Apartment\" (housing_02) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 living, 1 kitchen, 2 bedroom, 1 bathroom, 1 hallway.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Kitchen adjacent to living or dining\n- All bedrooms on exterior wall\n- Bathroom not opening directly into kitchen\n\nReturn ONLY valid JSON."
+}

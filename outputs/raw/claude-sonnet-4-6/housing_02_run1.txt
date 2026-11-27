@@ -1,0 +1,150 @@
+```json
+{
+  "plot": {
+    "width": 12.0,
+    "height": 10.0
+  },
+  "rooms": [
+    {
+      "id": "r1",
+      "type": "hallway",
+      "x": 0.0,
+      "y": 4.0,
+      "w": 3.5,
+      "h": 2.0
+    },
+    {
+      "id": "r2",
+      "type": "living",
+      "x": 3.5,
+      "y": 4.0,
+      "w": 5.0,
+      "h": 6.0
+    },
+    {
+      "id": "r3",
+      "type": "kitchen",
+      "x": 8.5,
+      "y": 4.0,
+      "w": 3.5,
+      "h": 6.0
+    },
+    {
+      "id": "r4",
+      "type": "bedroom",
+      "x": 0.0,
+      "y": 6.0,
+      "w": 3.5,
+      "h": 4.0
+    },
+    {
+      "id": "r5",
+      "type": "bedroom",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 5.5,
+      "h": 4.0
+    },
+    {
+      "id": "r6",
+      "type": "bathroom",
+      "x": 5.5,
+      "y": 0.0,
+      "w": 3.0,
+      "h": 4.0
+    },
+    {
+      "id": "r7",
+      "type": "hallway",
+      "x": 8.5,
+      "y": 0.0,
+      "w": 3.5,
+      "h": 4.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "r1",
+      "width": 1.0
+    },
+    {
+      "a": "r1",
+      "b": "r2",
+      "width": 0.9
+    },
+    {
+      "a": "r2",
+      "b": "r3",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r4",
+      "width": 0.9
+    },
+    {
+      "a": "r1",
+      "b": "r5",
+      "width": 0.9
+    },
+    {
+      "a": "r5",
+      "b": "r6",
+      "width": 0.9
+    },
+    {
+      "a": "r6",
+      "b": "r7",
+      "width": 0.9
+    },
+    {
+      "a": "r7",
+      "b": "r3",
+      "width": 0.9
+    }
+  ],
+  "windows": [
+    {
+      "room": "r2",
+      "wall": "south",
+      "width": 2.0
+    },
+    {
+      "room": "r3",
+      "wall": "south",
+      "width": 1.5
+    },
+    {
+      "room": "r3",
+      "wall": "east",
+      "width": 1.5
+    },
+    {
+      "room": "r4",
+      "wall": "west",
+      "width": 1.5
+    },
+    {
+      "room": "r4",
+      "wall": "south",
+      "width": 1.5
+    },
+    {
+      "room": "r5",
+      "wall": "west",
+      "width": 1.5
+    },
+    {
+      "room": "r5",
+      "wall": "north",
+      "width": 1.5
+    },
+    {
+      "room": "r1",
+      "wall": "west",
+      "width": 1.2
+    }
+  ]
+}
+```
