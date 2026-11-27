@@ -1,6 +1,6 @@
 # Floor Plans as Code: Evaluating Structured Spatial Reasoning in Language Models vs. Image Generation
 
-**Authors:** Vishal S. Pandey, Ruzina, and Research Team  
+**Authors:** Sherlyn Mohan, Ruzina, and Vishal S. Pandey  
 **Repository:** `archbench-plans` (Apache 2.0)
 
 ---

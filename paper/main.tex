@@ -1,23 +1,40 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=0.8in]{geometry}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \title{Floor Plans as Code: Evaluating Structured Spatial Reasoning in Language Models vs.\ Image Generation}
-\author{Vishal S.\ Pandey \and Ruzina \and ArchBench Team}
+\author{Sherlyn Mohan \and Ruzina \and Vishal S.\ Pandey}
 \date{November 2026}
 \begin{document}
 \maketitle
+
 \begin{abstract}
-We introduce ArchBench, a reproducible benchmark of 30 architectural briefs across housing (10), museums (10), and shopping malls (10), evaluated deterministically across format validity, 2D Shapely geometry, door-graph circulation, adjacency, and typology rules. Across 180 full-sweep plans from the two models we tested (\texttt{claude-sonnet-4-6} and \texttt{gpt-4o}), schema validity reaches 98.3\% and mean rule compliance reaches 85.9\%, yet only 3.9\% (7/180, 95\% CI [1.9\%, 7.8\%]) pass all checks without error. Strict validity drops to 0.0\% on all 60 mall plans and all medium/hard briefs. Making implicit museum rules explicit raises gallery-sequence compliance from 6.7--10.0\% to 56.7--66.7\%, yet strict validity remains 10.0\% (3/30). Tolerance relaxation moves strict pass rates by at most 1.1 percentage points. On a 15-image qualitative baseline, visual rubric scores appear high (9.37/10 VLM pre-score), highlighting metric and void-space defects caught only by code checks.
+Can language models generate architecturally valid floor plans when emitting structured coordinates rather than pixels? We introduce \textbf{ArchBench}, a reproducible benchmark of 30 architectural briefs across housing (10), museums (10), and shopping malls (10), evaluated deterministically across format validity, 2D Shapely geometry, door-graph circulation, boundary adjacency, and typology rules. Across 180 full-sweep plans from the two models we tested (\texttt{claude-sonnet-4-6} and \texttt{gpt-4o}, 3 runs per brief), schema validity reaches 98.3\% and mean rule compliance reaches 85.9\%, yet \textbf{only 3.9\% (7/180, 95\% CI [1.9\%, 7.8\%])} pass all checks without error. Strict validity drops from housing (6.7\%--10.0\%) and museums (0.0\%--6.7\%) to malls (0.0\% across all 60 runs), and falls to 0.0\% on every medium (9--12 rooms) and hard (13--20 rooms) brief. Making implicit museum rules explicit raises gallery-sequence compliance from 6.7\%--10.0\% to 56.7\%--66.7\%, yet strict validity remains capped at 10.0\% (3/30). Tolerance relaxation moves strict pass rates by at most 1.1 percentage points. On a 15-image qualitative baseline (\texttt{gpt-image-1.5}), visual rubric scores appear high (9.37/10 VLM pre-score), highlighting metric and void-space defects caught only by code checks.
 \end{abstract}
-\section{Benchmark Design}
-Plans follow \texttt{schema/plan\_schema.json} (axis-aligned rectangles in metres) across 21--22 deterministic checks per typology (\texttt{rules.md}). Auditing all 37 rules against v0 briefs yields 16 Explicit, 5 Partial, and 16 Implicit rules (\input{tables/table0_rule_brief_audit.tex}).
-\section{Results}
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig1_model_by_typology.png}\caption{Mean rule score and strict 100\% pass rate (with 95\% Wilson CIs) across the two models we tested ($n=180$).}\end{figure}
+
+\section{Introduction \& Benchmark Design}
+Architectural floor-plan synthesis demands simultaneous adherence to geometric packing, topological connectivity, and domain building codes. Representing plans as structured coordinate JSON (\texttt{schema/plan\_schema.json}) turns subjective visual review into deterministic verification. Across 30 briefs---10 housing (80--252 m$^2$, 5--12 rooms), 10 museums (252--704 m$^2$, 6--17 rooms), and 10 malls (468--1,280 m$^2$, 9--20 rooms)---each plan is audited on 21 rules (housing/museum) or 22 rules (mall) in \texttt{src/checks/} spanning Validity (\texttt{P1}), Geometry (\texttt{G1--G6}), Circulation (\texttt{C1--C4}), Adjacency (\texttt{A1--A4}, $\ge 0.8$ m shared wall), and Typology (\texttt{H1--H7}, \texttt{M1--M7}, \texttt{ML1--ML8}). Auditing all 37 rules against v0 briefs yielded 16 Explicit, 5 Partial, and 16 Implicit rules (\input{tables/table0_rule_brief_audit.tex}).
+
+\section{Experimental Method}
+We evaluate the two models we tested with full 90-run sweeps (\texttt{temperature=0.2}, \texttt{max\_tokens=16384}): \texttt{claude-sonnet-4-6} and \texttt{gpt-4o}. A third model (\texttt{gemini-3.5-flash}) hit the Free Tier 20 req/day quota after 4 housing runs and is excluded from main tables (98.8\% mean on $n=4$). On a 3-brief $\times$ 3-model prompt pilot ($n=9$/style), \texttt{few\_shot} achieved 99.4\% mean rule score and 14.74 s latency vs.\ 93.8\% (\texttt{plain}) and 91.2\% (\texttt{plan\_then\_output}) and was used throughout without retrying invalid outputs. In Phase B, we added 10 explicit museum briefs (\texttt{briefs/explicit/}) and ran 60 new generations without overwriting v0 files. In Phase C, we tested sensitivity across Strict, Moderate ($\pm 20\%$ area, $0.25$ m$^2$ overlap, $0.5$ m adj), and Loose ($\pm 25\%$ area, $1.0$ m$^2$ overlap, $0.2$ m adj) tolerances and exported a 20-plan audit sheet (\texttt{outputs/audit/checker\_audit\_20.csv}).
+
+\section{Results \& Failure Analysis}
+\input{tables/table1_main_pass_rates.tex}
+
+Across 180 main plans, layer failure rates are 1.7\% (Validity), 12.2\% (Adjacency), 53.3\% (Geometry), 66.1\% (Circulation), and 80.0\% (Typology). Dominant errors are museum gallery ordering \texttt{M5} (91.7\%, 55/60), bedroom windows/bath privacy \texttt{H6--H7} (80.0\%, 48/60), mall shop access/service \texttt{ML6--ML7} (63.3\%, 38/60), invalid door wall-sharing \texttt{C2--C4} (62.8\%, 113/180), bounds/area \texttt{G3--G6} (44.4\%, 80/180), and room overlaps \texttt{G2} (35.0\%, 63/180). Strict pass rates drop from Easy (6.7\% and 16.7\%) to \textbf{0.0\%} across all Medium and Hard briefs. Stating \texttt{M5} and \texttt{M6} explicitly raises \texttt{M5} to 56.7\%--66.7\% and \texttt{M6} to 90.0\%--93.3\% ($n=60$), yet strict full-plan validity reaches only 10.0\% (3/30). Sensitivity relaxation shifts strict pass rates by at most 1.1 percentage points (2.2\%$\rightarrow$3.3\% for \texttt{claude-sonnet-4-6}; unchanged at 5.6\% for \texttt{gpt-4o}).
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig1_model_by_typology.png}\caption{Mean rule score and strict 100\% pass rate (with $k/n$ and 95\% Wilson CIs) across the two models we tested ($n=180$).}\end{figure}
 \begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig2_layer_and_failure_taxonomy.png}\caption{Failure rate by verification layer and failure taxonomy.}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig3_difficulty_curve.png}\caption{Performance degradation across Easy, Medium, and Hard briefs.}\end{figure}
 \begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig7_implicit_vs_explicit_museum.png}\caption{Effect of explicit museum rules ($n=30$ runs per model per condition).}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig5_baseline_comparison.png}\caption{15-brief comparison with separate scale panels for deterministic code checks and the 0--10 visual rubric.}\end{figure}
+
+\section{Qualitative Image Baseline \& Limitations}
+On a 15-brief subset (5/typology), \texttt{gpt-image-1.5} earned VLM pre-scores of 9.80/10 (housing), 9.10/10 (museum), and 9.20/10 (mall), pending blind human scoring by two raters on the 0--2 rubric and 5 objective checks. Inspection shows clean renderings still violate metric width sums and enclose unlabeled void rooms.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig5_baseline_comparison.png}\caption{15-brief comparison with separate scale panels for deterministic code checks (\%) and the 0--10 visual rubric.}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig6_housing_examples.png}\caption{Rendered housing examples: valid 100\% plans (top) vs.\ geometric failures (bottom).}\end{figure}
+
 \section{Limitations}
-Our study is restricted to axis-aligned rectangular rooms, 2D layouts, 30 briefs, two main models (\texttt{gemini-3.5-flash} excluded from main tables due to Free Tier quota), a 15-image qualitative manual/VLM baseline with asymmetric scoring vs.\ automated checks, and centroid walking-path exit distances.
+We state six limitations openly: (1) axis-aligned rectangular rooms only; (2) 2D single-storey footprints only; (3) 30 briefs (10 per typology); (4) two models in the main comparison (\texttt{gemini-3.5-flash} excluded due to Free Tier quota); (5) qualitative 15-image manual/visual rubric vs.\ automated code checks (cross-method fairness asymmetry); and (6) simplified door-graph centroid exit distances.
 \end{document}
