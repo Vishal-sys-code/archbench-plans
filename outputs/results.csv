@@ -1,0 +1,6 @@
+plan_id,model,typology,run_id,valid_json,valid_schema,n_rooms,n_doors,n_windows,geometry_score,circulation_score,adjacency_score,typology_score,overall_score,n_violations,violations
+claude-sonnet-4_housing_run1,claude-sonnet-4,housing,1,True,True,7,7,8,1.0,0.75,1.0,1.0,0.9444,1,C2: Door between hallway and bedroom1: rooms don't share a wall >= 0.9m (shared=0.00m)
+gemini-3.5-flash_housing_run1,gemini-3.5-flash,housing,1,True,True,6,6,5,1.0,1.0,1.0,1.0,1.0,0,
+gpt-4o_housing_run1,gpt-4o,housing,1,True,True,6,8,4,1.0,1.0,1.0,1.0,1.0,0,
+gpt-4o_mall_run1,gpt-4o,mall,1,True,False,0,0,0,0.0,0.0,0.0,0.0,0.0,1,P1: Schema validation failed: 'plot' is a required property
+gpt-4o_museum_run1,gpt-4o,museum,1,True,False,0,0,0,0.0,0.0,0.0,0.0,0.0,1,P1: Schema validation failed: 'plot' is a required property

@@ -1,0 +1,11 @@
+# ArchBench: LLM Floor Plan Benchmark
+# Core dependencies
+shapely>=2.0
+matplotlib>=3.7
+pandas>=2.0
+jsonschema>=4.17
+
+# LLM SDKs
+google-genai>=1.0
+openai>=1.0
+anthropic>=0.20

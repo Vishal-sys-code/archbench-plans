@@ -1,0 +1,23 @@
+{
+  "typology": "mall",
+  "title": "Neighborhood Shopping Mall",
+  "description": "Design a floor plan for a small neighborhood shopping mall.",
+  "plot": {"width": 30.0, "height": 25.0},
+  "required_rooms": [
+    {"type": "entrance",   "min_count": 1},
+    {"type": "corridor",   "min_count": 1},
+    {"type": "retail",     "min_count": 4},
+    {"type": "anchor",     "min_count": 1},
+    {"type": "food_court", "min_count": 1},
+    {"type": "wc",         "min_count": 2},
+    {"type": "service",    "min_count": 1}
+  ],
+  "constraints": [
+    "Entrance must connect to outside",
+    "All retail units must be reachable from the entrance",
+    "Anchor store must be at least 50 m²",
+    "Retail units must be at least 15 m²",
+    "Service areas should not be adjacent to the main entrance"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for a neighborhood shopping mall on a {plot.width}m x {plot.height}m plot. The mall must include: 1 entrance, 1 main corridor, at least 4 retail units, 1 anchor store, 1 food court, 2 restrooms, and 1 service area. Output a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles that fit within the plot\n- No rooms may overlap\n- Doors connect rooms that share a wall\n- Entrance must connect to outside\n- All retail units must be reachable from the entrance\n- Anchor store must be at least 50 m²\n\nReturn ONLY the JSON instance object, no explanation."
+}

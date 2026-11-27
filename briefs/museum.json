@@ -1,0 +1,21 @@
+{
+  "typology": "museum",
+  "title": "Small Art Museum",
+  "description": "Design a floor plan for a small art museum with multiple gallery spaces.",
+  "plot": {"width": 20.0, "height": 15.0},
+  "required_rooms": [
+    {"type": "lobby",   "min_count": 1},
+    {"type": "gallery", "min_count": 3},
+    {"type": "exhibit", "min_count": 1},
+    {"type": "wc",      "min_count": 1},
+    {"type": "office",  "min_count": 1},
+    {"type": "storage", "min_count": 1}
+  ],
+  "constraints": [
+    "Lobby must be directly reachable from outside",
+    "All galleries must be reachable from the lobby",
+    "Gallery rooms must be at least 20 m²",
+    "Service areas should not be adjacent to the main entrance"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for a small art museum on a {plot.width}m x {plot.height}m plot. The museum must include: 1 lobby, at least 3 gallery rooms, 1 exhibit hall, 1 restroom, 1 office, and 1 storage room. Output a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles that fit within the plot\n- No rooms may overlap\n- Doors connect rooms that share a wall\n- Lobby must be directly reachable from outside\n- All galleries must be reachable from the lobby\n- Gallery rooms must be at least 20 m²\n\nReturn ONLY the JSON instance object, no explanation."
+}

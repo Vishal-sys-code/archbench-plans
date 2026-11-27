@@ -1,0 +1,23 @@
+{
+  "plot": {"width": 30.0, "height": 25.0},
+  "rooms": [
+    {"id": "l1", "type": "entrance",   "x": 10, "y": 0,  "w": 10, "h": 5},
+    {"id": "l2", "type": "service",    "x": 0,  "y": 0,  "w": 10, "h": 5},
+    {"id": "l3", "type": "corridor",   "x": 10, "y": 5,  "w": 10, "h": 15},
+    {"id": "l4", "type": "anchor",     "x": 0,  "y": 15, "w": 6,  "h": 6},
+    {"id": "l5", "type": "food_court", "x": 10, "y": 20, "w": 10, "h": 5},
+    {"id": "l6", "type": "retail",     "x": 0,  "y": 5,  "w": 10, "h": 5},
+    {"id": "l7", "type": "retail",     "x": 20, "y": 10, "w": 10, "h": 5},
+    {"id": "l8", "type": "wc",         "x": 20, "y": 0,  "w": 10, "h": 5}
+  ],
+  "doors": [
+    {"a": "outside", "b": "l1", "width": 2.0},
+    {"a": "l1",      "b": "l2", "width": 1.0},
+    {"a": "l1",      "b": "l3", "width": 2.0},
+    {"a": "l1",      "b": "l8", "width": 1.0},
+    {"a": "l3",      "b": "l6", "width": 1.2},
+    {"a": "l3",      "b": "l5", "width": 2.0},
+    {"a": "l1",      "b": "l7", "width": 1.2}
+  ],
+  "windows": []
+}

@@ -1,0 +1,19 @@
+{
+  "plot": {"width": 12.0, "height": 10.0},
+  "rooms": [
+    {"id": "r1", "type": "living",   "x": 0, "y": 0, "w": 6, "h": 5},
+    {"id": "r2", "type": "bedroom",  "x": 6, "y": 0, "w": 6, "h": 5},
+    {"id": "r3", "type": "bedroom",  "x": 0, "y": 5, "w": 6, "h": 5},
+    {"id": "r4", "type": "bathroom", "x": 6, "y": 5, "w": 3, "h": 3}
+  ],
+  "doors": [
+    {"a": "outside", "b": "r1", "width": 1.0},
+    {"a": "r1", "b": "r2", "width": 0.9},
+    {"a": "r1", "b": "r3", "width": 0.9},
+    {"a": "r3", "b": "r4", "width": 0.9}
+  ],
+  "windows": [
+    {"room": "r2", "wall": "east", "width": 1.2},
+    {"room": "r3", "wall": "west", "width": 1.2}
+  ]
+}

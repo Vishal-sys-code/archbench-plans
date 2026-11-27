@@ -1,0 +1,33 @@
+{
+  "plot": {"width": 30.0, "height": 25.0},
+  "rooms": [
+    {"id": "l1",  "type": "entrance",   "x": 10, "y": 0,  "w": 10, "h": 5},
+    {"id": "l2",  "type": "corridor",   "x": 10, "y": 5,  "w": 10, "h": 15},
+    {"id": "l3",  "type": "anchor",     "x": 0,  "y": 15, "w": 10, "h": 10},
+    {"id": "l4",  "type": "food_court", "x": 10, "y": 20, "w": 10, "h": 5},
+    {"id": "l5",  "type": "retail",     "x": 0,  "y": 5,  "w": 10, "h": 5},
+    {"id": "l6",  "type": "retail",     "x": 0,  "y": 10, "w": 10, "h": 5},
+    {"id": "l7",  "type": "retail",     "x": 20, "y": 5,  "w": 10, "h": 5},
+    {"id": "l8",  "type": "retail",     "x": 20, "y": 10, "w": 10, "h": 5},
+    {"id": "l9",  "type": "wc",         "x": 0,  "y": 0,  "w": 10, "h": 5},
+    {"id": "l10", "type": "wc",         "x": 20, "y": 0,  "w": 10, "h": 5},
+    {"id": "l11", "type": "service",    "x": 20, "y": 15, "w": 10, "h": 10}
+  ],
+  "doors": [
+    {"a": "outside", "b": "l1",  "width": 2.0},
+    {"a": "l1",      "b": "l2",  "width": 2.0},
+    {"a": "l1",      "b": "l9",  "width": 1.0},
+    {"a": "l1",      "b": "l10", "width": 1.0},
+    {"a": "l2",      "b": "l5",  "width": 1.2},
+    {"a": "l2",      "b": "l6",  "width": 1.2},
+    {"a": "l2",      "b": "l3",  "width": 2.0},
+    {"a": "l2",      "b": "l4",  "width": 2.0},
+    {"a": "l2",      "b": "l7",  "width": 1.2},
+    {"a": "l2",      "b": "l8",  "width": 1.2},
+    {"a": "l2",      "b": "l11", "width": 1.2}
+  ],
+  "windows": [
+    {"room": "l1", "wall": "south", "width": 3.0},
+    {"room": "l4", "wall": "north", "width": 4.0}
+  ]
+}

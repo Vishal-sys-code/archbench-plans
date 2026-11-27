@@ -1,0 +1,17 @@
+{
+  "plot": {"width": 20.0, "height": 15.0},
+  "rooms": [
+    {"id": "m1", "type": "lobby",   "x": 4,  "y": 4, "w": 6, "h": 5},
+    {"id": "m2", "type": "storage", "x": 10, "y": 4, "w": 4, "h": 5},
+    {"id": "m3", "type": "wc",      "x": 0,  "y": 0, "w": 4, "h": 4},
+    {"id": "m4", "type": "gallery", "x": 0,  "y": 4, "w": 4, "h": 8},
+    {"id": "m5", "type": "gallery", "x": 14, "y": 4, "w": 4, "h": 4}
+  ],
+  "doors": [
+    {"a": "outside", "b": "m3", "width": 1.0},
+    {"a": "m3",      "b": "m4", "width": 1.0},
+    {"a": "m4",      "b": "m1", "width": 1.0},
+    {"a": "m1",      "b": "m2", "width": 0.9}
+  ],
+  "windows": []
+}

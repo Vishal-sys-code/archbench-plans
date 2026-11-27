@@ -1,0 +1,20 @@
+{
+  "typology": "housing",
+  "title": "Two-Bedroom Apartment",
+  "description": "Design a floor plan for a two-bedroom apartment suitable for a small family.",
+  "plot": {"width": 12.0, "height": 10.0},
+  "required_rooms": [
+    {"type": "living",   "min_count": 1},
+    {"type": "kitchen",  "min_count": 1},
+    {"type": "bedroom",  "min_count": 2},
+    {"type": "bathroom", "min_count": 1},
+    {"type": "hallway",  "min_count": 1}
+  ],
+  "constraints": [
+    "Kitchen must be adjacent to the living or dining area",
+    "Bedrooms must have at least one exterior wall for windows",
+    "All rooms must be reachable from the entrance",
+    "Bathroom must not open directly into the kitchen"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for a two-bedroom apartment on a {plot.width}m x {plot.height}m plot. The apartment must include: at least 2 bedrooms, 1 bathroom, 1 kitchen, 1 living room, and 1 hallway. Output a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules:\n- All rooms must be axis-aligned rectangles that fit within the plot\n- No rooms may overlap\n- Doors connect rooms that share a wall\n- Every room must be reachable from the entrance (a door to 'outside')\n- Kitchen must be adjacent to living or dining area\n- Bedrooms must have at least one exterior wall\n\nReturn ONLY the JSON instance object, no explanation."
+}

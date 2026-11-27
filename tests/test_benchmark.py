@@ -1,0 +1,172 @@
+"""Automated unit and integration tests for the ArchBench pipeline."""
+
+import csv
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import jsonschema
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+from src.parse import PlanSemanticError, load_plan, parse_plan
+from src.evaluate import evaluate_plan, results_to_csv
+from src.generate import build_prompt, extract_json, load_brief, load_schema
+from src.render import render_plan
+
+TESTS_DIR = ROOT / "tests"
+
+
+class TestParsing(unittest.TestCase):
+    def test_valid_good_plans(self):
+        for name in ("good_housing.json", "good_museum.json", "good_mall.json"):
+            plan = load_plan(TESTS_DIR / name)
+            self.assertIn("rooms", plan)
+
+    def test_duplicate_room_id_rejected(self):
+        bad = {
+            "plot": {"width": 10.0, "height": 10.0},
+            "rooms": [
+                {"id": "r1", "type": "living", "x": 0, "y": 0, "w": 5, "h": 5},
+                {"id": "r1", "type": "kitchen", "x": 5, "y": 0, "w": 3, "h": 3},
+            ],
+            "doors": [{"a": "outside", "b": "r1", "width": 1.0}],
+        }
+        with self.assertRaises(PlanSemanticError):
+            parse_plan(bad)
+
+    def test_reserved_outside_id_rejected(self):
+        bad = {
+            "plot": {"width": 10.0, "height": 10.0},
+            "rooms": [
+                {"id": "outside", "type": "living", "x": 0, "y": 0, "w": 5, "h": 5},
+            ],
+            "doors": [],
+        }
+        with self.assertRaises(PlanSemanticError):
+            parse_plan(bad)
+
+    def test_invalid_schema_rejected(self):
+        with self.assertRaises(jsonschema.ValidationError):
+            parse_plan({"plot": {"width": -5, "height": 10}, "rooms": [], "doors": []})
+
+
+class TestEvaluation(unittest.TestCase):
+    def _eval_file(self, filename: str, typology: str) -> dict:
+        plan = load_plan(TESTS_DIR / filename)
+        return evaluate_plan(plan, typology, plan_id=filename, model="test")
+
+    def test_good_housing_passes_all(self):
+        res = self._eval_file("good_housing.json", "housing")
+        self.assertEqual(res["violations"], [])
+        self.assertEqual(res["scores"]["overall"]["score"], 1.0)
+
+    def test_good_museum_passes_all(self):
+        res = self._eval_file("good_museum.json", "museum")
+        self.assertEqual(res["violations"], [])
+        self.assertEqual(res["scores"]["overall"]["score"], 1.0)
+
+    def test_good_mall_passes_all(self):
+        res = self._eval_file("good_mall.json", "mall")
+        self.assertEqual(res["violations"], [])
+        self.assertEqual(res["scores"]["overall"]["score"], 1.0)
+
+    def test_bad_overlap_caught(self):
+        res = self._eval_file("bad_overlap.json", "housing")
+        rules = {v["rule"] for v in res["violations"]}
+        self.assertIn("G2", rules)
+        self.assertIn("C2", rules)
+
+    def test_bad_unreachable_caught(self):
+        res = self._eval_file("bad_unreachable.json", "housing")
+        rules = {v["rule"] for v in res["violations"]}
+        self.assertIn("C1", rules)
+
+    def test_bad_no_kitchen_caught(self):
+        res = self._eval_file("bad_no_kitchen.json", "housing")
+        rules = {v["rule"] for v in res["violations"]}
+        self.assertIn("H1", rules)
+
+    def test_bad_museum_rules_caught(self):
+        res = self._eval_file("bad_museum_disconnected.json", "museum")
+        rules = {v["rule"] for v in res["violations"]}
+        self.assertIn("M2", rules)  # 4x4 gallery < 20 m²
+        self.assertIn("M3", rules)  # lobby not directly on outside
+        self.assertIn("M4", rules)  # m5 unreachable from lobby
+        self.assertIn("A4", rules)  # storage m2 adjacent to lobby m1
+
+    def test_bad_mall_rules_caught(self):
+        res = self._eval_file("bad_mall_small_anchor.json", "mall")
+        rules = {v["rule"] for v in res["violations"]}
+        self.assertIn("ML2", rules)  # anchor 36 < 50 m²
+        self.assertIn("ML5", rules)  # anchor l4 unreachable from entrance
+        self.assertIn("A4", rules)   # service l2 adjacent to entrance l1
+        self.assertIn("C2", rules)   # door l1 <-> l7 shares no wall
+
+    def test_unknown_door_room_caught(self):
+        plan = {
+            "plot": {"width": 12.0, "height": 10.0},
+            "rooms": [
+                {"id": "r1", "type": "living", "x": 0, "y": 0, "w": 5, "h": 4},
+            ],
+            "doors": [
+                {"a": "outside", "b": "r1", "width": 1.0},
+                {"a": "r1", "b": "r99", "width": 0.9},
+            ],
+        }
+        res = evaluate_plan(plan, "housing")
+        rules = {v["rule"] for v in res["violations"]}
+        self.assertIn("C2", rules)
+
+    def test_malformed_json_and_partial_schema_safe(self):
+        res_bad_json = evaluate_plan("{not json", "housing")
+        self.assertFalse(res_bad_json["valid_json"])
+        self.assertEqual(res_bad_json["scores"]["overall"]["score"], 0.0)
+
+        res_missing_rooms = evaluate_plan({"plot": {"width": 10, "height": 10}}, "housing")
+        self.assertTrue(res_missing_rooms["valid_json"])
+        self.assertFalse(res_missing_rooms["valid_schema"])
+        self.assertEqual(res_missing_rooms["scores"]["overall"]["score"], 0.0)
+
+
+class TestRenderAndGenerateHelpers(unittest.TestCase):
+    def test_render_png_and_svg(self):
+        plan = load_plan(TESTS_DIR / "good_housing.json")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            png_path = Path(tmpdir) / "plan.png"
+            svg_path = Path(tmpdir) / "plan.svg"
+            fig1 = render_plan(plan, png_path, title="Test PNG")
+            plt.close(fig1)
+            fig2 = render_plan(plan, svg_path, title="Test SVG")
+            plt.close(fig2)
+            self.assertTrue(png_path.exists() and png_path.stat().st_size > 0)
+            self.assertTrue(svg_path.exists() and svg_path.stat().st_size > 0)
+
+    def test_results_csv_export(self):
+        res = evaluate_plan(load_plan(TESTS_DIR / "good_housing.json"), "housing", plan_id="p1")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_csv = Path(tmpdir) / "results.csv"
+            results_to_csv([res], out_csv)
+            with open(out_csv, "r", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["overall_score"], "1.0")
+
+    def test_prompt_building_and_extract_json(self):
+        schema = load_schema()
+        for typo in ("housing", "museum", "mall"):
+            prompt = build_prompt(load_brief(typo), schema)
+            self.assertNotIn("{schema}", prompt)
+            self.assertNotIn("{plot.width}", prompt)
+        fenced = "Here is the plan:\n```json\n{\"a\": 1}\n```\nDone."
+        self.assertEqual(json.loads(extract_json(fenced)), {"a": 1})
+
+
+if __name__ == "__main__":
+    unittest.main()

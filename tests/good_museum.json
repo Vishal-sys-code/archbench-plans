@@ -1,0 +1,29 @@
+{
+  "plot": {"width": 20.0, "height": 15.0},
+  "rooms": [
+    {"id": "m1", "type": "lobby",   "x": 0,  "y": 0,  "w": 8, "h": 5},
+    {"id": "m2", "type": "wc",      "x": 8,  "y": 0,  "w": 4, "h": 5},
+    {"id": "m3", "type": "office",  "x": 12, "y": 0,  "w": 4, "h": 5},
+    {"id": "m4", "type": "storage", "x": 16, "y": 0,  "w": 4, "h": 5},
+    {"id": "m5", "type": "gallery", "x": 0,  "y": 5,  "w": 7, "h": 10},
+    {"id": "m6", "type": "gallery", "x": 7,  "y": 5,  "w": 7, "h": 10},
+    {"id": "m7", "type": "gallery", "x": 14, "y": 5,  "w": 6, "h": 5},
+    {"id": "m8", "type": "exhibit", "x": 14, "y": 10, "w": 6, "h": 5}
+  ],
+  "doors": [
+    {"a": "outside", "b": "m1", "width": 1.5},
+    {"a": "m1", "b": "m2", "width": 1.0},
+    {"a": "m2", "b": "m3", "width": 0.9},
+    {"a": "m3", "b": "m4", "width": 0.9},
+    {"a": "m1", "b": "m5", "width": 1.2},
+    {"a": "m5", "b": "m6", "width": 1.2},
+    {"a": "m6", "b": "m7", "width": 1.2},
+    {"a": "m7", "b": "m8", "width": 1.2}
+  ],
+  "windows": [
+    {"room": "m1", "wall": "south", "width": 2.0},
+    {"room": "m3", "wall": "south", "width": 1.5},
+    {"room": "m5", "wall": "north", "width": 2.5},
+    {"room": "m8", "wall": "east",  "width": 2.0}
+  ]
+}
