@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from src.baseline_agreement import compute_agreement
-from src.baseline_generate import BASELINE_BRIEF_IDS, RUBRIC_CRITERIA, build_image_prompt
+from src.baseline_generate import BASELINE_BRIEF_IDS, OBJECTIVE_CHECKLIST, RUBRIC_CRITERIA, build_image_prompt
 from src.parse import PlanSemanticError, compute_parse_rates, load_plan, parse_plan
 from src.evaluate import evaluate_plan, results_to_csv
 from src.generate import (
@@ -290,22 +290,33 @@ class TestRenderAndGenerateHelpers(unittest.TestCase):
             merged = root / "merged.csv"
             report = root / "report.md"
 
-            fields = ["brief_id", "typology", "tool", "image_path", "scorer", *RUBRIC_CRITERIA, "notes"]
+            fields = [
+                "brief_id", "typology", "tool", "image_path", "scorer",
+                *RUBRIC_CRITERIA, *OBJECTIVE_CHECKLIST, "notes",
+            ]
             rows1 = [
                 {"brief_id": "housing_01", "typology": "housing", "tool": "img", "image_path": "p1", "scorer": "her",
                  "scale_plausibility": 2, "wall_continuity": 1, "door_circulation_logic": 1,
-                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 0, "notes": "ok"},
+                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 0,
+                 "obj_dims_add_up": 0, "obj_no_unlabeled_rooms": 0, "obj_doors_shown": 1,
+                 "obj_visible_entrance": 1, "obj_required_rooms_present": 1, "notes": "ok"},
                 {"brief_id": "museum_01", "typology": "museum", "tool": "img", "image_path": "p2", "scorer": "her",
                  "scale_plausibility": 1, "wall_continuity": 1, "door_circulation_logic": 0,
-                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 1, "notes": ""},
+                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 1,
+                 "obj_dims_add_up": 1, "obj_no_unlabeled_rooms": 1, "obj_doors_shown": 0,
+                 "obj_visible_entrance": 1, "obj_required_rooms_present": 1, "notes": ""},
             ]
             rows2 = [
                 {"brief_id": "housing_01", "typology": "housing", "tool": "img", "image_path": "p1", "scorer": "ruzina",
                  "scale_plausibility": 2, "wall_continuity": 1, "door_circulation_logic": 2,
-                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 0, "notes": ""},
+                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 0,
+                 "obj_dims_add_up": 0, "obj_no_unlabeled_rooms": 0, "obj_doors_shown": 1,
+                 "obj_visible_entrance": 1, "obj_required_rooms_present": 1, "notes": ""},
                 {"brief_id": "museum_01", "typology": "museum", "tool": "img", "image_path": "p2", "scorer": "ruzina",
                  "scale_plausibility": 1, "wall_continuity": 0, "door_circulation_logic": 0,
-                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 1, "notes": ""},
+                 "room_labels_readable_correct": 2, "required_adjacencies_satisfied": 1,
+                 "obj_dims_add_up": 1, "obj_no_unlabeled_rooms": 1, "obj_doors_shown": 0,
+                 "obj_visible_entrance": 1, "obj_required_rooms_present": 1, "notes": ""},
             ]
             for p, rows in ((s1, rows1), (s2, rows2)):
                 with open(p, "w", newline="", encoding="utf-8") as f:
@@ -318,7 +329,17 @@ class TestRenderAndGenerateHelpers(unittest.TestCase):
             self.assertEqual(res["n_paired_ratings"], 10)
             self.assertAlmostEqual(res["exact_agreement"], 0.8)
             self.assertAlmostEqual(res["within_one_agreement"], 1.0)
+            self.assertEqual(res["objective_checklist"]["obj_dims_add_up"]["exact_agreement"], 1.0)
             self.assertTrue(merged.exists() and report.exists())
+
+    def test_explicit_museum_briefs_and_tolerance_params(self):
+        explicit_ids = discover_briefs("museum", suite_only=True, briefs_dir=ROOT / "briefs" / "explicit")
+        self.assertEqual(len(explicit_ids), 10)
+        plan = load_plan(TESTS_DIR / "bad_overlap.json")
+        strict_res = evaluate_plan(plan, "housing", overlap_tolerance=1e-6)
+        loose_res = evaluate_plan(plan, "housing", overlap_tolerance=10.0, area_tolerance=0.5)
+        self.assertIn("G2", {v["rule"] for v in strict_res["violations"]})
+        self.assertNotIn("G2", {v["rule"] for v in loose_res["violations"]})
 
 
 if __name__ == "__main__":

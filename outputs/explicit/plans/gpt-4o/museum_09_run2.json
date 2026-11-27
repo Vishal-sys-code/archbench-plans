@@ -1,0 +1,148 @@
+{
+  "plot": {
+    "width": 30.0,
+    "height": 16.0
+  },
+  "rooms": [
+    {
+      "id": "lobby",
+      "type": "lobby",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 6.0,
+      "h": 4.0
+    },
+    {
+      "id": "gallery_1",
+      "type": "gallery",
+      "x": 6.0,
+      "y": 0.0,
+      "w": 8.0,
+      "h": 4.0
+    },
+    {
+      "id": "gallery_2",
+      "type": "gallery",
+      "x": 14.0,
+      "y": 0.0,
+      "w": 8.0,
+      "h": 4.0
+    },
+    {
+      "id": "gallery_3",
+      "type": "gallery",
+      "x": 22.0,
+      "y": 0.0,
+      "w": 8.0,
+      "h": 4.0
+    },
+    {
+      "id": "gallery_4",
+      "type": "gallery",
+      "x": 0.0,
+      "y": 4.0,
+      "w": 8.0,
+      "h": 6.0
+    },
+    {
+      "id": "gallery_5",
+      "type": "gallery",
+      "x": 8.0,
+      "y": 4.0,
+      "w": 8.0,
+      "h": 6.0
+    },
+    {
+      "id": "exhibit",
+      "type": "exhibit",
+      "x": 16.0,
+      "y": 4.0,
+      "w": 14.0,
+      "h": 6.0
+    },
+    {
+      "id": "wc_1",
+      "type": "wc",
+      "x": 0.0,
+      "y": 10.0,
+      "w": 3.0,
+      "h": 3.0
+    },
+    {
+      "id": "wc_2",
+      "type": "wc",
+      "x": 3.0,
+      "y": 10.0,
+      "w": 3.0,
+      "h": 3.0
+    },
+    {
+      "id": "office",
+      "type": "office",
+      "x": 6.0,
+      "y": 10.0,
+      "w": 6.0,
+      "h": 3.0
+    },
+    {
+      "id": "storage",
+      "type": "storage",
+      "x": 12.0,
+      "y": 10.0,
+      "w": 6.0,
+      "h": 3.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "lobby",
+      "width": 1.0
+    },
+    {
+      "a": "lobby",
+      "b": "gallery_1",
+      "width": 0.9
+    },
+    {
+      "a": "gallery_1",
+      "b": "gallery_2",
+      "width": 0.9
+    },
+    {
+      "a": "gallery_2",
+      "b": "gallery_3",
+      "width": 0.9
+    },
+    {
+      "a": "gallery_3",
+      "b": "gallery_4",
+      "width": 0.9
+    },
+    {
+      "a": "gallery_4",
+      "b": "gallery_5",
+      "width": 0.9
+    },
+    {
+      "a": "gallery_5",
+      "b": "exhibit",
+      "width": 0.9
+    },
+    {
+      "a": "wc_1",
+      "b": "wc_2",
+      "width": 0.9
+    },
+    {
+      "a": "wc_2",
+      "b": "office",
+      "width": 0.9
+    },
+    {
+      "a": "office",
+      "b": "storage",
+      "width": 0.9
+    }
+  ]
+}

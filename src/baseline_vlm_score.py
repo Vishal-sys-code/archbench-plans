@@ -28,8 +28,8 @@ from src.parse import extract_json
 _load_dotenv()
 
 SCORER_MODELS = [
-    ("gpt-4o-vision", "openai", "gpt-4o", BASELINE_DIR / "scores_scorer1.csv"),
-    ("claude-sonnet-4-6-vision", "anthropic", "claude-sonnet-4-6", BASELINE_DIR / "scores_scorer2.csv"),
+    ("gpt-4o-vision", "openai", "gpt-4o", BASELINE_DIR / "vlm_scores_scorer1.csv"),
+    ("claude-sonnet-4-6-vision", "anthropic", "claude-sonnet-4-6", BASELINE_DIR / "vlm_scores_scorer2.csv"),
 ]
 
 
@@ -141,7 +141,12 @@ def main() -> None:
         for fut in as_completed(futs):
             fut.result()
 
-    summary = compute_agreement()
+    summary = compute_agreement(
+        SCORER_MODELS[0][3],
+        SCORER_MODELS[1][3],
+        merged_out=BASELINE_DIR / "vlm_scores.csv",
+        report_out=BASELINE_DIR / "vlm_agreement_report.md",
+    )
     print(
         f"\n[agreement] {summary['n_images']} images | exact={summary['exact_agreement']:.1%} | "
         f"within1={summary['within_one_agreement']:.1%} | kappa={summary['cohens_kappa']:.3f} | "

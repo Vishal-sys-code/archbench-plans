@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\title{Floor Plans as Code: Evaluating Structured Spatial Reasoning in Language Models vs.\ Image Generation}
+\author{Vishal S.\ Pandey \and Ruzina \and ArchBench Team}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We introduce ArchBench, a reproducible benchmark of 30 architectural briefs across housing (10), museums (10), and shopping malls (10), evaluated deterministically across format validity, 2D Shapely geometry, door-graph circulation, adjacency, and typology rules. Across 180 full-sweep plans from the two models we tested (\texttt{claude-sonnet-4-6} and \texttt{gpt-4o}), schema validity reaches 98.3\% and mean rule compliance reaches 85.9\%, yet only 3.9\% (7/180, 95\% CI [1.9\%, 7.8\%]) pass all checks without error. Strict validity drops to 0.0\% on all 60 mall plans and all medium/hard briefs. Making implicit museum rules explicit raises gallery-sequence compliance from 6.7--10.0\% to 56.7--66.7\%, yet strict validity remains 10.0\% (3/30). Tolerance relaxation moves strict pass rates by at most 1.1 percentage points. On a 15-image qualitative baseline, visual rubric scores appear high (9.37/10 VLM pre-score), highlighting metric and void-space defects caught only by code checks.
+\end{abstract}
+\section{Benchmark Design}
+Plans follow \texttt{schema/plan\_schema.json} (axis-aligned rectangles in metres) across 21--22 deterministic checks per typology (\texttt{rules.md}). Auditing all 37 rules against v0 briefs yields 16 Explicit, 5 Partial, and 16 Implicit rules (\input{tables/table0_rule_brief_audit.tex}).
+\section{Results}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig1_model_by_typology.png}\caption{Mean rule score and strict 100\% pass rate (with 95\% Wilson CIs) across the two models we tested ($n=180$).}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig2_layer_and_failure_taxonomy.png}\caption{Failure rate by verification layer and failure taxonomy.}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig7_implicit_vs_explicit_museum.png}\caption{Effect of explicit museum rules ($n=30$ runs per model per condition).}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/fig5_baseline_comparison.png}\caption{15-brief comparison with separate scale panels for deterministic code checks and the 0--10 visual rubric.}\end{figure}
+\section{Limitations}
+Our study is restricted to axis-aligned rectangular rooms, 2D layouts, 30 briefs, two main models (\texttt{gemini-3.5-flash} excluded from main tables due to Free Tier quota), a 15-image qualitative manual/VLM baseline with asymmetric scoring vs.\ automated checks, and centroid walking-path exit distances.
+\end{document}

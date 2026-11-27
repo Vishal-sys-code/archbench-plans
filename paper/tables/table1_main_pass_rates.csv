@@ -1,13 +1,10 @@
-model,typology,attempted,api_errors,evaluated,schema_valid_rate,strict_pass_rate,mean_overall,geometry,circulation,adjacency,typology_score
-claude-sonnet-4-6,ALL,90,0,90.0,100.0,2.2,87.3,88.0,81.9,95.8,84.7
-claude-sonnet-4-6,housing,30,0,30.0,100.0,6.7,89.7,92.8,85.0,96.7,85.7
-claude-sonnet-4-6,mall,30,0,30.0,100.0,0.0,88.5,87.2,79.2,94.2,91.2
-claude-sonnet-4-6,museum,30,0,30.0,100.0,0.0,83.6,83.9,81.7,96.7,77.1
-gemini-3.5-flash,ALL,90,86,4.0,100.0,75.0,98.8,100.0,100.0,100.0,96.4
-gemini-3.5-flash,housing,30,26,4.0,100.0,75.0,98.8,100.0,100.0,100.0,96.4
-gemini-3.5-flash,mall,30,30,,,,,,,,
-gemini-3.5-flash,museum,30,30,,,,,,,,
-gpt-4o,ALL,90,0,90.0,96.7,5.6,84.6,80.0,81.1,98.1,82.8
-gpt-4o,housing,30,0,30.0,100.0,10.0,87.0,82.2,85.8,95.0,87.1
-gpt-4o,mall,30,0,30.0,90.0,0.0,82.3,76.1,75.8,99.2,81.7
-gpt-4o,museum,30,0,30.0,100.0,6.7,84.4,81.7,81.7,100.0,79.5
+model,typology,n,schema_valid_%,strict_pass_k_n,strict_pass_%,strict_ci95_%,mean_overall_%,geometry_%,circulation_%,adjacency_%,typology_%
+claude-sonnet-4-6,housing,30,100.0,2/30,6.7,"[1.8, 21.3]",89.7,92.8,85.0,96.7,85.7
+claude-sonnet-4-6,museum,30,100.0,0/30,0.0,"[0.0, 11.4]",83.6,83.9,81.7,96.7,77.1
+claude-sonnet-4-6,mall,30,100.0,0/30,0.0,"[0.0, 11.4]",88.5,87.2,79.2,94.2,91.2
+claude-sonnet-4-6,ALL,90,100.0,2/90,2.2,"[0.6, 7.7]",87.3,88.0,81.9,95.8,84.7
+gpt-4o,housing,30,100.0,3/30,10.0,"[3.5, 25.6]",87.0,82.2,85.8,95.0,87.1
+gpt-4o,museum,30,100.0,2/30,6.7,"[1.8, 21.3]",84.4,81.7,81.7,100.0,79.5
+gpt-4o,mall,30,90.0,0/30,0.0,"[0.0, 11.4]",82.3,76.1,75.8,99.2,81.7
+gpt-4o,ALL,90,96.7,5/90,5.6,"[2.4, 12.4]",84.6,80.0,81.1,98.1,82.8
+ALL (2 models),ALL,180,98.3,7/180,3.9,"[1.9, 7.8]",85.9,84.0,81.5,96.9,83.7

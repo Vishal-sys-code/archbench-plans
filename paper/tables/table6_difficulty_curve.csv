@@ -1,9 +1,7 @@
-model,difficulty,n_plans,strict_pass_rate,mean_rule_score
-claude-sonnet-4-6,Easy (5-8 rooms),30,6.7,89.4
-claude-sonnet-4-6,Hard (13-20 rooms),27,0.0,86.9
-claude-sonnet-4-6,Medium (9-12 rooms),33,0.0,85.7
-gemini-3.5-flash,Easy (5-8 rooms),3,100.0,100.0
-gemini-3.5-flash,Medium (9-12 rooms),1,0.0,95.2
-gpt-4o,Easy (5-8 rooms),30,16.7,88.7
-gpt-4o,Hard (13-20 rooms),27,0.0,80.5
-gpt-4o,Medium (9-12 rooms),33,0.0,84.1
+model,difficulty,n_plans,strict_k_n,strict_pass_%,strict_ci95_%,mean_rule_score_%
+claude-sonnet-4-6,Easy (5-8 rooms),30,2/30,6.7,"[1.8, 21.3]",89.4
+claude-sonnet-4-6,Medium (9-12 rooms),33,0/33,0.0,"[0.0, 10.4]",85.7
+claude-sonnet-4-6,Hard (13-20 rooms),27,0/27,0.0,"[0.0, 12.5]",86.9
+gpt-4o,Easy (5-8 rooms),30,5/30,16.7,"[7.3, 33.6]",88.7
+gpt-4o,Medium (9-12 rooms),33,0/33,0.0,"[0.0, 10.4]",84.1
+gpt-4o,Hard (13-20 rooms),27,0/27,0.0,"[0.0, 12.5]",80.5

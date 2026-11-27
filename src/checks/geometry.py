@@ -9,7 +9,12 @@ def _room_to_box(room: dict) -> Polygon:
     return shapely_box(room["x"], room["y"], room["x"] + room["w"], room["y"] + room["h"])
 
 
-def check_geometry(plan: dict, *, area_tolerance: float = 0.15) -> list[dict]:
+def check_geometry(
+    plan: dict,
+    *,
+    area_tolerance: float = 0.15,
+    overlap_tolerance: float = 1e-6,
+) -> list[dict]:
     """Run all geometry checks on a plan.
 
     Returns a list of violation dicts: {"rule": "G1", "message": "...", "room": "r1"}.
@@ -53,7 +58,7 @@ def check_geometry(plan: dict, *, area_tolerance: float = 0.15) -> list[dict]:
             box_i = _room_to_box(rooms[i])
             box_j = _room_to_box(rooms[j])
             intersection = box_i.intersection(box_j)
-            if intersection.area > 1e-6:
+            if intersection.area > overlap_tolerance:
                 violations.append({
                     "rule": "G2",
                     "message": (

@@ -86,9 +86,9 @@ FEW_SHOT_EXAMPLE = {
 }
 
 
-def load_brief(brief_id: str) -> dict:
+def load_brief(brief_id: str, *, briefs_dir: Path = BRIEFS_DIR) -> dict:
     """Load a brief JSON file by ID or typology stem."""
-    path = BRIEFS_DIR / f"{brief_id}.json"
+    path = Path(briefs_dir) / f"{brief_id}.json"
     with open(path, "r", encoding="utf-8") as f:
         brief = json.load(f)
     brief.setdefault("id", brief_id)
@@ -99,13 +99,14 @@ def discover_briefs(
     typology: str | None = None,
     *,
     suite_only: bool = True,
+    briefs_dir: Path = BRIEFS_DIR,
 ) -> list[str]:
-    """Return sorted brief IDs from briefs/.
+    """Return sorted brief IDs from briefs_dir.
 
     When suite_only=True, returns the numbered benchmark briefs (e.g. housing_01..10).
     """
     brief_ids = []
-    for path in sorted(BRIEFS_DIR.glob("*.json")):
+    for path in sorted(Path(briefs_dir).glob("*.json")):
         stem = path.stem
         if suite_only and not re.search(r"_\d+$", stem):
             continue
@@ -274,7 +275,9 @@ def generate(
     max_retries: int = DEFAULT_MAX_RETRIES,
     save: bool = True,
     dry_run: bool = False,
-    log_path: Path = RUN_LOG_PATH,
+    briefs_dir: Path = BRIEFS_DIR,
+    output_dir: Path | None = None,
+    log_path: Path | None = None,
 ) -> dict:
     """Generate a floor plan using an LLM and save raw output + run log.
 
@@ -284,8 +287,13 @@ def generate(
     if model_key not in SUPPORTED_MODELS:
         raise ValueError(f"Unknown model: {model_key}. Choose from: {list(SUPPORTED_MODELS)}")
 
+    out_root = Path(output_dir) if output_dir else (ROOT_DIR / "outputs")
+    raw_dir = out_root / "raw"
+    plans_dir = out_root / "plans"
+    effective_log = log_path or (out_root / "run_log.jsonl")
+
     model_info = SUPPORTED_MODELS[model_key]
-    brief = load_brief(brief_id)
+    brief = load_brief(brief_id, briefs_dir=briefs_dir)
     typology = brief["typology"]
     schema = load_schema()
     prompt = build_prompt(brief, schema, style=style)
@@ -304,8 +312,8 @@ def generate(
             "dry_run": True,
         }
 
-    raw_file = RAW_DIR / model_key / f"{brief_id}_run{run_id}.txt"
-    plan_file = PLANS_DIR / model_key / f"{brief_id}_run{run_id}.json"
+    raw_file = raw_dir / model_key / f"{brief_id}_run{run_id}.txt"
+    plan_file = plans_dir / model_key / f"{brief_id}_run{run_id}.json"
 
     provider_fn = PROVIDERS[model_info["provider"]]
     timestamp_utc = datetime.now(timezone.utc).isoformat()
@@ -357,7 +365,7 @@ def generate(
             "error": error_msg,
         }
         if save:
-            _append_run_log(log_entry, log_path)
+            _append_run_log(log_entry, effective_log)
         return {**log_entry, "raw": raw_text}
 
     elapsed = round(time.time() - t0, 2)
@@ -402,7 +410,7 @@ def generate(
         "error": error_msg,
     }
     if save:
-        _append_run_log(log_entry, log_path)
+        _append_run_log(log_entry, effective_log)
 
     result = {**log_entry, "raw": raw_text}
     if plan is not None:
@@ -410,9 +418,9 @@ def generate(
     return result
 
 
-def _already_done(model_key: str, brief_id: str, run_id: int) -> bool:
+def _already_done(model_key: str, brief_id: str, run_id: int, *, raw_dir: Path = RAW_DIR) -> bool:
     """Return True if a non-error raw output file already exists for this run."""
-    raw_file = RAW_DIR / model_key / f"{brief_id}_run{run_id}.txt"
+    raw_file = Path(raw_dir) / model_key / f"{brief_id}_run{run_id}.txt"
     if not raw_file.exists() or raw_file.stat().st_size == 0:
         return False
     first_line = raw_file.read_text(encoding="utf-8", errors="replace").splitlines()[0]
@@ -430,17 +438,22 @@ def run_batch(
     resume: bool = False,
     dry_run: bool = False,
     parallel_providers: bool = True,
+    briefs_dir: Path = BRIEFS_DIR,
+    output_dir: Path | None = None,
 ) -> list[dict]:
     """Run generation across models, briefs, and runs.
 
     Executes each provider on its own sequential worker so providers run in
     parallel without hitting single-provider rate limits.
     """
+    out_root = Path(output_dir) if output_dir else (ROOT_DIR / "outputs")
+    raw_dir = out_root / "raw"
+
     def _run_model(model_key: str) -> list[dict]:
         model_results = []
         for bid in brief_ids:
             for run_id in range(1, runs + 1):
-                if resume and not dry_run and _already_done(model_key, bid, run_id):
+                if resume and not dry_run and _already_done(model_key, bid, run_id, raw_dir=raw_dir):
                     print(f"[resume] skipping {model_key} | {bid} | run {run_id}")
                     continue
                 res = generate(
@@ -451,6 +464,8 @@ def run_batch(
                     temperature=temperature,
                     max_tokens=max_tokens,
                     dry_run=dry_run,
+                    briefs_dir=briefs_dir,
+                    output_dir=out_root,
                 )
                 if dry_run:
                     print(
@@ -504,15 +519,20 @@ if __name__ == "__main__":
     parser.add_argument("--temperature", type=float, default=DEFAULT_TEMPERATURE)
     parser.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS)
     parser.add_argument("--limit", type=int, default=None, help="Max number of briefs to run")
+    parser.add_argument("--briefs-dir", default=str(BRIEFS_DIR), help="Directory containing brief JSONs")
+    parser.add_argument("--output-dir", default=str(ROOT_DIR / "outputs"), help="Base output directory")
     parser.add_argument("--resume", action="store_true", help="Skip already completed non-error runs")
     parser.add_argument("--sequential", action="store_true", help="Disable cross-provider parallelism")
     parser.add_argument("--dry-run", action="store_true", help="Print prompt lengths without calling APIs")
     args = parser.parse_args()
 
+    briefs_dir = Path(args.briefs_dir)
+    output_dir = Path(args.output_dir)
+
     if args.brief:
         brief_ids = [args.brief]
     elif args.typology:
-        brief_ids = discover_briefs(args.typology, suite_only=True)
+        brief_ids = discover_briefs(args.typology, suite_only=True, briefs_dir=briefs_dir)
         if not brief_ids and args.typology != "all":
             brief_ids = [args.typology]
     else:
@@ -532,4 +552,6 @@ if __name__ == "__main__":
         resume=args.resume,
         dry_run=args.dry_run,
         parallel_providers=not args.sequential,
+        briefs_dir=briefs_dir,
+        output_dir=output_dir,
     )

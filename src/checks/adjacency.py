@@ -41,7 +41,9 @@ def _get_rooms_by_type(rooms: list[dict], room_type: str) -> list[dict]:
     return [r for r in rooms if r["type"] == room_type]
 
 
-def check_adjacency(plan: dict) -> list[dict]:
+def check_adjacency(
+    plan: dict, *, min_adjacency_length: float = MIN_ADJACENCY_LENGTH
+) -> list[dict]:
     """Run adjacency checks. Returns a list of violation dicts."""
     violations = []
     rooms = plan["rooms"]
@@ -65,14 +67,14 @@ def check_adjacency(plan: dict) -> list[dict]:
     # A1: kitchen must be adjacent to dining or living room
     for kitchen in kitchens:
         adjacent = any(
-            _are_adjacent(kitchen, t) for t in livings + dinings
+            _are_adjacent(kitchen, t, min_length=min_adjacency_length) for t in livings + dinings
         )
         if not adjacent:
             violations.append({
                 "rule": "A1",
                 "message": (
                     f"Kitchen {kitchen['id']} is not adjacent "
-                    f"(>= {MIN_ADJACENCY_LENGTH}m shared wall) to any living or dining room"
+                    f"(>= {min_adjacency_length}m shared wall) to any living or dining room"
                 ),
                 "room": kitchen["id"],
             })
@@ -105,7 +107,7 @@ def check_adjacency(plan: dict) -> list[dict]:
     # A4: service/storage/mechanical rooms must not be adjacent to entrance/lobby
     for svc in service_rooms:
         for entry in entry_rooms:
-            if _are_adjacent(svc, entry):
+            if _are_adjacent(svc, entry, min_length=min_adjacency_length):
                 violations.append({
                     "rule": "A4",
                     "message": (

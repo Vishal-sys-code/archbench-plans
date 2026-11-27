@@ -1,16 +1,16 @@
-brief_id,typology,tool,image_path,scorer,scale_plausibility,wall_continuity,door_circulation_logic,room_labels_readable_correct,required_adjacencies_satisfied,notes
-housing_01,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_01.png,claude-sonnet-4-6-vision,2,2,2,2,2,"All criteria met: dimensions align with 10.0m x 8.0m target plot, walls are clean and continuous, all rooms are accessible from the hallway/entry, labels are clear and correct, kitchen is adjacent to "
-housing_02,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_02.png,claude-sonnet-4-6-vision,2,2,2,2,2,"All criteria fully met: plot dimensions match 12.0m×10.0m, walls are clean and continuous, all rooms are accessible via logical doorways, all required room labels are present and legible, kitchen adjo"
-housing_03,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_03.png,claude-sonnet-4-6-vision,2,2,1,2,2,"Door circulation is mostly logical but no clear exterior entry door is indicated on the perimeter, making the main access point ambiguous."
-housing_04,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_04.png,claude-sonnet-4-6-vision,2,2,1,2,2,"Door circulation is mostly logical but no clearly marked exterior entry door is visible on the perimeter, making the main access point ambiguous; all other criteria including plot dimensions, room lab"
-housing_05,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_05.png,claude-sonnet-4-6-vision,2,2,2,2,2,"All criteria met: plot dimensions match 8.0m×14.0m, walls are clean and continuous, all six required rooms are clearly labeled with plausible dimensions, entry and interior doors are logically placed,"
-museum_01,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_01.png,claude-sonnet-4-6-vision,2,2,2,2,2,"All criteria met: the 20×15m plot is faithfully represented, walls are clean and continuous, the lobby has a direct exterior entry with all galleries accessible from it, all required rooms are clearly"
-museum_02,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_02.png,claude-sonnet-4-6-vision,2,2,2,2,2,"All criteria met: plot dimensions match 18×14m, walls are clean and continuous, lobby has direct exterior entry via double doors, all six required rooms are clearly labeled with Gallery A (25m²) and G"
-museum_03,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_03.png,claude-sonnet-4-6-vision,2,2,1,1,1,"Overall dimensions and room proportions match the 22×16m brief well with clean walls, but the brief requires 3 galleries and 1 exhibit room while the plan shows only 2 exhibit rooms (no third gallery "
-museum_04,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_04.png,claude-sonnet-4-6-vision,2,2,2,2,1,"All required rooms are present with correct dimensions and the corridor effectively distributes visitors to all galleries, but storage is adjacent to the lobby/corridor entry zone rather than being se"
-museum_05,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_05.png,claude-sonnet-4-6-vision,2,2,2,1,1,"Plan is well-proportioned and walls are clean, but the required 'office' room is missing entirely, and the storage room lacks a clear direct connection to the main circulation path from the lobby to a"
-mall_01,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_01.png,claude-sonnet-4-6-vision,2,2,2,2,2,"Plan is fully compliant: all required rooms are present and labeled, dimensions match the 30×25m plot, walls are continuous, doors provide logical circulation from entrance through corridor to all ret"
-mall_02,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_02.png,claude-sonnet-4-6-vision,2,2,2,1,1,"Only 4 retail spaces are labeled (brief requires 3, so count is acceptable, but the brief lists exactly 3 retail yet the plan shows 4), and while service is correctly separated from the entrance, the "
-mall_03,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_03.png,claude-sonnet-4-6-vision,2,2,2,2,2,"Plan fully satisfies all brief requirements: plot dimensions 36.0m×20.0m are labeled (slightly short on depth vs 26.0m target but proportions are plausible), both anchor stores meet ≥50m² threshold, a"
-mall_04,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_04.png,claude-sonnet-4-6-vision,2,2,2,1,1,"Only 5 retail units are shown (brief requires 4, so count is acceptable) but the plan labels 5 retail spaces instead of 4, WC labels are partially illegible/cut off, and while service/storage are corr"
-mall_05,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_05.png,claude-sonnet-4-6-vision,2,2,1,1,1,"Plan fits the 40m linear spine layout well with plausible room sizes, but the service room label is partially cut off ('SER 15'), only 2 WC zones are shown though one appears on each side satisfying t"
+brief_id,typology,tool,image_path,scorer,scale_plausibility,wall_continuity,door_circulation_logic,room_labels_readable_correct,required_adjacencies_satisfied,obj_dims_add_up,obj_no_unlabeled_rooms,obj_doors_shown,obj_visible_entrance,obj_required_rooms_present,notes
+housing_01,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_01.png,ruzina,,,,,,,,,,,
+housing_02,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_02.png,ruzina,,,,,,,,,,,
+housing_03,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_03.png,ruzina,,,,,,,,,,,
+housing_04,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_04.png,ruzina,,,,,,,,,,,
+housing_05,housing,gpt-image-1.5,baseline/images/gpt-image-1.5_housing_05.png,ruzina,,,,,,,,,,,
+museum_01,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_01.png,ruzina,,,,,,,,,,,
+museum_02,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_02.png,ruzina,,,,,,,,,,,
+museum_03,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_03.png,ruzina,,,,,,,,,,,
+museum_04,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_04.png,ruzina,,,,,,,,,,,
+museum_05,museum,gpt-image-1.5,baseline/images/gpt-image-1.5_museum_05.png,ruzina,,,,,,,,,,,
+mall_01,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_01.png,ruzina,,,,,,,,,,,
+mall_02,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_02.png,ruzina,,,,,,,,,,,
+mall_03,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_03.png,ruzina,,,,,,,,,,,
+mall_04,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_04.png,ruzina,,,,,,,,,,,
+mall_05,mall,gpt-image-1.5,baseline/images/gpt-image-1.5_mall_05.png,ruzina,,,,,,,,,,,

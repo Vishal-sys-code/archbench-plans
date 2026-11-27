@@ -1,0 +1,88 @@
+{
+  "plot": {
+    "width": 18.0,
+    "height": 14.0
+  },
+  "rooms": [
+    {
+      "id": "lobby",
+      "type": "lobby",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 4.0,
+      "h": 4.0
+    },
+    {
+      "id": "gallery_1",
+      "type": "gallery",
+      "x": 4.0,
+      "y": 0.0,
+      "w": 7.0,
+      "h": 6.0
+    },
+    {
+      "id": "gallery_2",
+      "type": "gallery",
+      "x": 11.0,
+      "y": 0.0,
+      "w": 7.0,
+      "h": 6.0
+    },
+    {
+      "id": "exhibit",
+      "type": "exhibit",
+      "x": 0.0,
+      "y": 4.0,
+      "w": 4.0,
+      "h": 10.0
+    },
+    {
+      "id": "wc",
+      "type": "wc",
+      "x": 4.0,
+      "y": 6.0,
+      "w": 3.0,
+      "h": 3.0
+    },
+    {
+      "id": "storage",
+      "type": "storage",
+      "x": 7.0,
+      "y": 6.0,
+      "w": 4.0,
+      "h": 3.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "lobby",
+      "width": 1.0
+    },
+    {
+      "a": "lobby",
+      "b": "gallery_1",
+      "width": 1.0
+    },
+    {
+      "a": "gallery_1",
+      "b": "gallery_2",
+      "width": 1.0
+    },
+    {
+      "a": "gallery_1",
+      "b": "wc",
+      "width": 0.9
+    },
+    {
+      "a": "wc",
+      "b": "storage",
+      "width": 0.9
+    },
+    {
+      "a": "lobby",
+      "b": "exhibit",
+      "width": 0.9
+    }
+  ]
+}

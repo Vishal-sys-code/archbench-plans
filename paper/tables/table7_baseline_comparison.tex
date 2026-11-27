@@ -1,16 +1,15 @@
-\begin{tabular}{lllrrr}
+\begin{tabular}{lllrlrr}
 \toprule
-approach & model & typology & n & mean_score_% & strict_pass_% \\
+approach & model & typology & n & strict_k_n & mean_score_% & strict_pass_% \\
 \midrule
-Structured JSON (auto checks) & claude-sonnet-4-6 & housing & 15 & 92.100000 & 13.300000 \\
-Structured JSON (auto checks) & claude-sonnet-4-6 & mall & 15 & 90.000000 & 0.000000 \\
-Structured JSON (auto checks) & claude-sonnet-4-6 & museum & 15 & 86.000000 & 0.000000 \\
-Structured JSON (auto checks) & gemini-3.5-flash & housing & 3 & 100.000000 & 100.000000 \\
-Structured JSON (auto checks) & gpt-4o & housing & 15 & 90.200000 & 20.000000 \\
-Structured JSON (auto checks) & gpt-4o & mall & 15 & 83.600000 & 0.000000 \\
-Structured JSON (auto checks) & gpt-4o & museum & 15 & 89.800000 & 13.300000 \\
-Image Gen (VLM rubric 0-2) & gpt-image-1.5 & housing & 5 & 98.000000 & 60.000000 \\
-Image Gen (VLM rubric 0-2) & gpt-image-1.5 & mall & 5 & 92.000000 & 40.000000 \\
-Image Gen (VLM rubric 0-2) & gpt-image-1.5 & museum & 5 & 91.000000 & 20.000000 \\
+Structured JSON (auto checks) & claude-sonnet-4-6 & housing & 15 & 2/15 & 92.100000 & 13.300000 \\
+Structured JSON (auto checks) & claude-sonnet-4-6 & museum & 15 & 0/15 & 86.000000 & 0.000000 \\
+Structured JSON (auto checks) & claude-sonnet-4-6 & mall & 15 & 0/15 & 90.000000 & 0.000000 \\
+Structured JSON (auto checks) & gpt-4o & housing & 15 & 3/15 & 90.200000 & 20.000000 \\
+Structured JSON (auto checks) & gpt-4o & museum & 15 & 2/15 & 89.800000 & 13.300000 \\
+Structured JSON (auto checks) & gpt-4o & mall & 15 & 0/15 & 83.600000 & 0.000000 \\
+VLM pre-score (0-2 rubric; pending human) & gpt-image-1.5 & housing & 5 & 3/5 & 98.000000 & 60.000000 \\
+VLM pre-score (0-2 rubric; pending human) & gpt-image-1.5 & museum & 5 & 1/5 & 91.000000 & 20.000000 \\
+VLM pre-score (0-2 rubric; pending human) & gpt-image-1.5 & mall & 5 & 2/5 & 92.000000 & 40.000000 \\
 \bottomrule
 \end{tabular}

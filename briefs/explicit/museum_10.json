@@ -1,0 +1,61 @@
+{
+  "id": "museum_10",
+  "typology": "museum",
+  "title": "Flagship Cultural Museum",
+  "description": "Design a floor plan for Flagship Cultural Museum (32.0m x 22.0m).",
+  "plot": {
+    "width": 32.0,
+    "height": 22.0
+  },
+  "required_rooms": [
+    {
+      "type": "lobby",
+      "min_count": 1
+    },
+    {
+      "type": "reception",
+      "min_count": 1
+    },
+    {
+      "type": "corridor",
+      "min_count": 1
+    },
+    {
+      "type": "gallery",
+      "min_count": 6
+    },
+    {
+      "type": "exhibit",
+      "min_count": 2
+    },
+    {
+      "type": "wc",
+      "min_count": 2
+    },
+    {
+      "type": "office",
+      "min_count": 2
+    },
+    {
+      "type": "storage",
+      "min_count": 1
+    },
+    {
+      "type": "mechanical",
+      "min_count": 1
+    }
+  ],
+  "constraints": [
+    "Large multi-gallery program",
+    "Service/storage/mechanical not adjacent to lobby",
+    "All galleries >= 20 m\u00b2 and reachable from lobby",
+    "Every door must have width >= 0.8m",
+    "Total room area must be between 85% and 100% of plot area (no large empty voids)",
+    "Every gallery room must have area >= 20.0 m2",
+    "SEQUENTIAL GALLERY PATH (M5): Name galleries gallery_1, gallery_2, gallery_3, ... in order and connect them linearly so the shortest door path from lobby visits gallery_1 first, then gallery_2, then gallery_3, etc. (do NOT connect lobby or corridor directly to gallery_2+)",
+    "STAFF SEPARATION (M6 & A4): Staff rooms (office, storage, service, mechanical) must NOT share a >= 0.8m wall with lobby/entrance and must NOT have direct doors into public rooms (lobby, reception, gallery, exhibit); route staff rooms through wc, corridor, or another staff room",
+    "Walking-path distance along doors from every room to the exterior door must be <= 60.0m"
+  ],
+  "prompt_template": "You are an architect. Design a floor plan for \"Flagship Cultural Museum\" (museum_10) on a {plot.width}m x {plot.height}m plot.\nRequired rooms: 1 lobby, 1 reception, 1 corridor, 6 gallery, 2 exhibit, 2 wc, 2 office, 1 storage, 1 mechanical.\nOutput a JSON instance object with top-level keys \"plot\", \"rooms\", \"doors\", and optional \"windows\" (do NOT wrap it in \"$schema\" or \"properties\") matching this schema:\n\n{schema}\n\nRules (ALL strictly checked):\n- All rooms must be axis-aligned rectangles within the plot with no overlaps and every side >= 1.5m\n- Doors connect rooms that share a wall segment >= door width (or 'outside' on plot boundary)\n- Every room must be reachable from 'outside' via doors\n- Large multi-gallery program\n- Service/storage/mechanical not adjacent to lobby\n- All galleries >= 20 m\u00b2 and reachable from lobby\n- Every door must have width >= 0.8m\n- Total room area must be between 85% and 100% of plot area (no large empty voids)\n- Every gallery room must have area >= 20.0 m2\n- SEQUENTIAL GALLERY PATH (M5): Name galleries gallery_1, gallery_2, gallery_3, ... in order and connect them linearly so the shortest door path from lobby visits gallery_1 first, then gallery_2, then gallery_3, etc. (do NOT connect lobby or corridor directly to gallery_2+)\n- STAFF SEPARATION (M6 & A4): Staff rooms (office, storage, service, mechanical) must NOT share a >= 0.8m wall with lobby/entrance and must NOT have direct doors into public rooms (lobby, reception, gallery, exhibit); route staff rooms through wc, corridor, or another staff room\n- Walking-path distance along doors from every room to the exterior door must be <= 60.0m\n\nReturn ONLY valid JSON.",
+  "condition": "explicit"
+}

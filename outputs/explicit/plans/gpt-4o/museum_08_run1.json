@@ -1,0 +1,153 @@
+{
+  "plot": {
+    "width": 20.0,
+    "height": 20.0
+  },
+  "rooms": [
+    {
+      "id": "lobby",
+      "type": "lobby",
+      "x": 0.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 5.0
+    },
+    {
+      "id": "gallery_1",
+      "type": "gallery",
+      "x": 5.0,
+      "y": 0.0,
+      "w": 10.0,
+      "h": 5.0
+    },
+    {
+      "id": "gallery_2",
+      "type": "gallery",
+      "x": 15.0,
+      "y": 0.0,
+      "w": 5.0,
+      "h": 10.0
+    },
+    {
+      "id": "gallery_3",
+      "type": "gallery",
+      "x": 5.0,
+      "y": 5.0,
+      "w": 10.0,
+      "h": 5.0
+    },
+    {
+      "id": "gallery_4",
+      "type": "gallery",
+      "x": 0.0,
+      "y": 5.0,
+      "w": 5.0,
+      "h": 5.0
+    },
+    {
+      "id": "exhibit",
+      "type": "exhibit",
+      "x": 0.0,
+      "y": 10.0,
+      "w": 10.0,
+      "h": 5.0
+    },
+    {
+      "id": "wc_1",
+      "type": "wc",
+      "x": 10.0,
+      "y": 10.0,
+      "w": 5.0,
+      "h": 2.5
+    },
+    {
+      "id": "wc_2",
+      "type": "wc",
+      "x": 10.0,
+      "y": 12.5,
+      "w": 5.0,
+      "h": 2.5
+    },
+    {
+      "id": "office",
+      "type": "office",
+      "x": 15.0,
+      "y": 10.0,
+      "w": 5.0,
+      "h": 5.0
+    },
+    {
+      "id": "storage",
+      "type": "storage",
+      "x": 0.0,
+      "y": 15.0,
+      "w": 5.0,
+      "h": 5.0
+    },
+    {
+      "id": "service",
+      "type": "service",
+      "x": 5.0,
+      "y": 15.0,
+      "w": 10.0,
+      "h": 5.0
+    }
+  ],
+  "doors": [
+    {
+      "a": "outside",
+      "b": "lobby",
+      "width": 1.0
+    },
+    {
+      "a": "lobby",
+      "b": "gallery_1",
+      "width": 0.9
+    },
+    {
+      "a": "gallery_1",
+      "b": "gallery_2",
+      "width": 0.9
+    },
+    {
+      "a": "gallery_1",
+      "b": "gallery_3",
+      "width": 0.9
+    },
+    {
+      "a": "gallery_3",
+      "b": "gallery_4",
+      "width": 0.9
+    },
+    {
+      "a": "gallery_3",
+      "b": "exhibit",
+      "width": 0.9
+    },
+    {
+      "a": "exhibit",
+      "b": "wc_1",
+      "width": 0.9
+    },
+    {
+      "a": "wc_1",
+      "b": "wc_2",
+      "width": 0.9
+    },
+    {
+      "a": "wc_2",
+      "b": "office",
+      "width": 0.9
+    },
+    {
+      "a": "exhibit",
+      "b": "storage",
+      "width": 0.9
+    },
+    {
+      "a": "storage",
+      "b": "service",
+      "width": 0.9
+    }
+  ]
+}

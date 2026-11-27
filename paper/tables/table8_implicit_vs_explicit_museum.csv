@@ -1,0 +1,5 @@
+condition,model,n,strict_k_n,strict_pass_%,strict_ci95_%,mean_overall_%,M5_sequence_%,M6_staff_sep_%
+Implicit (v0),claude-sonnet-4-6,30,0/30,0.0,"[0.0, 11.4]",83.6,6.7,33.3
+Implicit (v0),gpt-4o,30,2/30,6.7,"[1.8, 21.3]",84.4,10.0,53.3
+Explicit (Phase B),claude-sonnet-4-6,30,3/30,10.0,"[3.5, 25.6]",90.5,66.7,90.0
+Explicit (Phase B),gpt-4o,30,3/30,10.0,"[3.5, 25.6]",88.7,56.7,93.3

@@ -16,12 +16,21 @@ Two independent scorers (**Scorer 1: Her** in `scores_scorer1.csv`, **Scorer 2: 
 
 Normalized image score: $\text{overall\_score} = \frac{\sum_{i=1}^{5} \text{criterion}_i}{10}$.
 
+## Part 2: Objective Checklist (`0` = No, `1` = Yes)
+
+In addition to the 0–2 rubric, both scorers rate 5 objective binary checks on every image (`0` = fail/no, `1` = pass/yes):
+- `obj_dims_add_up`: Do the labeled room dimensions / exterior plot dimensions add up consistently?
+- `obj_no_unlabeled_rooms`: Are all enclosed spaces labeled (`1` = no unlabeled/void rooms, `0` = unlabeled voids exist)?
+- `obj_doors_shown`: Are doorway openings/swings shown clearly between rooms?
+- `obj_visible_entrance`: Is there a visible exterior entrance into the building?
+- `obj_required_rooms_present`: Are all required rooms from the brief visually present?
+
 ## How the Rubric Is Applied & Agreement Calculated
 
-1. Scorer 1 fills in `baseline/scores_scorer1.csv` (`0`, `1`, or `2` for each criterion) without viewing Scorer 2's ratings.
-2. Scorer 2 fills in `baseline/scores_scorer2.csv` independently.
+1. Scorer 1 (`her`) fills in `baseline/scores_scorer1.csv` (`0`/`1`/`2` rubric + `0`/`1` objective checklist) **blindly** without viewing VLM scores (`baseline/vlm_scores.csv`) or Scorer 2's ratings.
+2. Scorer 2 (`ruzina`) fills in `baseline/scores_scorer2.csv` independently.
 3. Run `python src/baseline_agreement.py` to:
-   - Validate all `15 × 5 = 75` paired ratings are complete (`0`, `1`, or `2`).
+   - Validate all `15 × 5 = 75` paired rubric ratings and `15 × 5 = 75` objective checklist ratings are complete.
    - Compute **percentage of identical scores** (exact agreement), within-1 agreement, unweighted Cohen's $\kappa$, and quadratic-weighted Cohen's $\kappa$.
    - Merge consensus mean scores into `baseline/scores.csv` and write `baseline/agreement_report.md`.
 

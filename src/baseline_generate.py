@@ -39,6 +39,14 @@ RUBRIC_CRITERIA = [
     "required_adjacencies_satisfied",
 ]
 
+OBJECTIVE_CHECKLIST = [
+    "obj_dims_add_up",
+    "obj_no_unlabeled_rooms",
+    "obj_doors_shown",
+    "obj_visible_entrance",
+    "obj_required_rooms_present",
+]
+
 
 def build_image_prompt(brief: dict) -> str:
     """Build a plain-language architectural floor-plan prompt from a brief."""
@@ -147,7 +155,7 @@ def init_scorer_templates(records: list[dict], *, overwrite: bool = False) -> No
     """Create blank independent scoring CSVs for Scorer 1 (Her) and Scorer 2 (Ruzina)."""
     fieldnames = [
         "brief_id", "typology", "tool", "image_path", "scorer",
-        *RUBRIC_CRITERIA, "notes",
+        *RUBRIC_CRITERIA, *OBJECTIVE_CHECKLIST, "notes",
     ]
     for scorer_name, filename in [("her", "scores_scorer1.csv"), ("ruzina", "scores_scorer2.csv")]:
         path = BASELINE_DIR / filename
@@ -169,7 +177,7 @@ def init_scorer_templates(records: list[dict], *, overwrite: bool = False) -> No
                     "scorer": scorer_name,
                     "notes": "",
                 }
-                for crit in RUBRIC_CRITERIA:
+                for crit in RUBRIC_CRITERIA + OBJECTIVE_CHECKLIST:
                     row[crit] = ""
                 writer.writerow(row)
 

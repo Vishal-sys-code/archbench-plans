@@ -101,6 +101,9 @@ def evaluate_plan(
     model: str = "unknown",
     run_id: int = 1,
     render_path: Optional[str | Path] = None,
+    area_tolerance: float = 0.15,
+    overlap_tolerance: float = 1e-6,
+    min_adjacency_length: float = 0.8,
 ) -> dict:
     """Evaluate a single plan against all checks.
 
@@ -143,9 +146,13 @@ def evaluate_plan(
 
     # Run checks
     all_violations = (
-        check_geometry(plan)
+        check_geometry(
+            plan,
+            area_tolerance=area_tolerance,
+            overlap_tolerance=overlap_tolerance,
+        )
         + check_circulation(plan)
-        + check_adjacency(plan)
+        + check_adjacency(plan, min_adjacency_length=min_adjacency_length)
         + check_typology(plan, typology)
     )
     if not result["valid_schema"] and "error" in result:
