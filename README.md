@@ -12,11 +12,11 @@ ArchBench Live Link: [archbench](https://archbench-nu.vercel.app)
 
 Each generated plan is represented as axis-aligned 2D rectangles in metres (`schema/plan_schema.json`) and evaluated deterministically in `src/checks/` across **21–22 rules** (5 verification layers):
 
-1. **Validity (`P1`)** — valid JSON matching `schema/plan_schema.json`, unique room IDs, `"outside"` reserved.
-2. **Geometry (`G1–G6`)** — positive dimensions, zero Shapely overlaps (`G2`), `plot.contains(room)` (`G3`), room area sum ≤ plot area (`G4`), minimum room side ≥ `1.5 m` (`G5`), and area within `±15%` of plot area (`G6`).
-3. **Circulation (`C1–C4`)** — BFS reachability from `"outside"` (`C1`), connected door endpoints sharing a wall ≥ door width (`C2`), door width ≥ `0.8 m` (`C3`), and ≥ 1 exterior door (`C4`).
-4. **Adjacency (`A1–A4`)** — meaningful shared wall ≥ `0.8 m` (excluding corner point touches): kitchen–living/dining (`A1`), bathroom–kitchen door ban (`A2`), bedroom exterior wall (`A3`), service–entrance separation (`A4`).
-5. **Typology (`H1–H7`, `M1–M7`, `ML1–ML8`)** — room counts/areas, bedroom exterior windows (`H6`), bathroom privacy (`H7`), sequential museum gallery order (`M5`), staff/public separation (`M6`), mall shop circulation access (`ML6`), back-of-house service route (`ML7`), and centroid door-graph exit distance / exit spacing (`M7`, `ML8`).
+1. **Validity (`P1`)**: valid JSON matching `schema/plan_schema.json`, unique room IDs, `"outside"` reserved.
+2. **Geometry (`G1–G6`)**: positive dimensions, zero Shapely overlaps (`G2`), `plot.contains(room)` (`G3`), room area sum ≤ plot area (`G4`), minimum room side ≥ `1.5 m` (`G5`), and area within `±15%` of plot area (`G6`).
+3. **Circulation (`C1–C4`)**: BFS reachability from `"outside"` (`C1`), connected door endpoints sharing a wall ≥ door width (`C2`), door width ≥ `0.8 m` (`C3`), and ≥ 1 exterior door (`C4`).
+4. **Adjacency (`A1–A4`)**: meaningful shared wall ≥ `0.8 m` (excluding corner point touches): kitchen–living/dining (`A1`), bathroom–kitchen door ban (`A2`), bedroom exterior wall (`A3`), service–entrance separation (`A4`).
+5. **Typology (`H1–H7`, `M1–M7`, `ML1–ML8`)**: room counts/areas, bedroom exterior windows (`H6`), bathroom privacy (`H7`), sequential museum gallery order (`M5`), staff/public separation (`M6`), mall shop circulation access (`ML6`), back-of-house service route (`ML7`), and centroid door-graph exit distance / exit spacing (`M7`, `ML8`).
 
 ---
 
