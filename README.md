@@ -4,6 +4,8 @@
 
 ArchBench is a reproducible benchmark for evaluating structured architectural floor-plan synthesis across 30 design briefs (`housing_01`–`10`, `museum_01`–`10`, `mall_01`–`10`) and comparing deterministic coordinate generation against pixel-based image generation (`gpt-image-1.5`).
 
+ArchBench Live Link: [archbench](https://archbench-nu.vercel.app)
+
 ---
 
 ## Overview
